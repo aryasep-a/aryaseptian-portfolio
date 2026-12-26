@@ -122,5 +122,5 @@ export const stuckItems: StuckItem[] = [
 
 export const withheldStuck = {
   title: "Catatan Jekoor — internal, tidak dipublikasikan",
-  text: "Empat catatan teknis Jekoor (path mismatch benchmark, stub API TPU, pipeline tokenisasi, dan sumber korpus) sengaja tidak dipublikasikan sesuai pilihan pemilik. Yang dipublikasikan hanya ringkasan strategi dan artifact tokenizer 32k.",
+  text: "Catatan teknis Jekoor sengaja tidak dipublikasikan. Yang dipublikasikan hanya ringkasan strategi dan artifact tokenizer 32k.",
 };

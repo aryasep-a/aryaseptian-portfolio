@@ -499,11 +499,10 @@ export default async function CasePage({
                 </div>
                 <div>
                   <h3>Yang tidak dipublikasikan</h3>
-                  <ul>
-                    <li>Audit internal 5,5/10 dan detail pipeline.</li>
-                    <li>Kecepatan benchmark, path mismatch, stub TPU.</li>
-                    <li>Sumber korpus dan risiko duplikasi.</li>
-                  </ul>
+                  <p>
+                    Detail internal sengaja tidak dipublikasikan. Yang publik
+                    hanyalah organisasi HF Jekoor dan tokenizer 32k.
+                  </p>
                 </div>
               </div>
             </div>
