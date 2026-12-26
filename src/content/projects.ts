@@ -96,6 +96,7 @@ export const projects: ProjectMeta[] = [
       { label: "HF Base v0.5.0", href: "https://huggingface.co/KawiLM/kawi-100m" },
       { label: "HF Instruct v1.0.0", href: "https://huggingface.co/KawiLM/kawi-100m-instruct" },
       { label: "Dataset kawi-corpus", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
+      { label: "Tokenizer dataset", href: "https://huggingface.co/datasets/KawiLM/kawi-tokenizer" },
       { label: "Demo Space", href: "https://huggingface.co/spaces/KawiLM/kawi-demo" },
     ],
   },
@@ -201,7 +202,7 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Ladder 50M → 200M",
     summary:
-      "Proyek privat: tangga 50M→100M→200M dengan satu korpus dan repretrain, plus pipeline DataTrove. Baru tokenizer 32k yang publik.",
+      "Proyek privat: tangga 50M→100M→200M dengan satu korpus dan repretrain, plus pipeline DataTrove. Tokenizer dan corpus-nya privat; hanya ringkasan strategi yang dipublikasikan.",
     verdict:
       "Aktif dan privat. Strategi bergeser dari menulis semuanya dari nol ke memakai library/tools yang matang; detail internal sengaja tidak dipublikasikan.",
     tags: ["Private", "Repretrain", "Ladder"],
@@ -209,16 +210,15 @@ export const projects: ProjectMeta[] = [
     updated: "27 Desember 2026",
     featured: true,
     privacy:
-      "Privat sampai final production. Audit, benchmark, pipeline, dan incident internal tidak dipublikasikan. Yang publik: organisasi HF Jekoor dan tokenizer 32k.",
+      "Privat sampai final production. Audit, benchmark, pipeline, dan incident internal tidak dipublikasikan. Yang publik: organisasi HF Jekoor saja; tokenizer dan corpus privat.",
     metrics: [
       { label: "Ladder", value: "50M → 100M → 200M", confidence: "verified" },
-      { label: "Corpus", value: "DataTrove", note: "ID + EN", confidence: "verified" },
-      { label: "Tokenizer", value: "32k", note: "artifact publik di HF", confidence: "verified" },
+      { label: "Corpus", value: "DataTrove", note: "ID + EN · internal", confidence: "verified" },
+      { label: "Tokenizer", value: "32k", note: "artifact privat, tidak dipublikasikan", confidence: "private" },
       { label: "Status", value: "Privat", note: "sampai final production", confidence: "private" },
     ],
     links: [
       { label: "HF Jekoor org", href: "https://huggingface.co/Jekoor" },
-      { label: "Tokenizer 32k", href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k" },
     ],
   },
   {

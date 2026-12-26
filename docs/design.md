@@ -76,9 +76,9 @@ journey, preview notes, dan blok manual/lab. Rute lain:
 
 - Setiap metrik publik harus punya sumber atau label kepercayaan.
 - `Kawi-200M` tanpa link publik karena repo dihapus; halaman berisi keputusan/audit.
-- `Jekoor` tetap privat: org HF dan tokenizer 32k publik; tidak ada audit/
-  benchmark internal.
-- `KawiLM/kawi-tokenizer` tidak di-link karena aksesnya tidak terbuka publik.
+- `Jekoor` tetap privat: org HF saja publik; tokenizer + corpus privat. Tidak
+  ada audit/benchmark internal.
+- KawiLM `kawi-corpus` dan `kawi-tokenizer` publik dan di-link.
 - `arya-site` diarsipkan dan bukan acuan desain.
 - Tidak ada klaim proyek RAG publik, jawaban LLM, atau retrieval API live.
 
