@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { phases, stuckItems, withheldStuck } from "@/content/timeline";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -102,9 +103,9 @@ export default function JourneyPage() {
               </ul>
             </div>
             <div className="decision-links">
-              <a href="/work/kawi-200m">Kawi-200M case study →</a>
-              <a href="/work/agent-playbook">agent-playbook →</a>
-              <a href="/system">Sistem kerja →</a>
+              <Link href="/work/kawi-200m">Kawi-200M case study →</Link>
+              <Link href="/work/agent-playbook">agent-playbook →</Link>
+              <Link href="/system">Sistem kerja →</Link>
             </div>
           </div>
         </section>

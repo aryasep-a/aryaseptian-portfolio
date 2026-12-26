@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { nav } from "@/content/site";
-import { MobileNav } from "./mobile-nav";
+import { MobileNavBoundary } from "./mobile-nav-boundary";
 
 export function SiteHeader() {
   return (
@@ -18,7 +18,7 @@ export function SiteHeader() {
         </nav>
         <div className="header-aside">
           <span className="header-locale">ID / WIB</span>
-          <MobileNav />
+          <MobileNavBoundary />
         </div>
       </div>
     </header>

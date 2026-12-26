@@ -1,17 +1,30 @@
-# Arya — LLM builder from zero
+# Arya — Archive Console
 
 Portofolio pribadi **Arya Septian Anggara** (Arya): model bahasa kecil yang
 dibangun dari nol, catatan keputusan, dan sistem kerja untuk AI agent.
 
-Situs ini diuji sebagai portofolio 2027: editorial, bukan template. Bahasa
-utama Bahasa Indonesia, dengan istilah teknis Inggris sewajarnya.
+Situs ini didesain sebagai **Archive Console**: arah **A (cold console / data
+desk)** dipadukan dengan **C (archive catalog)**. Grid kaku, warna dingin, folio
+index, metadata kepastian, dan sebuah query console lokal. Bukan template, dan
+bukan tiru konsep website lain. RAG hanya satu kemungkinan arah isi; situs ini
+tidak mengklaim proyek RAG publik atau jawaban LLM.
+
+## Design
+
+- **A — Cold console / data desk:** graphite/ice blue, grid kaku, tata letak
+  workspace, dan teks metadata mono.
+- **C — Archive catalog:** folio `01`–`04`, index entry, label `DOC` /
+  `INDEX` / `SOURCE`, dan stamp status.
+
+Detail palet, tipografi, IA, perilaku query, aksesibilitas, dan batas konten
+ada di [`docs/design.md`](docs/design.md).
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Static export** (`output: "export"`) → `dist/`, cocok untuk Vercel/CDN statis
-- CSS murni (tanpa framework CSS) untuk tampilan editorial yang terkendali
-- `next/font` untuk Instrument Serif / Instrument Sans / JetBrains Mono
+- CSS murni (tanpa framework CSS) untuk tampilan terkendali
+- `next/font` untuk **Archivo** dan **IBM Plex Mono**
 - Tanpa database, form, auth, atau runtime API
 
 ## Struktur
@@ -19,7 +32,7 @@ utama Bahasa Indonesia, dengan istilah teknis Inggris sewajarnya.
 ```text
 src/app/
   layout.tsx              metadata, fonts, header/footer, JSON-LD
-  page.tsx                beranda: hero, prinsip, karya, jejak, sistem, setup, kontak
+  page.tsx                beranda: hero/query, index strip, prinsip, karya, jejak, sistem, setup, kontak
   work/page.tsx           index karya + filter publik/arsip/privat
   work/[slug]/page.tsx    case study Kawi-100M, Kawi-200M, agent-playbook, Jekoor
   journey/page.tsx        timeline 2026 + catatan stuck + decision log
@@ -28,9 +41,25 @@ src/app/
   contact/page.tsx        email, social, status proyek
   sitemap.ts / robots.ts
 src/content/              data terpusat: proyek, timeline, sistem, setup
-src/components/           header, footer, ledger, filters, diagram, copy email
+src/components/           header, footer, ledger, filters, diagram, query console, copy email
+docs/design.md            catatan desain dan batasan
 public/                   favicon, og.png
 ```
+
+## Query console (local index)
+
+`src/components/query-evidence.tsx` mencari kurasi `EvidenceItem[]` di
+beranda. Ini **keyword match di sisi klien**, bukan chatbot, RAG chat, atau API:
+
+- Tanpa LLM, database, atau request network.
+- Mencari judul, tipe, teks, confidence, dan tags.
+- Query kosong menunjukkan empat entri pertama; hasil kosong menjelaskan bahwa
+  ini bukan chatbot.
+- Setiap hasil menautkan ke case study atau section yang relevan.
+
+Ini sengaja disebut **local index / evidence list**, bukan RAG assistant. RAG
+bisa jadi lapisan isi masa depan hanya ada dengan korpus, retrieval, sitasi,
+dan batas no-hallucination yang jelas.
 
 ## Isi & provenance
 
@@ -71,6 +100,13 @@ dan branch `main`. Build command `npm run build`, output directory `dist`.
 Push ke `main` memicu deploy production.
 
 Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
+
+## Quality checks
+
+- `npm run build` harus selesai dengan 14 route statis.
+- Cek interaktivitas: query cepat, no-match, filter `/work`, mobile menu.
+- Cek responsif di 390px dan 1440px: tanpa horizontal overflow.
+- Cek jalur internal, `og.png`, favicon, dan halaman case study privat/arsip.
 
 ## Catatan keamanan
 

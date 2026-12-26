@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyEmail } from "@/components/copy-email";
-import { orgs, site, socials } from "@/content/site";
+import { orgs, socials } from "@/content/site";
 import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {

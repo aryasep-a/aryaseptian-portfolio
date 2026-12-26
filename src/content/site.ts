@@ -1,13 +1,13 @@
 export const site = {
   name: "Arya Septian Anggara",
   shortName: "Arya",
-  role: "LLM builder / independent researcher",
+  role: "LLM builder / AI-ML engineer",
   location: "Indonesia",
   email: "aryasep.anggara@gmail.com",
   url: "https://aryaseptian.my.id",
   updated: "27 Desember 2026",
   edition: "Edisi 2027",
-  bio: "Saya membangun model bahasa kecil dari nol dan menuliskan keputusan, angka, dan batasnya. Fokus: pretraining, kurasi korpus, tokenizer, SFT, dan benchmark GPU/TPU dengan budget nol.",
+  bio: "Saya membangun model bahasa kecil dari nol dan menuliskan keputusan, angka, dan batasnya. Fokus: pretraining, kurasi korpus, tokenizer, SFT, benchmark GPU/TPU dengan budget nol — plus catatan retrieval/agent.",
 };
 
 export const socials = [

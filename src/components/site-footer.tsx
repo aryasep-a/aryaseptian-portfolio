@@ -45,7 +45,7 @@ export function SiteFooter() {
           <div className="footer-col">
             <p className="footer-label">Colophon</p>
             <p className="footer-text">
-              Next.js, static export, tanpa framework lintas halaman. Dibuat
+              Next.js, static export, Archivo + IBM Plex Mono. Tanpa framework lintas halaman. Dibuat
               di Indonesia.
             </p>
             <p className="footer-text">

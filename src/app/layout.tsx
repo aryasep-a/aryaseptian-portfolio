@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const archiveSans = Archivo({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-archive-sans",
+  display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
-});
-
-const jetbrainsMono = JetBrains_Mono({
+const archiveMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-archive-mono",
 });
 
 export const metadata: Metadata = {
@@ -29,10 +23,13 @@ export const metadata: Metadata = {
     template: "%s · Arya",
   },
   description:
-    "Portofolio Arya Septian Anggara: model bahasa kecil yang dibangun dari nol, catatan keputusan, dan sistem kerja untuk AI agent.",
+    "Portofolio Arya Septian Anggara: LLM dari nol, sistem retrieval/agent, catatan keputusan, dan evidence AI/ML.",
   applicationName: "Arya — LLM builder from zero",
   keywords: [
     "LLM",
+    "AI/ML engineer",
+    "retrieval",
+    "RAG",
     "Indonesian NLP",
     "pretraining",
     "tokenizer",
@@ -49,14 +46,14 @@ export const metadata: Metadata = {
     siteName: "Arya — LLM builder from zero",
     title: "Arya — LLM builder from zero",
     description:
-      "Model bahasa kecil dari nol, catatan keputusan, dan sistem kerja untuk AI agent.",
+      "LLM dari nol, sistem retrieval/agent, catatan keputusan, dan evidence AI/ML.",
     url: "https://aryaseptian.my.id/",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Arya — LLM builder from zero",
+        alt: "Arya — LLM builder from zero / archive console",
       },
     ],
   },
@@ -64,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Arya — LLM builder from zero",
     description:
-      "Model bahasa kecil dari nol, catatan keputusan, dan sistem kerja untuk AI agent.",
+      "LLM dari nol, sistem retrieval/agent, catatan keputusan, dan evidence AI/ML.",
     images: ["/og.png"],
   },
   icons: {
@@ -78,9 +75,17 @@ const jsonLd = {
   "@type": "Person",
   name: "Arya Septian Anggara",
   description:
-    "LLM builder dan independent researcher yang membangun model bahasa kecil dari nol.",
+    "LLM builder dan independent researcher yang membangun model bahasa kecil dari nol, sistem retrieval/agent, dan dokumentasi keputusan.",
   url: "https://aryaseptian.my.id/",
-  jobTitle: "LLM builder / independent researcher",
+  jobTitle: "LLM builder / AI-ML engineer",
+  knowsAbout: [
+    "LLM pretraining",
+    "Retrieval / RAG",
+    "AI agents",
+    "Tokenizer",
+    "MLOps",
+    "Kaggle",
+  ],
   address: {
     "@type": "PostalAddress",
     addressCountry: "ID",
@@ -100,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${instrumentSerif.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${archiveSans.variable} ${archiveMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <a href="#main" className="skip-link">

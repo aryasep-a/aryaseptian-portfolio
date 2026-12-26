@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { projects } from "@/content/projects";
-import { phases, stuckItems } from "@/content/timeline";
+import { phases } from "@/content/timeline";
 import { agentPrinciples } from "@/content/system";
 import { computeItems } from "@/content/uses";
 import { WorkLedger } from "@/components/work-ledger";
-import { StatusStamp } from "@/components/status-stamp";
 import { SectionHeading } from "@/components/section-heading";
+import { QueryEvidence, type EvidenceItem } from "@/components/query-evidence";
 
 const marqueeItems = [
   "Kawi-100M",
@@ -20,67 +20,130 @@ const marqueeItems = [
   "Vercel",
 ];
 
+const evidenceItems: EvidenceItem[] = [
+  {
+    title: "Kawi-100M",
+    href: "/work/kawi-100m",
+    type: "Project / 01",
+    text: "LLM 100M dari nol; corpus 11.73B token, val loss 2.3052, base dan instruct terbit.",
+    tags: ["LLM", "Indonesia", "Released"],
+    confidence: "verified",
+  },
+  {
+    title: "Keputusan berhenti: Kawi-200M",
+    href: "/journey#kawi-200m",
+    type: "Decision / 02",
+    text: "Audit 5.2/10 dan 27 temuan; di-archive dan dihapus setelah audit penuh.",
+    tags: ["archived", "audit", "kill decision"],
+    confidence: "archived",
+  },
+  {
+    title: "agent-playbook",
+    href: "/work/agent-playbook",
+    type: "System / 03",
+    text: "60 skill universal, pytest 30 passed, dan CI aktif; sistem kerja, bukan prompt instan.",
+    tags: ["agent", "CI", "skills"],
+    confidence: "verified",
+  },
+  {
+    title: "Jekoor / tokenizer 32k",
+    href: "/work/jekoor",
+    type: "Private / 04",
+    text: "Ladder 50M→100M→200M privat; tokenizer 32k publik di Hugging Face.",
+    tags: ["private", "tokenizer", "ladder"],
+    confidence: "private",
+  },
+  {
+    title: "Prinsip evidence",
+    href: "/#about",
+    type: "Principle",
+    text: "Setiap angka punya sumber; tanpa bukti tidak dicantumkan, jadinya hanya ESTIMATED atau tidak masuk.",
+    tags: ["evidence", "principle"],
+    confidence: "verified",
+  },
+  {
+    title: "Sistem agent",
+    href: "/system",
+    type: "System / 05",
+    text: "Gate kualitas, batas keputusan, dan catatan hidup; bukan prompt instan.",
+    tags: ["agent", "gates", "playbook"],
+    confidence: "verified",
+  },
+  {
+    title: "Compute zero-budget",
+    href: "/uses",
+    type: "Setup / 06",
+    text: "GPU/TPU untuk training, CPU untuk data/CI; kuota gratis dipakai sengaja.",
+    tags: ["compute", "Kaggle", "TPU"],
+    confidence: "verified",
+  },
+];
+
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">
-              Arya Septian Anggara · LLM builder / independent researcher
-            </p>
-            <h1 className="hero-title">
-              Saya membangun model bahasa <em>dari nol</em>.
-            </h1>
-            <p className="hero-lede">
-              Korpus, tokenizer, arsitektur, training, evaluasi, dan rilis. Tanpa
-              pretrained weight, distilasi, atau API pihak ketiga — dan catatan
-              jujur soal apa yang berhenti.
-            </p>
-            <div className="hero-cta">
-              <Link href="/work" className="button button--solid">
-                Lihat karya
-              </Link>
-              <Link href="/journey" className="button button--ghost">
-                Baca jejak
-              </Link>
-            </div>
+      <section className="hero hero--desk">
+        <div className="wrap">
+          <div className="hero-topline">
+            <span>AI/ML ENGINEER / LLM FROM SCRATCH</span>
+            <span>ARCHIVE 2027 / 27 DES</span>
           </div>
 
-          <aside className="ledger-card" aria-label="Status proyek">
-            <div className="ledger-head">
-              <span>Status ledger</span>
-              <span>27 Des 2026</span>
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow hero-eyebrow">
+                Arya Septian Anggara · Indonesia
+              </p>
+              <h1 className="hero-title">
+                Saya membangun model bahasa <em>dari nol</em>.
+              </h1>
+              <p className="hero-lede">
+                Pretraining, tokenizer, SFT, evaluasi, dan rilis — plus catatan
+                jujur soal retrieval/agent dan tempat berhenti. Tanpa pretrained
+                weight, distilasi, atau API pihak ketiga di Kawi.
+              </p>
+              <div className="hero-cta">
+                <Link href="/work" className="button button--solid">
+                  Lihat karya
+                </Link>
+                <Link href="/journey" className="button button--ghost">
+                  Baca jejak
+                </Link>
+              </div>
             </div>
-            {projects.map((project) => (
-              <Link
-                href={`/work/${project.slug}`}
-                className="ledger-row"
-                key={project.slug}
-              >
-                <span className="ledger-title">
-                  {project.title}
-                  <StatusStamp
-                    status={project.status}
-                    label={project.statusLabel}
-                  />
-                </span>
-                <span className="ledger-fact">
-                  {project.metrics[0]?.value ?? "—"}
-                </span>
-                <span className="ledger-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </Link>
-            ))}
-            <div className="ledger-foot">
-              <span>Setiap angka punya sumber</span>
-              <Link href="/work">Lihat /work →</Link>
+
+            <QueryEvidence items={evidenceItems} />
+          </div>
+
+          <div className="catalog-strip">
+            <div className="catalog-strip-head">
+              <span>Index / 04 entries</span>
+              <span>Tap a folio →</span>
             </div>
-          </aside>
+            <div className="catalog-strip-grid">
+              {projects.map((project) => (
+                <Link
+                  className="catalog-entry"
+                  href={`/work/${project.slug}`}
+                  key={project.slug}
+                >
+                  <span className="catalog-folio">{project.index}</span>
+                  <span className="catalog-main">
+                    <span className="catalog-title">{project.title}</span>
+                    <span className="catalog-meta">{project.eyebrow}</span>
+                  </span>
+                  <span className="catalog-status">{project.statusLabel}</span>
+                  <span className="catalog-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
+
         <div className="hero-ghost" aria-hidden="true">
-          2026
+          04
         </div>
       </section>
 
@@ -143,6 +206,10 @@ export default function Home() {
             title="Empat proyek, satu keputusan berhenti."
             intro="Dua proyek publik, satu sistem kerja untuk agent, dan satu proyek privat. Semua punya jejak; yang tidak bisa dilacak tidak saya masukkan."
           />
+          <div className="catalog-toolbar">
+            <span>Index of work / 04 entries</span>
+            <span>Filter by visibility / status</span>
+          </div>
           <WorkLedger projects={projects} />
           <div className="section-foot">
             <Link href="/work" className="text-link">
@@ -254,7 +321,10 @@ export default function Home() {
             <Link href="/contact" className="button button--solid">
               Buka halaman kontak
             </Link>
-            <Link href={`mailto:${"aryasep.anggara@gmail.com"}`} className="text-link">
+            <Link
+              href={`mailto:${"aryasep.anggara@gmail.com"}`}
+              className="text-link"
+            >
               aryasep.anggara@gmail.com
             </Link>
           </div>
