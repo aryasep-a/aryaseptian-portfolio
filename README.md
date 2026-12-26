@@ -1,50 +1,79 @@
-# aryaseptian-portfolio
+# Arya — LLM builder from zero
 
-Portofolio statis **Arya Septian Anggara** — satu halaman dengan perkenalan, tentang, dua proyek, cara kerja, keahlian, dan kontak.
+Portofolio pribadi **Arya Septian Anggara** (Arya): model bahasa kecil yang
+dibangun dari nol, catatan keputusan, dan sistem kerja untuk AI agent.
 
-- **Stack:** HTML + CSS + JavaScript vanilla. Tanpa framework, tanpa dependensi npm.
-- **Build:** `npm run build` memvalidasi aset lokal, memeriksa sintaks `script.js`, lalu menyalin `public/` ke `dist/`.
-- **Dev:** `npm run dev` → `http://localhost:4173`
-- **Deploy:** Vercel. `vercel.json` memakai `npm run build` dan output `dist/`.
+Situs ini diuji sebagai portofolio 2027: editorial, bukan template. Bahasa
+utama Bahasa Indonesia, dengan istilah teknis Inggris sewajarnya.
+
+## Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Static export** (`output: "export"`) → `dist/`, cocok untuk Vercel/CDN statis
+- CSS murni (tanpa framework CSS) untuk tampilan editorial yang terkendali
+- `next/font` untuk Instrument Serif / Instrument Sans / JetBrains Mono
+- Tanpa database, form, auth, atau runtime API
 
 ## Struktur
 
+```text
+src/app/
+  layout.tsx              metadata, fonts, header/footer, JSON-LD
+  page.tsx                beranda: hero, prinsip, karya, jejak, sistem, setup, kontak
+  work/page.tsx           index karya + filter publik/arsip/privat
+  work/[slug]/page.tsx    case study Kawi-100M, Kawi-200M, agent-playbook, Jekoor
+  journey/page.tsx        timeline 2026 + catatan stuck + decision log
+  system/page.tsx         6 prinsip agent, loop, batas keputusan, agent-playbook
+  uses/page.tsx           compute, platform, benchmark, tooling
+  contact/page.tsx        email, social, status proyek
+  sitemap.ts / robots.ts
+src/content/              data terpusat: proyek, timeline, sistem, setup
+src/components/           header, footer, ledger, filters, diagram, copy email
+public/                   favicon, og.png
 ```
-public/
-  index.html      semua konten dan struktur halaman
-  styles.css      tema, grid, responsif, animasi
-  script.js       menu mobile, reveal on scroll, salin email, tahun
-  favicon.svg     monogram AS
-  robots.txt
-scripts/
-  build.mjs       validasi aset + build ke dist/
-  serve.mjs       server statis sederhana untuk pengembangan
-vercel.json
-```
 
-## Konten dan sumber
+## Isi & provenance
 
-Angka yang muncul di halaman tidak dikarang; semuanya diambil dari repo publik:
+| Project | Status | Bukti / catatan |
+| --- | --- | --- |
+| `Kawi-100M` | Aktif · Freeze | Repo publik, model/dataset/tokenizer HF, Space demo |
+| `Kawi-200M` | Diarsipkan / dihapus | Audit 99/99 file, 5,2/10, 27 temuan; repo dihapus |
+| `agent-playbook` | Aktif · v1.0.0 | Repo publik, 60 skill, pytest 30 passed, CI |
+| `Jekoor` | Privat | Ladder 50M→100M→200M, DataTrove, tokenizer 32k publik; detail internal tidak dipublikasikan |
 
-| Data | Sumber |
-|---|---|
-| 100M params, 5,24B training tokens, 10.000 steps, val loss 2,3052 | `aryasep-a/Kawi-100M` README |
-| 28.598 pasangan SFT, empat iterasi | `aryasep-a/Kawi-100M` README |
-| 60 skill, 3 kategori, v1.0.0 | `aryasep-a/agent-playbook` README |
-| Email dan tautan sosial | kontak di situs sebelumnya (`arya-site`) |
+Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
+**ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (disengaja tidak
+dipublikasikan), **ARCHIVED** (proyek berhenti/dihapus).
 
-Tidak ada klaim pengalaman kerja, jabatan, atau proyek yang tidak bisa diverifikasi. Foto/avatar belum diunggah; halaman ini memakai monogram typographic.
+Kawi-200M tidak punya link publik karena repo-nya dihapus; halaman case study
+menuliskan keputusan dan temuan. Jekoor tidak menampilkan audit/benchmark
+internal. `arya-site` (repo lama) diarsipkan dan tidak dijadikan acuan desain.
 
-## Lokal
+## Build & develop
 
 ```bash
-npm run dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # next build + salin out/ ke dist/
+npm run lint
 ```
 
-Build:
+Output statis ada di `dist/` (serta `out/` saat build). Untuk preview lokal:
 
 ```bash
-npm run build
+npx --yes serve dist
 ```
 
-Output statis ada di `dist/`. Build gagal kalau ada aset lokal yang tidak ditemukan atau `script.js` tidak bisa diparse.
+## Deploy Vercel
+
+Project `aryaseptian-portfolio` terhubung ke repo GitHub `aryasep-a/aryaseptian-portfolio`
+dan branch `main`. Build command `npm run build`, output directory `dist`.
+Push ke `main` memicu deploy production.
+
+Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
+
+## Catatan keamanan
+
+- Tidak ada API key/token di repo. Token Vercel/GitHub tidak disimpan di sini.
+- Tidak ada form, analytics, atau kuki aplikasi.
+- Repo lama `arya-site` diarsipkan; situs ini adalah edisi 2027.
