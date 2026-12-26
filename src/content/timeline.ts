@@ -1,126 +1,95 @@
-export type PhaseTone = "build" | "decide" | "learn" | "private";
-
-export interface Phase {
-  period: string;
-  title: string;
-  text: string;
-  tags: string[];
-  tone: PhaseTone;
+export interface TimelineFieldNote {
+  label: string;
+  problem: string;
+  decision: string;
+  open?: boolean;
 }
 
-export const phases: Phase[] = [
-  {
-    period: "Nov 2026",
-    title: "Laskar kecil",
-    text: "Custom scripting Roblox untuk kebutuhan solo developer, plus visual storytelling short-form dengan identitas visual bergaya 3D chibi vinyl / pixel-art. Ini masih di luar jalan AI, tetapi melatih cara mendesain pengalaman dan berpikir terbatas.",
-    tags: ["Dasar", "Kreatif"],
-    tone: "learn",
-  },
-  {
-    period: "Awal Des 2026",
-    title: "Fondasi & pivot",
-    text: "Kurikulum harian: Python fundamental, arsitektur LLM, dan standar industri modern. Awalnya saya merencanakan model from-scratch 0.5B–1.5B+ tanpa compute pribadi. Setelah jujur soal gap antara ambisi dan kuota, strategi berubah jadi tangga 50M → 100M → 200M dengan fondasi data/korpus yang bersih.",
-    tags: ["Belajar", "Strategi"],
-    tone: "decide",
-  },
-  {
-    period: "Des 2026",
-    title: "Kawi-100M",
-    text: "Model 100M Indonesia–Inggris dilatih dari nol: BPE tokenizer, korpus 11.73B token, pretraining 10.000 langkah, SFT 28.598 pasangan, evaluasi, dan ekspor. Base v0.5.0 dan Instruct v1.0.0 (eksperimen) terbit, dan demo Space-nya publik.",
-    tags: ["Publik", "Build"],
-    tone: "build",
-  },
-  {
-    period: "23–27 Des 2026",
-    title: "Kawi-200M & audit",
-    text: "Repo di-reset total untuk proyek Gen 1 ~200M. Korpus 2B selesai di CPU (2.202.065.740 token / 3.087.026 dokumen), benchmark 2×T4 selesai, smoke 50M dan SFT golden v2.1.0 dikunci. Audit 99/99 file memberi 5.2/10 dan 27 temuan. Pada 27 Des, proyek di-archive dan dihapus.",
-    tags: ["Build", "Audit", "Decision"],
-    tone: "decide",
-  },
-  {
-    period: "25 Des 2026",
-    title: "agent-playbook",
-    text: "Dari pengalaman stuck dan audit sendirian, saya bangun sistem kerja reusable untuk AI coding agent: 60 skill universal di tiga kategori, mengikuti agentskills.io, lolos validasi, pytest 30 passed, dan CI aktif. Reles v1.0.0.",
-    tags: ["Publik", "Build"],
-    tone: "build",
-  },
-  {
-    period: "25–27 Des 2026",
-    title: "Jekoor (privat)",
-    text: "Strategi baru: berhenti menulis semua dari nol, pakai library/tools yang matang, dan naik tangga 50M → 100M → 200M dengan satu korpus serta repretrain. Korpus DataTrove diproses di Kaggle CPU; tokenizer 32k jadi artifact publik. Repo di-reset dan strukturnya dibersihkan. Detail internal tidak dipublikasikan.",
-    tags: ["Privat", "Strategi"],
-    tone: "private",
-  },
-  {
-    period: "27 Des 2026",
-    title: "Keputusan",
-    text: "Kawi-200M di-archive dan dihapus; sunk cost diputuskan untuk berhenti. Jekoor tetap privat menuju final production, agent-playbook aktif, dan portofolio ini di-rebuild sebagai edisi 2027.",
-    tags: ["Decision"],
-    tone: "decide",
-  },
-  {
-    period: "2027",
-    title: "Edisi ini",
-    text: "Portofolio ini dibangun ulang dengan Next.js, memakai domain pribadi, dan mengarsipkan repo lama. Isinya tetap sama: bukti lebih penting daripada tempelan.",
-    tags: ["Publik", "Build"],
-    tone: "build",
-  },
-];
-
-export type StuckItem = {
-  area: string;
-  problem: string;
-  cause: string;
-  decision: string;
+export interface TimelineEntry {
+  year: string;
+  title: string;
+  paragraphs: string[];
   tags: string[];
-};
+  projectSlugs: string[];
+  fieldNote?: TimelineFieldNote;
+}
 
-export const stuckItems: StuckItem[] = [
+export const timeline: TimelineEntry[] = [
   {
-    area: "Skala Model Awal",
-    problem: "Ingin membangun 0.5B–1.5B+ tanpa GPU pribadi.",
-    cause: "Gap terlalu besar antara ambisi dan kuota compute free tier.",
-    decision: "Turun ke jalur bertahap 50M → 100M → 200M, dengan fondasi data dulu.",
-    tags: ["Strategi", "Compute"],
+    year: "2020",
+    title: "Langkah pertama & toko online",
+    paragraphs: [
+      "Sekolah vokasional HTML/CSS: portofolio sederhana, kartu web, dan halaman kecil. Toko online berhenti di manajemen stok dan pembayaran karena belum memahami cara kerja API.",
+    ],
+    tags: ["HTML/CSS", "vokasional", "API"],
+    projectSlugs: ["toko-online"],
+    fieldNote: {
+      label: "Field note / 2020",
+      problem: "Berhenti di stok & pembayaran.",
+      decision: "Belajar bertahap ke JS/Python dan konsep backend.",
+    },
   },
   {
-    area: "Kaggle 2× T4 Memory (Kawi-200M)",
-    problem: "mb4_acc4_gc_off dan mb8_acc2_gc_off OOM; gc_on lambat (13.0–13.8k tok/s).",
-    cause: "Batas VRAM per T4 dan overhead recomputation.",
-    decision: "Pakai mb2_acc8_gc_off (16.183,3 tok/s) untuk benchmark.",
-    tags: ["Kawi-200M", "Benchmark"],
+    year: "2023",
+    title: "Python, JavaScript & bot Telegram",
+    paragraphs: [
+      "Sistem kasir dan kalkulator. Bot pertama dibaca dari repo open-source, dipelajari tiap file, lalu ditulis ulang sampai mandiri. Lalu layanan bot kustom/custom.",
+    ],
+    tags: ["Python", "JS", "Telegram", "custom bot"],
+    projectSlugs: ["bot-telegram"],
   },
   {
-    area: "Reliabilitas Training (Kawi-200M)",
-    problem: "Risiko progres hilang saat sesi Kaggle terputus, bug DDP/sharding, dan tokens_seen meleset.",
-    cause: "Upload checkpoint tidak atomic, TokenDataset belum shard-aware, skip step GradScaler, dan weights_only=False.",
-    decision: "Full audit (5.2/10, 27 temuan) memunculkan keputusan archive & stop untuk Kawi-200M.",
-    tags: ["Kawi-200M", "Reliability"],
+    year: "2024",
+    title: "Web modern lewat proyek kecil",
+    paragraphs: [
+      "PHP, Python, React, dan Tailwind untuk memahami bagaimana komponen saling terhubung. Fondasi untuk web, bot, dan otomasi berikutnya.",
+    ],
+    tags: ["PHP", "React", "Tailwind", "fondasi"],
+    projectSlugs: ["web-exploration"],
   },
   {
-    area: "Drift Dokumentasi & Versi (Kawi-200M)",
-    problem: "Versi kode vs dokumen tidak sinkron (0.1.6–0.2.6), dan gradient_checkpointing mismatch di eval.",
-    cause: "Iterasi cepat tanpa sinkronisasi otomatis.",
-    decision: "Jadikan disiplin versioning dan living decisions sebagai pelajaran, bukan sekadar catatan.",
-    tags: ["Kawi-200M", "Process"],
+    year: "2025",
+    title: "Game dev & alat Roblox",
+    paragraphs: [
+      "Eksperimen Godot/Go berhenti sebelum selesai. Roblox Studio/Lua menghasilkan sistem siap jual: panel musik, emote, dan toko untuk solo developer.",
+    ],
+    tags: ["Godot", "Go", "Lua", "Roblox"],
+    projectSlugs: ["godot-go", "roblox-tools"],
+    fieldNote: {
+      label: "Field note / 2025",
+      problem: "Game berhenti sebelum selesai.",
+      decision: "Pivot ke Roblox Lua, lalu bot/web/AI.",
+    },
   },
   {
-    area: "Efisiensi Kuota Compute",
-    problem: "Kuota GPU/TPU free tier habis kalau dipakai untuk test/lint ringan.",
-    cause: "Jalur CPU vs akselerator belum dipisah.",
-    decision: "CPU test/lint ke GitHub Actions; Kaggle GPU/TPU khusus training dan benchmark.",
-    tags: ["Process", "Compute"],
-  },
-  {
-    area: "Sunk Cost & Burnout",
-    problem: "Terlalu banyak perbaikan P0 menumpuk di satu repo, ditulis sendirian.",
-    cause: "Menulis terlalu banyak komponen dari nol sekaligus.",
-    decision: "Berani archive & drop Kawi-200M, pindah ke library siap pakai di Jekoor secara privat.",
-    tags: ["Decision", "Kesehatan kerja"],
+    year: "2026",
+    title: "Web, bot, automasi, AI/LLM & agent",
+    paragraphs: [
+      "Musidol bot musik Telegram; portofolio bahasa Indonesia/Inggris; kurikulum harian AI engineering; agent-playbook; Kawi-100M; Kawi-200M; dan Jekoor. Skala realistis turun ke tangga 50M→100M→200M.",
+      "Kawi-200M di-reset, dikembangkan sampai 2B korpus, lalu di-archive/dihapus setelah audit. Kawi-100M menjadi freeze aktif; agent-playbook rilis v1.0.0; Jekoor privat dengan ladder 50M→100M→200M.",
+    ],
+    tags: ["Musidol", "LLM", "agents", "Kawi", "Jekoor", "portfolio"],
+    projectSlugs: [
+      "portfolio-sites",
+      "musidol",
+      "agent-playbook",
+      "kawi-100m",
+      "kawi-200m",
+      "jekoor",
+    ],
+    fieldNote: {
+      label: "Field note / 2026",
+      problem: "0.5B–1.5B+ terlalu jauh dengan kuota free tier; Kawi-200M OOM di konfigurasi lebih besar dan audit 5.2/10.",
+      decision: "Turun ke tangga 50M/100M/200M; Kawi-200M di-archive & dihapus; pindah ke Jekoor dan agent-playbook.",
+      open: true,
+    },
   },
 ];
 
-export const withheldStuck = {
-  title: "Catatan Jekoor — internal, tidak dipublikasikan",
-  text: "Catatan teknis Jekoor sengaja tidak dipublikasikan. Yang dipublikasikan hanya ringkasan strategi dan artifact tokenizer 32k.",
-};
+export const decisionLog = [
+  "Pivot 0.5B–1.5B+ → tangga 50M/100M/200M.",
+  "Archive & drop Kawi-200M setelah audit 5.2/10.",
+  "Jekoor: library/tools matang + repretrain, bukan menulis semuanya.",
+  "CPU test/lint ke GitHub Actions; Kaggle untuk training/benchmark.",
+  "Tokenisasi ditahan sampai fix kritis (privat).",
+];

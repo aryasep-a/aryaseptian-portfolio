@@ -1,0 +1,151 @@
+import Link from "next/link";
+import { SectionHeading } from "@/components/section-heading";
+import { fieldNotes, noteCounts } from "@/content/notes";
+import { projects } from "@/content/projects";
+
+export const metadata = {
+  title: "Catatan / 9 field notes",
+  description:
+    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5.2/10, kuota compute, dan catatan privat Jekoor.",
+  alternates: { canonical: "/notes" },
+};
+
+export default function NotesPage() {
+  const publicNotes = fieldNotes.filter((note) => note.visibility === "Publik");
+  const privateNotes = fieldNotes.filter((note) => note.visibility !== "Publik");
+
+  return (
+    <>
+      <section className="page-hero page-hero-notes">
+        <div className="page-hero-copy">
+          <p className="kicker">Field notes / 9</p>
+          <h1>
+            Yang gagal, <em>tertulis.</em>
+          </h1>
+          <p className="hero-lede">
+            Catatan masalah, akar, dan keputusan — bukan versi yang sudah
+            dirapikan jadi cerita sukses. 01–06 publik, 07–09 privat/ringkas.
+          </p>
+          <div className="hero-actions">
+            <Link className="button" href="/work">
+              Lihat ledger
+            </Link>
+            <Link className="button button-ghost" href="/journey">
+              Buka jejak
+            </Link>
+          </div>
+        </div>
+        <aside className="page-aside" aria-label="Ringkasan catatan">
+          <div className="aside-row">
+            <span>Total</span>
+            <strong>9</strong>
+          </div>
+          <div className="aside-row">
+            <span>Publik</span>
+            <strong>{noteCounts.public}</strong>
+          </div>
+          <div className="aside-row">
+            <span>Privat / ringkas</span>
+            <strong>{noteCounts.private}</strong>
+          </div>
+          <div className="aside-row">
+            <span>Tahun</span>
+            <strong>2020 / 2025 / 2026</strong>
+          </div>
+          <p className="aside-note">
+            Catatan Jekoor 07–09 sengaja privat/ringkas; detail internal tidak
+            dipublikasikan.
+          </p>
+        </aside>
+      </section>
+
+      <section className="section notes-section" aria-labelledby="notes-list-title">
+        <SectionHeading
+          index="01"
+          eyebrow="Field notes / semua"
+          title="9 catatan, 3 akar masalah."
+          note="Akar masalah yang berulang: gap compute, batas publikasi, dan disiplin versioning/audit."
+        />
+
+        <div className="note-index">
+          <p className="eyebrow">Publik / detail</p>
+          <div className="note-grid">
+            {publicNotes.map((note) => (
+              <NoteCard note={note} key={note.slug} />
+            ))}
+          </div>
+        </div>
+
+        <div className="note-index">
+          <p className="eyebrow">Privat / ringkas</p>
+          <div className="note-grid">
+            {privateNotes.map((note) => (
+              <NoteCard note={note} key={note.slug} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section notes-privacy" aria-labelledby="notes-privacy-title">
+        <SectionHeading
+          index="02"
+          eyebrow="Privasi / batas publikasi"
+          title="Jekoor tidak dibuka dari catatan."
+          note="Catatan 07–09 hanya strategi/ringkasan; audit, benchmark, pipeline, dan incident internal tetap privat."
+        />
+        <div className="privacy-strip">
+          <div>
+            <p className="eyebrow">Privat / ringkas</p>
+            <h3>Catatan Jekoor: ringkas, tanpa detail internal.</h3>
+            <p>
+              Untuk detail pipeline, hasil audit, dan incident, hubungi lewat
+              kontak jika relevan; publik tidak akan menampilkan temuan internal.
+            </p>
+          </div>
+          <Link className="text-link" href="/contact">
+            Hubungi / pertanyaan →
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function NoteCard({ note }: { note: (typeof fieldNotes)[number] }) {
+  return (
+    <article className="note-card" data-visibility={note.visibility}>
+      <div className="card-topline">
+        <span className="card-index">{note.index}</span>
+        <span className="status-pill">{note.visibility}</span>
+      </div>
+      <h3>{note.title}</h3>
+      <p className="card-scope">
+        {note.year} · {note.tags.join(" / ")}
+      </p>
+      <dl className="note-list">
+        <div>
+          <dt>Masalah</dt>
+          <dd>{note.problem}</dd>
+        </div>
+        <div>
+          <dt>Akar</dt>
+          <dd>{note.root}</dd>
+        </div>
+        <div>
+          <dt>Keputusan</dt>
+          <dd>{note.decision}</dd>
+        </div>
+      </dl>
+      <div className="note-projects">
+        {note.projectSlugs?.map((slug) => {
+          const project = projects.find((item) => item.slug === slug);
+          return project ? (
+            <Link key={slug} href={`/work/${slug}`}>
+              {project.title}
+            </Link>
+          ) : null;
+        })}
+      </div>
+    </article>
+  );
+}

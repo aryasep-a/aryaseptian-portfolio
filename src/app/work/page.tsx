@@ -1,61 +1,111 @@
-import type { Metadata } from "next";
-import { projects } from "@/content/projects";
-import { ProjectFilters } from "@/components/project-filters";
+import Link from "next/link";
+import { ProjectLedger } from "@/components/project-ledger";
+import { SectionHeading } from "@/components/section-heading";
+import { fieldNotes } from "@/content/notes";
+import { projects, spotlightProjects } from "@/content/projects";
 
-export const metadata: Metadata = {
-  title: "Karya",
+export const metadata = {
+  title: "Karya / 11 project",
   description:
-    "Empat proyek: Kawi-100M, Kawi-200M yang di-archive, agent-playbook, dan Jekoor privat. Filter publik, arsip, dan privat.",
+    "Ledger lengkap 11 project Arya: spotlight 4, lama/berhenti, produk, dan privat. Filter per tahun dan status.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   return (
-    <section className="section section--page">
-      <div className="wrap">
-        <div className="page-head">
-          <p className="eyebrow">Karya / index</p>
-          <h1>Empat proyek,<br />satu keputusan berhenti.</h1>
-          <p className="page-lede">
-            Publik bisa ditelusuri, arsip jujur ditampilkan, dan yang privat
-            tidak diceritakan detailnya. Filter di bawah ini hanya mengubah
-            tampilan, bukan isi.
+    <>
+      <section className="page-hero page-hero-work">
+        <div className="page-hero-copy">
+          <p className="kicker">Karya / ledger 11</p>
+          <h1>
+            Semua yang pernah <em>dijalankan.</em>
+          </h1>
+          <p className="hero-lede">
+            Spotlight 4 dilihat penuh; sisanya tetap masuk. Project lama, yang
+            berhenti, produk, dan privat tidak dibuang dari record.
+          </p>
+          <div className="hero-actions">
+            <Link className="button" href="/journey">
+              Lihat jejak 2020–2026
+            </Link>
+            <Link className="button button-ghost" href="/contact">
+              Tanya / kirim email
+            </Link>
+          </div>
+        </div>
+        <aside className="page-aside" aria-label="Ringkasan karya">
+          <div className="aside-row">
+            <span>Spotlight</span>
+            <strong>4</strong>
+          </div>
+          <div className="aside-row">
+            <span>Total project</span>
+            <strong>11</strong>
+          </div>
+          <div className="aside-row">
+            <span>Tahun</span>
+            <strong>2020–2026</strong>
+          </div>
+          <div className="aside-row">
+            <span>Catatan</span>
+            <strong>9</strong>
+          </div>
+          <p className="aside-note">
+            Public / private / no-public-repo ditampilkan sebagai status. Repo
+            yang dihapus tidak punya link mati.
+          </p>
+        </aside>
+      </section>
+
+      <section className="section ledger-section" aria-labelledby="ledger-title">
+        <SectionHeading
+          index="01"
+          eyebrow="Full ledger / filter per tahun"
+          title="11 baris, 11 keputusan."
+          note="Spotlight ditandai; filter spotlight memunculkan 4. Untuk project privat/produk, detail internal tidak dipublikasikan."
+        />
+        <ProjectLedger projects={projects} />
+      </section>
+
+      <section className="section work-notes" aria-labelledby="work-notes-title">
+        <SectionHeading
+          index="02"
+          eyebrow="Catatan terkait"
+          title="Yang perlu dibaca sebelum menyimpulkan."
+          note="Tiga catatan dari ledger: skala awal, OOM Kawi-200M, dan audit 5.2/10. Semua catatan ada di /notes."
+        />
+        <div className="note-grid">
+          {fieldNotes.slice(0, 3).map((note) => (
+            <article className="note-card" key={note.slug}>
+              <div className="card-topline">
+                <span className="card-index">{note.index}</span>
+                <span className="status-pill">{note.visibility}</span>
+              </div>
+              <h3>
+                <Link href="/notes">{note.title}</Link>
+              </h3>
+              <p className="card-scope">
+                {note.year} · {note.tags.join(" / ")}
+              </p>
+              <p>
+                <strong>Masalah:</strong> {note.problem}
+              </p>
+              <p>
+                <strong>Keputusan:</strong> {note.decision}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="journey-footer">
+          <Link className="text-link" href="/notes">
+            Buka semua catatan →
+          </Link>
+          <p className="muted">
+            {spotlightProjects.length} spotlight / {projects.length} total /{" "}
+            {fieldNotes.length} field note
           </p>
         </div>
-
-        <ProjectFilters projects={projects} />
-
-        <div className="confidence-key" aria-label="Keterangan kepastian">
-          <div>
-            <span className="key-dot key-dot--verified" aria-hidden="true" />
-            <strong>VERIFIED</strong>
-            <span>ada bukti publik / data internal terdokumentasi</span>
-          </div>
-          <div>
-            <span className="key-dot key-dot--estimated" aria-hidden="true" />
-            <strong>ESTIMATED</strong>
-            <span>perkiraan dari data terukur</span>
-          </div>
-          <div>
-            <span className="key-dot key-dot--private" aria-hidden="true" />
-            <strong>PRIVATE</strong>
-            <span>detail disengaja tidak dipublikasikan</span>
-          </div>
-          <div>
-            <span className="key-dot key-dot--archived" aria-hidden="true" />
-            <strong>ARCHIVED</strong>
-            <span>proyek berhenti / dihapus</span>
-          </div>
-        </div>
-
-        <div className="work-note">
-          <p>
-            <strong>Catatan:</strong> Kawi-200M tidak punya link publik karena
-            repo-nya dihapus; halaman case study-nya tetap menuliskan keputusan
-            dan temuan. Jekoor tetap privat; yang publik hanyalah organisasi dan
-            tokenizer 32k.
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

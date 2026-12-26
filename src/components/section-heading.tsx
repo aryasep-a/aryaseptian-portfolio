@@ -1,24 +1,24 @@
 export function SectionHeading({
   index,
-  label,
+  eyebrow,
   title,
-  intro,
+  note,
 }: {
   index: string;
-  label: string;
+  eyebrow: string;
   title: string;
-  intro?: string;
+  note?: string;
 }) {
   return (
-    <div className="section-head">
+    <header className="section-head">
       <div className="section-index" aria-hidden="true">
         {index}
       </div>
-      <div className="section-title-wrap">
-        <p className="eyebrow">{label}</p>
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
-        {intro && <p className="section-intro">{intro}</p>}
+        {note ? <p className="section-note">{note}</p> : null}
       </div>
-    </div>
+    </header>
   );
 }

@@ -1,38 +1,49 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { RevealObserver } from "@/components/reveal-observer";
+import { site, socials } from "@/content/site";
 import "./globals.css";
 
-const archiveSans = Archivo({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-archive-sans",
+  variable: "--font-display",
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const archiveMono = IBM_Plex_Mono({
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
   weight: ["400", "500"],
-  variable: "--font-archive-mono",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
   title: {
-    default: "Arya — LLM builder from zero",
+    default: "Arya — Build from zero",
     template: "%s · Arya",
   },
   description:
-    "Portofolio Arya Septian Anggara: LLM dari nol, sistem retrieval/agent, catatan keputusan, dan evidence AI/ML.",
-  applicationName: "Arya — LLM builder from zero",
+    "Portofolio Arya Septian Anggara: LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2027.",
+  applicationName: "Arya — Build from zero",
   keywords: [
     "LLM",
     "AI/ML engineer",
-    "retrieval",
-    "RAG",
-    "Indonesian NLP",
     "pretraining",
     "tokenizer",
+    "SFT",
+    "Indonesian NLP",
+    "agent skills",
     "Kawi",
     "agent-playbook",
     "Jekoor",
@@ -43,25 +54,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Arya — LLM builder from zero",
-    title: "Arya — LLM builder from zero",
+    siteName: "Arya — Build from zero",
+    title: "Arya — Build from zero",
     description:
-      "LLM dari nol, sistem retrieval/agent, catatan keputusan, dan evidence AI/ML.",
+      "LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2027.",
     url: "https://aryaseptian.my.id/",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Arya — LLM builder from zero / archive console",
+        alt: "Arya — Build from zero / blueprint portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arya — LLM builder from zero",
+    title: "Arya — Build from zero",
     description:
-      "LLM dari nol, sistem retrieval/agent, catatan keputusan, dan evidence AI/ML.",
+      "LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML.",
     images: ["/og.png"],
   },
   icons: {
@@ -78,43 +89,32 @@ const jsonLd = {
     "LLM builder dan independent researcher yang membangun model bahasa kecil dari nol, sistem retrieval/agent, dan dokumentasi keputusan.",
   url: "https://aryaseptian.my.id/",
   jobTitle: "LLM builder / AI-ML engineer",
+  email: site.email,
+  sameAs: socials.map((social) => social.href),
   knowsAbout: [
-    "LLM pretraining",
-    "Retrieval / RAG",
-    "AI agents",
+    "Pretraining",
     "Tokenizer",
-    "MLOps",
-    "Kaggle",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "ID",
-  },
-  sameAs: [
-    "https://github.com/aryasep-a",
-    "https://huggingface.co/aryasptn-a",
-    "https://huggingface.co/KawiLM",
-    "https://huggingface.co/Jekoor",
-    "https://www.reddit.com/u/aryasep-a",
+    "SFT",
+    "Agent skills",
+    "Retrieval",
+    "AI/ML engineering",
   ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="id"
-      className={`${archiveSans.variable} ${archiveMono.variable} h-full`}
-    >
-      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
-        <a href="#main" className="skip-link">
-          Langsung ke isi
+    <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
+        <a id="top" href="#main" className="skip-link">
+          Lewat ke konten
         </a>
         <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
+        <RevealObserver />
+        <main id="main">{children}</main>
         <SiteFooter />
         <script
           type="application/ld+json"

@@ -6,7 +6,7 @@ export const site = {
   email: "aryasep.anggara@gmail.com",
   url: "https://aryaseptian.my.id",
   updated: "27 Desember 2026",
-  edition: "Edisi 2027",
+  edition: "Blueprint / 2027",
   bio: "Saya membangun model bahasa kecil dari nol dan menuliskan keputusan, angka, dan batasnya. Fokus: pretraining, kurasi korpus, tokenizer, SFT, benchmark GPU/TPU dengan budget nol — plus catatan retrieval/agent.",
 };
 
@@ -65,30 +65,18 @@ export const orgs = [
 export const nav = [
   { label: "Karya", href: "/work" },
   { label: "Jejak", href: "/journey" },
-  { label: "Sistem", href: "/system" },
-  { label: "Setup", href: "/uses" },
+  { label: "Catatan", href: "/notes" },
+  { label: "Manual", href: "/manual" },
+  { label: "Lab", href: "/lab" },
   { label: "Kontak", href: "/contact" },
 ];
 
-export const principles = [
-  {
-    id: "01",
-    title: "Zero-budget builder",
-    text: "Kuota gratis dan infrastruktur publik bukan alasan untuk menyembunyikan biaya. Batas itu dirancang sejak awal: apa yang dilatih di GPU, apa yang diproses di CPU, dan mana yang dulu tidak masuk jalur.",
-  },
-  {
-    id: "02",
-    title: "Evidence over hype",
-    text: "Setiap angka dan klaim punya sumber. Yang tidak bisa dilacak diberi label ESTIMATED, UNVERIFIED, atau tidak dicantumkan. Hasil yang jujur lebih berguna daripada yang terlihat hebat.",
-  },
-  {
-    id: "03",
-    title: "Solo-team discipline",
-    text: "Branch per fitur/kategori, PR, linting/CI otomatis, dan keputusan diperbarui di tempat. Proyek solo tetap butuh disiplin rekayasa, bukan sekadar semangat.",
-  },
-  {
-    id: "04",
-    title: "Cross-platform by default",
-    text: "Kode dan pipeline dirancang untuk jalan di Termux, PC, Kaggle, dan GitHub Actions. Lingkatan adalah bagian dari desain, bukan pelengkap.",
-  },
-] as const;
+export const spotlightSlugs = [
+  "kawi-100m",
+  "kawi-200m",
+  "agent-playbook",
+  "jekoor",
+];
+
+export const allProjectCount = 11;
+export const yearRange = "2020–2026";

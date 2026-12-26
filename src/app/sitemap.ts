@@ -7,7 +7,15 @@ const updated = new Date("2026-12-27T00:00:00.000Z");
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/work", "/journey", "/system", "/uses", "/contact"];
+  const staticRoutes = [
+    "",
+    "/work",
+    "/journey",
+    "/notes",
+    "/manual",
+    "/lab",
+    "/contact",
+  ];
 
   return [
     ...staticRoutes.map((route) => ({

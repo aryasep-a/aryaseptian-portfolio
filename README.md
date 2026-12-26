@@ -1,82 +1,75 @@
-# Arya — Archive Console
+# Arya — Build Sheet
 
 Portofolio pribadi **Arya Septian Anggara** (Arya): model bahasa kecil yang
-dibangun dari nol, catatan keputusan, dan sistem kerja untuk AI agent.
+dibangun dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Situs
+ini adalah **Blueprint/Build Sheet** — bukan kloning desain lama, bukan template,
+dan bukan sekadar perubahan warna.
 
-Situs ini didesain sebagai **Archive Console**: arah **A (cold console / data
-desk)** dipadukan dengan **C (archive catalog)**. Grid kaku, warna dingin, folio
-index, metadata kepastian, dan sebuah query console lokal. Bukan template, dan
-bukan tiru konsep website lain. RAG hanya satu kemungkinan arah isi; situs ini
-tidak mengklaim proyek RAG publik atau jawaban LLM.
+Situs menyajikan **11 proyek**, **9 field notes**, dan satu ruang kerja yang
+jelas membedakan hal yang sudah diuji, yang diproyeksikan, dan yang sengaja
+tidak dipublikasikan.
 
 ## Design
 
-- **A — Cold console / data desk:** graphite/ice blue, grid kaku, tata letak
-  workspace, dan teks metadata mono.
-- **C — Archive catalog:** folio `01`–`04`, index entry, label `DOC` /
-  `INDEX` / `SOURCE`, dan stamp status.
-
-Detail palet, tipografi, IA, perilaku query, aksesibilitas, dan batas konten
-ada di [`docs/design.md`](docs/design.md).
+- **Konsep A — Blueprint / Build Sheet:** paper hangat, ink, biru
+  `#1D4ED8`, dan merah `#D8442C` untuk status berhenti/arsip.
+- Grid 12 kolom, garis 64px, crop marks, folio, dan metadata mono seperti
+  lembar kerja teknis.
+- **Bricolage Grotesque** untuk display, **IBM Plex Sans** untuk body, dan
+  **IBM Plex Mono** untuk label/folio/angka.
+- Motion ringan: reveal section saat masuk viewport, smooth scroll, dan state
+  interaktif. `prefers-reduced-motion` mematikan animasi.
+- Tidak ada foto/avatar/logo `AS`; identitas hanya nama, email, dan tautan
+  sosial yang ada.
 
 ## Stack
 
-- **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Static export** (`output: "export"`) → `dist/`, cocok untuk Vercel/CDN statis
-- CSS murni (tanpa framework CSS) untuk tampilan terkendali
-- `next/font` untuk **Archivo** dan **IBM Plex Mono**
-- Tanpa database, form, auth, atau runtime API
+- **Next.js 16.5.3** (App Router) + **React 19.3.1** + **TypeScript**
+- **Static export** (`output: "export"`, `trailingSlash: true`) → `dist/`
+- CSS murni, tanpa framework CSS; `next/font` untuk tiga font di atas
+- Tanpa database, form, auth, runtime API, atau kunci rapat di repo
 
-## Struktur
+## Rute
 
-```text
-src/app/
-  layout.tsx              metadata, fonts, header/footer, JSON-LD
-  page.tsx                beranda: hero/query, index strip, prinsip, karya, jejak, sistem, setup, kontak
-  work/page.tsx           index karya + filter publik/arsip/privat
-  work/[slug]/page.tsx    case study Kawi-100M, Kawi-200M, agent-playbook, Jekoor
-  journey/page.tsx        timeline 2026 + catatan stuck + decision log
-  system/page.tsx         6 prinsip agent, loop, batas keputusan, agent-playbook
-  uses/page.tsx           compute, platform, benchmark, tooling
-  contact/page.tsx        email, social, status proyek
-  sitemap.ts / robots.ts
-src/content/              data terpusat: proyek, timeline, sistem, setup
-src/components/           header, footer, ledger, filters, diagram, query console, copy email
-docs/design.md            catatan desain dan batasan
-public/                   favicon, og.png
-```
+| Rute | Isi |
+| --- | --- |
+| `/` | Hero, spotlight 4, ledger 11, preview journey, notes, manual/lab |
+| `/work/` | Ledger 11 proyek + filter `all`, `spotlight`, `2020`–`2026` |
+| `/work/[slug]/` | 11 case study, termasuk arsip/privat |
+| `/journey/` | 5 entry timeline, 11 tautan proyek, 3 catatan, 5 decision log |
+| `/notes/` | 9 field notes (01–09), label Publik/Privat |
+| `/manual/` | 6 prinsip, 6 langkah loop, 2 batas, 2 living decisions |
+| `/lab/` | 4 compute, 3 benchmark, 4 platform, 10 tooling |
+| `/contact/` | Email, sosial, status proyek, plan kerja |
+| `404` / `sitemap.xml` / `robots.txt` | Halaman tidak ditemukan, sitemap, dan aturan bot |
 
-## Query console (local index)
-
-`src/components/query-evidence.tsx` mencari kurasi `EvidenceItem[]` di
-beranda. Ini **keyword match di sisi klien**, bukan chatbot, RAG chat, atau API:
-
-- Tanpa LLM, database, atau request network.
-- Mencari judul, tipe, teks, confidence, dan tags.
-- Query kosong menunjukkan empat entri pertama; hasil kosong menjelaskan bahwa
-  ini bukan chatbot.
-- Setiap hasil menautkan ke case study atau section yang relevan.
-
-Ini sengaja disebut **local index / evidence list**, bukan RAG assistant. RAG
-bisa jadi lapisan isi masa depan hanya ada dengan korpus, retrieval, sitasi,
-dan batas no-hallucination yang jelas.
+Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
+`notes.ts` (9 entri), `system.ts`, dan `uses.ts`.
 
 ## Isi & provenance
 
-| Project | Status | Bukti / catatan |
-| --- | --- | --- |
-| `Kawi-100M` | Aktif · Freeze | Repo publik, model/dataset/tokenizer HF, Space demo |
-| `Kawi-200M` | Diarsipkan / dihapus | Audit 99/99 file, 5,2/10, 27 temuan; repo dihapus |
-| `agent-playbook` | Aktif · v1.0.0 | Repo publik, 60 skill, pytest 30 passed, CI |
-| `Jekoor` | Privat | Ladder 50M→100M→200M, DataTrove, tokenizer 32k publik; detail internal tidak dipublikasikan |
+- **Kawi-100M** — aktif/freeze: 11,73B korpus, 5,24B trained, 10.000 steps,
+  val loss 2.3052, dan hasil eval/ instruct yang terdokumentasi. Repo publik,
+  model/dataset HF, dan demo Space; tokenizer publik tidak di-link karena
+  aksesnya belum terbuka.
+- **Kawi-200M** — arsip/dihapus: audit 5,2/10 dengan 27 temuan, 2B korpus,
+  OOM, dan throughput 16.183,3 tok/s. Tidak ada link publik karena repo
+  dihapus; halaman berisi keputusan dan temuan.
+- **agent-playbook** — aktif v1.0.0: repo publik, 60 skill, 30 test, CI.
+- **Jekoor** — privat: org HF dan tokenizer 32k publik; ladder 50M→100M→200M
+  dan detail pipeline tidak dipublikasikan. Tanpa audit/benchmark internal.
+- **portfolio-sites**, **musidol**, **roblox-tools**, **godot-go**,
+  **web-exploration**, **bot-telegram**, dan **toko-online** — masing-masing
+  status, batas, dan kesimpulan sesuai data; yang berhenti/diarsipkan ditandai
+  eksplisit.
 
 Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
-**ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (disengaja tidak
-dipublikasikan), **ARCHIVED** (proyek berhenti/dihapus).
+**ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (sengaja tidak
+dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 
-Kawi-200M tidak punya link publik karena repo-nya dihapus; halaman case study
-menuliskan keputusan dan temuan. Jekoor tidak menampilkan audit/benchmark
-internal. `arya-site` (repo lama) diarsipkan dan tidak dijadikan acuan desain.
+Kawi-200M tidak punya link publik karena repo-nya dihapus. Jekoor tidak
+menampilkan audit/benchmark internal. `arya-site` (repo lama) diarsipkan dan
+tidak dijadikan acuan desain.
 
 ## Build & develop
 
@@ -87,7 +80,7 @@ npm run build    # next build + salin out/ ke dist/
 npm run lint
 ```
 
-Output statis ada di `dist/` (serta `out/` saat build). Untuk preview lokal:
+Output statis ada di `dist/` (serta `out/` saat build). Preview lokal:
 
 ```bash
 npx --yes serve dist
@@ -95,18 +88,26 @@ npx --yes serve dist
 
 ## Deploy Vercel
 
-Project `aryaseptian-portfolio` terhubung ke repo GitHub `aryasep-a/aryaseptian-portfolio`
-dan branch `main`. Build command `npm run build`, output directory `dist`.
-Push ke `main` memicu deploy production.
+Project `aryaseptian-portfolio` terhubung ke repo GitHub
+`aryasep-a/aryaseptian-portfolio` dan branch `main`. Build command
+`npm run build`, output directory `dist`. Push ke `main` memicu deploy
+production.
 
 Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
 
 ## Quality checks
 
-- `npm run build` harus selesai dengan 14 route statis.
-- Cek interaktivitas: query cepat, no-match, filter `/work`, mobile menu.
-- Cek responsif di 390px dan 1440px: tanpa horizontal overflow.
-- Cek jalur internal, `og.png`, favicon, dan halaman case study privat/arsip.
+- `npm run build` menghasilkan 22 halaman statis; `npm run lint` bersih.
+- `/work/` memfilter 11 → 4 (Spotlight 4) → 6 (2026) → 1 (2020) → 11 (Semua).
+- Mobile 390px, tablet 768px, desktop 1024px, dan 1440px: tanpa horizontal
+  overflow di 18 rute konten.
+- Reveal section berjalan saat masuk viewport dan mati pada
+  `prefers-reduced-motion`.
+- Copy email berfungsi, termasuk fallback `execCommand` ketika Clipboard API
+  ditolak.
+- Internal link, `og.png` 1200×630, `favicon.svg`, `sitemap.xml`, dan
+  `robots.txt` ada/dicek.
+- Proyek privat/arsip tidak menampilkan link mati atau data internal.
 
 ## Catatan keamanan
 

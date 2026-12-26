@@ -1,333 +1,284 @@
 import Link from "next/link";
-import { projects } from "@/content/projects";
-import { phases } from "@/content/timeline";
-import { agentPrinciples } from "@/content/system";
-import { computeItems } from "@/content/uses";
-import { WorkLedger } from "@/components/work-ledger";
+import { LayerBoard } from "@/components/layer-board";
+import { ProjectLedger } from "@/components/project-ledger";
 import { SectionHeading } from "@/components/section-heading";
-import { QueryEvidence, type EvidenceItem } from "@/components/query-evidence";
+import { computeItems } from "@/content/uses";
+import { agentPrinciples } from "@/content/system";
+import { fieldNotes } from "@/content/notes";
+import { orgs } from "@/content/site";
+import { spotlightProjects, projects } from "@/content/projects";
+import { timeline } from "@/content/timeline";
 
-const marqueeItems = [
-  "Kawi-100M",
-  "Kawi-200M",
-  "agent-playbook",
-  "Jekoor",
-  "BPE",
-  "PyTorch",
-  "Kaggle T4×2",
-  "TPU v5e-8",
-  "Hugging Face",
-  "Vercel",
-];
-
-const evidenceItems: EvidenceItem[] = [
-  {
-    title: "Kawi-100M",
-    href: "/work/kawi-100m",
-    type: "Project / 01",
-    text: "LLM 100M dari nol; corpus 11.73B token, val loss 2.3052, base dan instruct terbit.",
-    tags: ["LLM", "Indonesia", "Released"],
-    confidence: "verified",
-  },
-  {
-    title: "Keputusan berhenti: Kawi-200M",
-    href: "/journey#kawi-200m",
-    type: "Decision / 02",
-    text: "Audit 5.2/10 dan 27 temuan; di-archive dan dihapus setelah audit penuh.",
-    tags: ["archived", "audit", "kill decision"],
-    confidence: "archived",
-  },
-  {
-    title: "agent-playbook",
-    href: "/work/agent-playbook",
-    type: "System / 03",
-    text: "60 skill universal, pytest 30 passed, dan CI aktif; sistem kerja, bukan prompt instan.",
-    tags: ["agent", "CI", "skills"],
-    confidence: "verified",
-  },
-  {
-    title: "Jekoor / tokenizer 32k",
-    href: "/work/jekoor",
-    type: "Private / 04",
-    text: "Ladder 50M→100M→200M privat; tokenizer 32k publik di Hugging Face.",
-    tags: ["private", "tokenizer", "ladder"],
-    confidence: "private",
-  },
-  {
-    title: "Prinsip evidence",
-    href: "/#about",
-    type: "Principle",
-    text: "Setiap angka punya sumber; tanpa bukti tidak dicantumkan, jadinya hanya ESTIMATED atau tidak masuk.",
-    tags: ["evidence", "principle"],
-    confidence: "verified",
-  },
-  {
-    title: "Sistem agent",
-    href: "/system",
-    type: "System / 05",
-    text: "Gate kualitas, batas keputusan, dan catatan hidup; bukan prompt instan.",
-    tags: ["agent", "gates", "playbook"],
-    confidence: "verified",
-  },
-  {
-    title: "Compute zero-budget",
-    href: "/uses",
-    type: "Setup / 06",
-    text: "GPU/TPU untuk training, CPU untuk data/CI; kuota gratis dipakai sengaja.",
-    tags: ["compute", "Kaggle", "TPU"],
-    confidence: "verified",
-  },
-];
+export const metadata = {
+  title: "Build from zero · Arya",
+  description:
+    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 11 proyek, 5 tahun, 4 spotlight.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
+  const latest = timeline[timeline.length - 1];
+
   return (
     <>
-      <section className="hero hero--desk">
-        <div className="wrap">
-          <div className="hero-topline">
-            <span>AI/ML ENGINEER / LLM FROM SCRATCH</span>
-            <span>ARCHIVE 2027 / 27 DES</span>
+      <section className="hero">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="kicker">LLM builder / AI-ML engineer · Indonesia</p>
+            <h1>
+              Build <em>from zero.</em>
+            </h1>
+            <p className="hero-lede">
+              Saya membangun model bahasa kecil dari nol, menulis korpus, tokenizer,
+              pretraining, dan SFT — lalu menuliskan angka, batas, dan keputusan.
+              Fokus: AI engineering dengan budget nol, evidence, dan sistem kerja
+              yang reusable.
+            </p>
+            <div className="hero-actions">
+              <Link className="button" href="/work">
+                Lihat 11 karya
+              </Link>
+              <Link className="button button-ghost" href="/journey">
+                Jejak 2020–2026
+              </Link>
+            </div>
+            <dl className="hero-stats">
+              <div>
+                <dt>Proyek</dt>
+                <dd>11</dd>
+              </div>
+              <div>
+                <dt>Tahun</dt>
+                <dd>5</dd>
+              </div>
+              <div>
+                <dt>Spotlight</dt>
+                <dd>4</dd>
+              </div>
+              <div>
+                <dt>Field notes</dt>
+                <dd>9</dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow hero-eyebrow">
-                Arya Septian Anggara · Indonesia
+          <div className="hero-visual">
+            <div className="sheet-head">
+              <span>01 / build sheet</span>
+              <span>5 stages / 1 loop</span>
+            </div>
+            <LayerBoard />
+            <div className="hero-card">
+              <div className="hero-card-topline">
+                <span>Record</span>
+                <span>11 / 11</span>
+              </div>
+              <p>
+                Spotlight 4 + ledger penuh. Yang berhenti juga ikut masuk, dengan
+                status dan alasannya.
               </p>
-              <h1 className="hero-title">
-                Saya membangun model bahasa <em>dari nol</em>.
-              </h1>
-              <p className="hero-lede">
-                Pretraining, tokenizer, SFT, evaluasi, dan rilis — plus catatan
-                jujur soal retrieval/agent dan tempat berhenti. Tanpa pretrained
-                weight, distilasi, atau API pihak ketiga di Kawi.
-              </p>
-              <div className="hero-cta">
-                <Link href="/work" className="button button--solid">
-                  Lihat karya
-                </Link>
-                <Link href="/journey" className="button button--ghost">
-                  Baca jejak
-                </Link>
+              <div className="hero-card-meta">
+                <span>2020</span>
+                <span>2026</span>
+                <span>Privat / publik</span>
               </div>
             </div>
-
-            <QueryEvidence items={evidenceItems} />
           </div>
-
-          <div className="catalog-strip">
-            <div className="catalog-strip-head">
-              <span>Index / 04 entries</span>
-              <span>Tap a folio →</span>
-            </div>
-            <div className="catalog-strip-grid">
-              {projects.map((project) => (
-                <Link
-                  className="catalog-entry"
-                  href={`/work/${project.slug}`}
-                  key={project.slug}
-                >
-                  <span className="catalog-folio">{project.index}</span>
-                  <span className="catalog-main">
-                    <span className="catalog-title">{project.title}</span>
-                    <span className="catalog-meta">{project.eyebrow}</span>
-                  </span>
-                  <span className="catalog-status">{project.statusLabel}</span>
-                  <span className="catalog-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-ghost" aria-hidden="true">
-          04
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[...marqueeItems, ...marqueeItems].map((item, index) => (
-            <span key={`${item}-${index}`}>
-              {item} <i>✳</i>
-            </span>
+      <section className="section" aria-labelledby="spotlight-title">
+        <SectionHeading
+          index="01"
+          eyebrow="Spotlight 4 / hasil yang paling terbaca"
+          title="Empat halaman yang paling banyak ditanyakan."
+          note="Satu untuk model, satu untuk keputusan stop, satu untuk sistem kerja, dan satu yang privat. Sisanya ada di ledger penuh."
+        />
+        <div className="spotlight-grid">
+          {spotlightProjects.map((project) => (
+            <article className="spotlight-card" key={project.slug}>
+              <Link href={`/work/${project.slug}`}>
+                <div className="card-topline">
+                  <span className="card-index">{project.index}</span>
+                  <span className="status-pill">{project.statusLabel}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p className="card-scope">{project.scope}</p>
+                <p className="card-summary">{project.summary}</p>
+                <div className="card-metrics">
+                  {project.metrics.slice(0, 3).map((metric) => (
+                    <div key={metric.label}>
+                      <span>{metric.label}</span>
+                      <strong>{metric.value}</strong>
+                    </div>
+                  ))}
+                </div>
+                <div className="card-tags">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <span className="card-link">Buka sheet →</span>
+              </Link>
+            </article>
           ))}
         </div>
-      </div>
+      </section>
 
-      <section className="section" id="about">
-        <div className="wrap">
-          <SectionHeading
-            index="01"
-            label="Tentang / prinsip"
-            title="Yang saya butuhkan untuk membangun sesuatu."
-            intro="Waktu, data, dan alat yang bisa diulang. Saya tidak suka menyebut diri engineer sebelum ada bukti; karena itu pekerjaan saya berbentuk proyek yang bisa dibuka, dilatih, diuji, dan dirilis — termasuk bagian yang gagal."
-          />
-          <div className="principle-list">
-            {[
-              {
-                id: "01",
-                title: "Zero-budget builder",
-                text: "Kuota gratis dan infrastruktur publik bukan alasan menyembunyikan biaya. Batas itu dirancang sejak awal: apa yang dilatih di GPU, apa yang diproses di CPU, dan mana yang dulu tidak masuk jalur.",
-              },
-              {
-                id: "02",
-                title: "Evidence over hype",
-                text: "Setiap angka dan klaim punya sumber. Yang tidak bisa dilacak diberi label ESTIMATED, UNVERIFIED, atau tidak dicantumkan. Hasil jujur lebih berguna daripada yang terlihat hebat.",
-              },
-              {
-                id: "03",
-                title: "Solo-team discipline",
-                text: "Branch per fitur/kategori, PR, linting/CI otomatis, dan keputusan diperbarui di tempat. Proyek solo tetap butuh disiplin rekayasa, bukan sekadar semangat.",
-              },
-              {
-                id: "04",
-                title: "Cross-platform by default",
-                text: "Kode dan pipeline dirancang untuk jalan di Termux, PC, Kaggle, dan GitHub Actions. Lingkungan kerja adalah bagian dari desain, bukan pelengkap.",
-              },
-            ].map((item) => (
-              <article className="principle-row" key={item.id}>
-                <span className="principle-id">{item.id}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
+      <section className="section ledger-section" aria-labelledby="ledger-title">
+        <SectionHeading
+          index="02"
+          eyebrow="Full ledger / semua yang pernah dijalankan"
+          title="Spotlight 4, record 11."
+          note="Semua project, termasuk lama, berhenti, produk, dan privat. Filter per tahun/spotlight. Tidak ada link mati untuk repo yang dihapus."
+        />
+        <ProjectLedger projects={projects} />
+      </section>
+
+      <section className="section journey-preview" aria-labelledby="journey-title">
+        <SectionHeading
+          index="03"
+          eyebrow="Journey / 2020–2026"
+          title="Rute, bukan highlight reel."
+          note="Tahun per tahun: apa yang dijalani, apa yang berhenti, dan apa yang diputuskan."
+        />
+        <div className="route-preview">
+          {timeline.map((entry) => (
+            <article className="route-stop" key={entry.year}>
+              <div className="route-year">
+                <span>{entry.year}</span>
+              </div>
+              <div className="route-body">
+                <div>
+                  <p className="eyebrow">{entry.tags.join(" / ")}</p>
+                  <h3>{entry.title}</h3>
+                </div>
+                <p>{entry.paragraphs[0]}</p>
+                <div className="route-project-links">
+                  {entry.projectSlugs.map((slug) => {
+                    const project = projects.find((item) => item.slug === slug);
+                    return project ? (
+                      <Link key={slug} href={`/work/${slug}`}>
+                        {project.title}
+                      </Link>
+                    ) : null;
+                  })}
+                </div>
+                {entry.fieldNote ? (
+                  <details className="route-note">
+                    <summary>{entry.fieldNote.label}</summary>
+                    <p>
+                      <strong>Masalah:</strong> {entry.fieldNote.problem}
+                    </p>
+                    <p>
+                      <strong>Keputusan:</strong> {entry.fieldNote.decision}
+                    </p>
+                  </details>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="journey-footer">
+          <Link className="text-link" href="/journey">
+            Buka lengkap jejak →
+          </Link>
+          <p className="muted">
+            Keputusan: {latest.fieldNote?.decision ?? "Lihat halaman jejak."}
+          </p>
         </div>
       </section>
 
-      <section className="section section--paper-2" id="work">
-        <div className="wrap">
-          <SectionHeading
-            index="02"
-            label="Karya"
-            title="Empat proyek, satu keputusan berhenti."
-            intro="Dua proyek publik, satu sistem kerja untuk agent, dan satu proyek privat. Semua punya jejak; yang tidak bisa dilacak tidak saya masukkan."
-          />
-          <div className="catalog-toolbar">
-            <span>Index of work / 04 entries</span>
-            <span>Filter by visibility / status</span>
-          </div>
-          <WorkLedger projects={projects} />
-          <div className="section-foot">
-            <Link href="/work" className="text-link">
-              Semua proyek + filter →
+      <section className="section notes-preview" aria-labelledby="notes-title">
+        <SectionHeading
+          index="04"
+          eyebrow="Field notes / stuck & lessons"
+          title="Catatan yang tidak dihilangkan."
+          note="Tiga catatan terbaru; sembilan catatan penuh ada di /notes."
+        />
+        <div className="note-grid">
+          {fieldNotes.slice(0, 3).map((note) => (
+            <article className="note-card" key={note.slug}>
+              <div className="card-topline">
+                <span className="card-index">{note.index}</span>
+                <span className="status-pill">{note.visibility}</span>
+              </div>
+              <h3>
+                <Link href="/notes">{note.title}</Link>
+              </h3>
+              <p className="card-scope">
+                {note.year} · {note.tags.join(" / ")}
+              </p>
+              <p>
+                <strong>Masalah:</strong> {note.problem}
+              </p>
+              <p>
+                <strong>Keputusan:</strong> {note.decision}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="journey-footer">
+          <Link className="text-link" href="/notes">
+            Buka 9 catatan →
+          </Link>
+        </div>
+      </section>
+
+      <section className="section manual-lab" aria-labelledby="manual-title">
+        <SectionHeading
+          index="05"
+          eyebrow="Manual & lab / bagaimana saya kerja"
+          title="Sistem kerja dan compute, tanpa cerita yang terlalu besar."
+          note="Prinsip agent, loop keputusan, dan batas autopilot — plus compute yang dipakai untuk training/benchmark vs CI."
+        />
+        <div className="manual-lab-grid">
+          <article className="manual-panel">
+            <p className="eyebrow">Manual / agent</p>
+            <h3>Prinsip yang dipakai, bukan daftar slogan.</h3>
+            <ul>
+              {agentPrinciples.slice(0, 3).map((principle) => (
+                <li key={principle.id}>
+                  <span>{principle.id}</span>
+                  <strong>{principle.title}</strong>
+                  <p>{principle.practice}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className="text-link" href="/manual">
+              Buka manual lengkap →
             </Link>
-            <span>04 project · diperbarui 27 Des 2026</span>
-          </div>
-        </div>
-      </section>
+          </article>
 
-      <section className="section" id="journey">
-        <div className="wrap">
-          <SectionHeading
-            index="03"
-            label="Jejak"
-            title="Dari laskar kecil sampai keputusan berhenti."
-            intro="Tahun 2026 bukan lomba, tapi ledger: fondasi, pembuktian, kegagalan, dan keputusan. Ini potongan pendeknya; lengkapnya ada di halaman Jejak."
-          />
-          <div className="teaser-list">
-            {phases.slice(0, 4).map((phase) => (
-              <a className="teaser-row" href="/journey" key={phase.title}>
-                <span className={`tone-dot tone-dot--${phase.tone}`} aria-hidden="true" />
-                <span className="teaser-period">{phase.period}</span>
-                <span className="teaser-title">{phase.title}</span>
-                <span className="teaser-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-          <div className="section-foot">
-            <Link href="/journey" className="text-link">
-              Semua fase + catatan stuck →
+          <article className="lab-panel">
+            <p className="eyebrow">Lab / compute</p>
+            <h3>Kuota dipakai sesuai jalur.</h3>
+            <ul>
+              {computeItems.slice(0, 3).map((item) => (
+                <li key={item.name}>
+                  <strong>{item.name}</strong>
+                  <span>{item.quota}</span>
+                  <p>{item.use}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className="text-link" href="/lab">
+              Buka lab / benchmark →
             </Link>
-          </div>
+          </article>
         </div>
-      </section>
 
-      <section className="section section--dark" id="system">
-        <div className="wrap">
-          <SectionHeading
-            index="04"
-            label="Sistem"
-            title="Cara saya arahkan agent."
-            intro="Agent bukan otak mutlak. Dia bekerja dengan cek silang, label kepastian, batas keputusan, dan catatan yang hidup."
-          />
-          <div className="teaser-list teaser-list--dark">
-            {agentPrinciples.slice(0, 3).map((principle) => (
-              <a className="teaser-row" href="/system" key={principle.id}>
-                <span className="tone-dot tone-dot--build" aria-hidden="true" />
-                <span className="teaser-period">{principle.id}</span>
-                <span className="teaser-title">{principle.title}</span>
-                <span className="teaser-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-          <div className="section-foot section-foot--dark">
-            <Link href="/system" className="text-link">
-              Baca sistem lengkap →
-            </Link>
-            <span>6 prinsip + batas keputusan</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="uses">
-        <div className="wrap">
-          <SectionHeading
-            index="05"
-            label="Setup"
-            title="Kuota gratis, dipakai sengaja."
-            intro="GPU/TPU untuk training dan benchmark; CPU untuk data dan CI. Tujuannya memastikan kuota tidak terbuang untuk kerja yang bisa dijalankan di lain tempat."
-          />
-          <div className="teaser-list">
-            {computeItems.slice(0, 3).map((item) => (
-              <a className="teaser-row" href="/uses" key={item.name}>
-                <span className="tone-dot tone-dot--decide" aria-hidden="true" />
-                <span className="teaser-period">01</span>
-                <span className="teaser-title">{item.name}</span>
-                <span className="teaser-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-          <div className="section-foot">
-            <Link href="/uses" className="text-link">
-              Detail compute & benchmark →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="contact-cta" id="contact">
-        <div className="wrap contact-cta-inner">
+        <div className="manual-lab-foot">
           <div>
-            <p className="eyebrow">Kontak</p>
-            <h2>
-              Ada yang ingin dibangun, diteliti, atau dibahas?
-            </h2>
-            <p className="contact-lede">
-              Email langsung terbuka. Untuk kolaborasi riset, proyek open source,
-              atau chat.
+            <p className="eyebrow">Org / publik</p>
+            <p>
+              {orgs.map((org) => org.label).join(" · ")} — lihat profil publik di
+              Hugging Face.
             </p>
           </div>
-          <div className="contact-cta-side">
-            <Link href="/contact" className="button button--solid">
-              Buka halaman kontak
-            </Link>
-            <Link
-              href={`mailto:${"aryasep.anggara@gmail.com"}`}
-              className="text-link"
-            >
-              aryasep.anggara@gmail.com
-            </Link>
-          </div>
+          <Link className="button button-ghost" href="/contact">
+            Bicara / kirim email
+          </Link>
         </div>
       </section>
     </>

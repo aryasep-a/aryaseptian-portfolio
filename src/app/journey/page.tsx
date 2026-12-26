@@ -1,115 +1,148 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { phases, stuckItems, withheldStuck } from "@/content/timeline";
 import { SectionHeading } from "@/components/section-heading";
+import { decisionLog, timeline } from "@/content/timeline";
+import { projects } from "@/content/projects";
 
-export const metadata: Metadata = {
-  title: "Jejak",
+export const metadata = {
+  title: "Jejak / 2020–2026",
   description:
-    "Perjalanan 2026 Arya: dari laskar kecil dan kurikulum harian ke Kawi-100M, audit Kawi-200M, agent-playbook, dan keputusan berhenti.",
+    "Jejak Arya 2020–2026: vokasional HTML/CSS, bot Telegram, web modern, Roblox/Godot/Go, bot, portfolio, LLM/agent, dan Jekoor.",
+  alternates: { canonical: "/journey" },
 };
 
 export default function JourneyPage() {
   return (
-    <section className="section section--page">
-      <div className="wrap">
-        <div className="page-head">
-          <p className="eyebrow">Jejak / 2026</p>
-          <h1>Dari laskar kecil<br />sampai keputusan berhenti.</h1>
-          <p className="page-lede">
-            Ini bukan kronologi yang menyenangkan. Ini ledger: fondasi, pembuktian,
-            stuck, dan keputusan. Yang penting bukan semua jalan lancar, tapi
-            setiap simpul punya alasan.
+    <>
+      <section className="page-hero page-hero-journey">
+        <div className="page-hero-copy">
+          <p className="kicker">Jejak / 2020–2026</p>
+          <h1>
+            Rute, bukan <em>highlight reel.</em>
+          </h1>
+          <p className="hero-lede">
+            Lima tahun, 11 project, dan beberapa keputusan berhenti. Yang terlihat
+            adalah apa yang dijalani, apa yang gagal, dan apa yang diputuskan.
           </p>
+          <div className="hero-actions">
+            <Link className="button" href="/work">
+              Lihat ledger 11
+            </Link>
+            <Link className="button button-ghost" href="/notes">
+              Buka 9 field note
+            </Link>
+          </div>
         </div>
+        <aside className="page-aside" aria-label="Ringkasan jejak">
+          <div className="aside-row">
+            <span>Tahun</span>
+            <strong>5</strong>
+          </div>
+          <div className="aside-row">
+            <span>Project</span>
+            <strong>11</strong>
+          </div>
+          <div className="aside-row">
+            <span>Catatan stuck</span>
+            <strong>9</strong>
+          </div>
+          <div className="aside-row">
+            <span>Langkah pertama</span>
+            <strong>2020</strong>
+          </div>
+          <div className="aside-row">
+            <span>Terakhir</span>
+            <strong>2026</strong>
+          </div>
+          <p className="aside-note">
+            Tidak ada project yang hilang karena “belum menonjol”. Yang berhenti
+            tetap punya baris, status, dan alasan.
+          </p>
+        </aside>
+      </section>
 
-        <div className="timeline">
-          {phases.map((phase) => (
-            <article className="phase" key={phase.title}>
-              <div className="phase-marker">
-                <span className={`tone-dot tone-dot--${phase.tone}`} aria-hidden="true" />
+      <nav className="year-index" aria-label="Ringkasan tahun">
+        {timeline.map((entry) => (
+          <a key={entry.year} href={`#year-${entry.year}`}>
+            <span>{entry.year}</span>
+            <small>{entry.title}</small>
+          </a>
+        ))}
+      </nav>
+
+      <section className="section journey-section" aria-labelledby="journey-title">
+        <SectionHeading
+          index="01"
+          eyebrow="Timeline / 2020–2026"
+          title="Lima bab, satu record."
+          note="Setiap tahun memuat project terkait dan catatan stuck/lessons. Klik judul project untuk buka halaman detailnya."
+        />
+
+        <div className="journey-entries">
+          {timeline.map((entry) => (
+            <article className="journey-entry" id={`year-${entry.year}`} key={entry.year}>
+              <div className="journey-year">
+                <span>{entry.year}</span>
+                <small>{entry.tags.slice(0, 2).join(" / ")}</small>
               </div>
-              <div className="phase-body">
-                <div className="phase-topline">
-                  <span className="phase-period">{phase.period}</span>
-                  <div className="phase-tags">
-                    {phase.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
+              <div className="journey-content">
+                <p className="eyebrow">{entry.tags.join(" / ")}</p>
+                <h2>{entry.title}</h2>
+                {entry.paragraphs.map((paragraph, index) => (
+                  <p key={`${entry.year}-${index}`}>{paragraph}</p>
+                ))}
+
+                <div className="journey-project-links">
+                  {entry.projectSlugs.map((slug) => {
+                    const project = projects.find((item) => item.slug === slug);
+                    return project ? (
+                      <Link key={slug} href={`/work/${slug}`}>
+                        {project.title}
+                        <span>{project.statusLabel}</span>
+                      </Link>
+                    ) : null;
+                  })}
                 </div>
-                <h2>{phase.title}</h2>
-                <p>{phase.text}</p>
+
+                {entry.fieldNote ? (
+                  <details className="journey-note" open={entry.fieldNote.open}>
+                    <summary>{entry.fieldNote.label}</summary>
+                    <p>
+                      <strong>Masalah:</strong> {entry.fieldNote.problem}
+                    </p>
+                    <p>
+                      <strong>Keputusan:</strong> {entry.fieldNote.decision}
+                    </p>
+                  </details>
+                ) : null}
               </div>
             </article>
           ))}
         </div>
 
-        <section className="stuck-section" id="stuck">
-          <SectionHeading
-            index="02"
-            label="Stuck & decisions"
-            title="Yang tersangkut, dan apa yang saya ubah."
-            intro="Enam catatan publik. Catatan teknis Jekoor sengaja tidak dipublikasikan; keputusan privatnya tetap dipegang sampai final production."
-          />
-
-          <div className="stuck-list">
-            {stuckItems.map((item) => (
-              <details className="stuck-item" key={item.area}>
-                <summary>
-                  <span className="stuck-area">{item.area}</span>
-                  <span className="stuck-tags">
-                    {item.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </span>
-                  <span className="stuck-toggle" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <div className="stuck-grid">
-                  <div>
-                    <span>Masalah</span>
-                    <p>{item.problem}</p>
-                  </div>
-                  <div>
-                    <span>Akar masalah</span>
-                    <p>{item.cause}</p>
-                  </div>
-                  <div>
-                    <span>Keputusan / solusi</span>
-                    <p>{item.decision}</p>
-                  </div>
-                </div>
-              </details>
+        <div className="journey-decision">
+          <div>
+            <p className="eyebrow">Decision log</p>
+            <h3>Batas yang saya pegang.</h3>
+          </div>
+          <ul>
+            {decisionLog.map((item, index) => (
+              <li key={item}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
 
-          <div className="work-note">
-            <p>
-              <strong>{withheldStuck.title}:</strong> {withheldStuck.text}
-            </p>
-          </div>
-
-          <div className="decision-log">
-            <div>
-              <span className="eyebrow">Decision log</span>
-              <ul>
-                <li>Pivot 0.5B–1.5B+ → tangga 50M/100M/200M.</li>
-                <li>Archive & drop Kawi-200M setelah audit 5,2/10.</li>
-                <li>Jekoor: library/tools matang + repretrain, bukan menulis semuanya.</li>
-                <li>CPU test/lint ke GitHub Actions; Kaggle untuk training/benchmark.</li>
-                <li>Tokenisasi ditahan sampai fix kritis (privat).</li>
-              </ul>
-            </div>
-            <div className="decision-links">
-              <Link href="/work/kawi-200m">Kawi-200M case study →</Link>
-              <Link href="/work/agent-playbook">agent-playbook →</Link>
-              <Link href="/system">Sistem kerja →</Link>
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
+        <div className="journey-privacy">
+          <p className="eyebrow">Privasi / Jekoor</p>
+          <p>
+            Detail internal Jekoor (audit, benchmark, pipeline, incident) tidak
+            dipublikasikan. Yang ditampilkan: ringkasan strategi, ladder, dan
+            artifact tokenizer 32k publik.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

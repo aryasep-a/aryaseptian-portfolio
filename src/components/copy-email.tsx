@@ -4,45 +4,48 @@ import { useState } from "react";
 import { site } from "@/content/site";
 
 export function CopyEmail() {
-  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
+  const [copied, setCopied] = useState(false);
 
-  async function copy() {
+  const copy = async () => {
+    const fallback = () => {
+      const textarea = document.createElement("textarea");
+      textarea.value = site.email;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        setCopied(true);
+      } catch {
+        setCopied(false);
+      } finally {
+        textarea.remove();
+      }
+      window.setTimeout(() => setCopied(false), 2400);
+    };
+
     try {
       await navigator.clipboard.writeText(site.email);
-      setState("copied");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      const element = document.getElementById("email-text");
-      if (element) {
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        const selection = window.getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-      }
-      setState("error");
+      fallback();
     }
-    window.setTimeout(() => setState("idle"), 2800);
-  }
+  };
 
   return (
     <div className="copy-email">
-      <a
-        id="email-text"
-        className="email-address"
-        href={`mailto:${site.email}`}
+      <button
+        type="button"
+        className="copy-button"
+        onClick={copy}
+        aria-live="polite"
       >
-        {site.email}
-      </a>
-      <button type="button" className="copy-button" onClick={copy}>
-        {state === "copied" ? "Tersalin" : "Salin email"}
+        {copied ? "Tersalin" : "Salin email"}
       </button>
-      <span className="copy-status" role="status">
-        {state === "copied"
-          ? "Email disalin ke clipboard."
-          : state === "error"
-            ? "Clipboard tersedia; email terpilih, salin manual."
-            : ""}
-      </span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   );
 }

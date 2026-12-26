@@ -1,72 +1,66 @@
 import Link from "next/link";
-import { nav, orgs, socials, site } from "@/content/site";
+import { orgs, site, socials } from "@/content/site";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="wrap">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <p className="footer-wordmark">Arya</p>
-            <p className="footer-note">
-              LLM builder dari nol. Catatan keputusan, angka, dan batas — tanpa
-              tempelan.
-            </p>
-            <p className="footer-edition">{site.edition} · {site.updated}</p>
-          </div>
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <p className="footer-kicker">Arya / record 2027</p>
+          <p className="footer-copy">
+            Kami tidak menempelkan klaim tanpa bukti. Yang terlihat adalah kode,
+            angka, batas, dan keputusan — termasuk yang berhenti.
+          </p>
+          <p className="footer-email">
+            <Link href={`mailto:${site.email}`}>{site.email}</Link>
+          </p>
+        </div>
 
-          <div className="footer-col">
-            <p className="footer-label">Situs</p>
-            <nav aria-label="Navigasi footer">
-              {nav.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
+        <nav className="footer-nav" aria-label="Navigasi footer">
+          <p className="footer-label">Navigasi</p>
+          <Link href="/work">Karya / 11</Link>
+          <Link href="/journey">Jejak / 2020–2026</Link>
+          <Link href="/notes">Catatan / 9</Link>
+          <Link href="/manual">Manual / agent</Link>
+          <Link href="/lab">Lab / compute</Link>
+          <Link href="/contact">Kontak</Link>
+        </nav>
 
-          <div className="footer-col">
-            <p className="footer-label">Profil & organisasi</p>
-            <div className="footer-links">
-              {socials.map((item) => (
-                <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
-                  {item.label} <span>{item.handle}</span>
-                </a>
-              ))}
-              {orgs.map((item) => (
-                <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
-                  {item.label} <span>org</span>
-                </a>
-              ))}
-            </div>
+        <div className="footer-links">
+          <p className="footer-label">Publik & org</p>
+          <div className="footer-small-links">
+            {socials.map((social) => (
+              <a key={social.href} href={social.href} rel="noreferrer" target="_blank">
+                {social.label}
+              </a>
+            ))}
           </div>
-
-          <div className="footer-col">
-            <p className="footer-label">Colophon</p>
-            <p className="footer-text">
-              Next.js, static export, Archivo + IBM Plex Mono. Tanpa framework lintas halaman. Dibuat
-              di Indonesia.
-            </p>
-            <p className="footer-text">
-              Tidak ada form, analytics, atau kuki pihak ketiga.
-            </p>
-            <a
-              className="footer-archive"
-              href="https://github.com/aryasep-a/arya-site"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Repo lama <span>arya-site</span> diarsipkan
-            </a>
+          <div className="footer-small-links">
+            {orgs.map((org) => (
+              <a key={org.href} href={org.href} rel="noreferrer" target="_blank">
+                {org.label}
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <p>© 2026 {site.name}</p>
-          <p>{site.edition} · bukti sebelum tempelan</p>
-          <a href="#main">ke atas ↑</a>
+        <div className="footer-colophon">
+          <p className="footer-label">Catatan archive</p>
+          <p>
+            <code>arya-site</code> diarsipkan.{" "}
+            <code>aryaseptian-portfolio</code> aktif. Repo yang dihapus tidak
+            dipasang link mati di halaman project.
+          </p>
+          <p className="footer-edition">
+            {site.updated} · {site.edition}
+          </p>
         </div>
+      </div>
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span>Blueprint / 12 kolom / satu record</span>
+        <a href="#top">↑ ke atas</a>
       </div>
     </footer>
   );
