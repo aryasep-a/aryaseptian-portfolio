@@ -78,6 +78,45 @@
   const status = document.getElementById("copyStatus");
 
   if (copyBtn && status) {
+    const fallbackCopy = (text) => {
+      // Jalur cadangan: pilih teks email di halaman, lalu salin.
+      const link = document.querySelector(".email-line a");
+      if (link) {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+          ok = false;
+        }
+        selection.removeAllRanges();
+        if (ok) return true;
+      }
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    };
+
     copyBtn.addEventListener("click", async () => {
       const value = copyBtn.dataset.copy || "";
       let ok = false;
@@ -86,22 +125,12 @@
         await navigator.clipboard.writeText(value);
         ok = true;
       } catch {
-        const ta = document.createElement("textarea");
-        ta.value = value;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-1000px";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          ok = document.execCommand("copy");
-        } catch {
-          ok = false;
-        }
-        document.body.removeChild(ta);
+        ok = fallbackCopy(value);
       }
 
-      status.textContent = ok ? "Email disalin ke clipboard." : "Gagal menyalin — pakai alamat email di atas.";
+      status.textContent = ok
+        ? "Email disalin ke clipboard."
+        : "Gagal menyalin — salin manual dari alamat email di atas.";
       copyBtn.textContent = ok ? "Tersalin" : "Gagal";
 
       window.setTimeout(() => {
