@@ -213,8 +213,8 @@ export const projects: ProjectMeta[] = [
       "Privat sampai final production. Audit, benchmark, pipeline, dan incident internal tidak dipublikasikan. Yang publik: organisasi HF Jekoor saja; tokenizer dan corpus privat.",
     metrics: [
       { label: "Ladder", value: "50M → 100M → 200M", confidence: "verified" },
-      { label: "Corpus", value: "DataTrove", note: "ID + EN · internal", confidence: "verified" },
-      { label: "Tokenizer", value: "32k", note: "artifact privat, tidak dipublikasikan", confidence: "private" },
+      { label: "Corpus", value: "Privat", note: "korpus internal, tidak dipublikasikan", confidence: "private" },
+      { label: "Tokenizer", value: "Privat", note: "artifact tidak dipublikasikan", confidence: "private" },
       { label: "Status", value: "Privat", note: "sampai final production", confidence: "private" },
     ],
     links: [
