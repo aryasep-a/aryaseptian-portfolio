@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arya Septian Anggara — membangun model bahasa dari nol</title>
+  <meta name="description" content="Portofolio Arya Septian Anggara: pembuat model bahasa kecil dari nol. Kawi-100M (100M param, 5,24B token), korpus 11,73B token, dan 60 skill untuk agent.">
+  <meta name="theme-color" content="#F2EFE7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arya Septian Anggara — membangun model bahasa dari nol">
+  <meta property="og:description" content="Kawi-100M: model 100M berbahasa Indonesia–Inggris yang dilatih dari nol, lengkap dengan korpus, tokenizer, evaluasi, dan rilis.">
+  <meta property="og:url" content="https://aryaseptian-portfolio.vercel.app/">
+  <meta property="og:site_name" content="Arya Septian Anggara">
+  <link rel="canonical" href="https://aryaseptian-portfolio.vercel.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arya Septian Anggara",
+    "url": "https://aryaseptian-portfolio.vercel.app/",
+    "jobTitle": "AI / LLM builder",
+    "sameAs": [
+      "https://github.com/aryasep-a",
+      "https://huggingface.co/KawiLM"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Arya Septian Anggara — beranda">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-text">Arya<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigasi utama">
+        <a href="#about">Tentang</a>
+        <a href="#work">Karya</a>
+        <a href="#process">Cara kerja</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#contact" class="nav-cta">Kontak</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="btn btn-small btn-ghost header-email" href="mailto:aryasep.anggara@gmail.com">Email</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span> Arya Septian Anggara · Indonesia</p>
+          <h1 class="reveal">Saya membangun model bahasa <em>dari nol</em>.</h1>
+          <p class="hero-lede reveal">
+            Bukan cuma menjalankan model buatan orang lain. Korpus, tokenizer, arsitektur,
+            training, evaluasi, dan rilis — saya rangkai sendiri dengan nol budget dan GPU gratis.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-solid" href="#work">Lihat karya</a>
+            <a class="btn btn-ghost" href="mailto:aryasep.anggara@gmail.com">aryasep.anggara@gmail.com</a>
+          </div>
+          <p class="hero-note reveal">
+            <span class="note-mark" aria-hidden="true">▸</span>
+            Kawi-100M Base v0.5.0 — public di Hugging Face
+          </p>
+        </div>
+
+        <aside class="spec-card reveal" aria-label="Ringkasan model Kawi-100M">
+          <div class="spec-top">
+            <span class="spec-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>kawi-100m / base v0.5.0</span>
+          </div>
+          <dl class="spec-list">
+            <div><dt>model</dt><dd>kawi-100m</dd></div>
+            <div><dt>params</dt><dd>100M</dd></div>
+            <div><dt>tokens</dt><dd>5,24B</dd></div>
+            <div><dt>steps</dt><dd>10.000</dd></div>
+            <div><dt>val loss</dt><dd>2,3052</dd></div>
+            <div><dt>status</dt><dd>released</dd></div>
+          </dl>
+          <p class="spec-foot">100% from scratch · Indonesian–English</p>
+        </aside>
+      </div>
+
+      <div class="wrap hero-foot">
+        <p>LLM kecil · corpus Indonesia · GPU gratis</p>
+        <a class="scroll-cue" href="#about">
+         <span>Scroll</span>
+         <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BPE</span><i></i><span>PyTorch</span><i></i><span>Decoder-only</span><i></i><span>Kaggle</span><i></i><span>Colab</span><i></i><span>GitHub Actions</span><i></i><span>Evaluasi</span><i></i><span>Rilis</span><i></i>
+        <span>BPE</span><i></i><span>PyTorch</span><i></i><span>Decoder-only</span><i></i><span>Kaggle</span><i></i><span>Colab</span><i></i><span>GitHub Actions</span><i></i><span>Evaluasi</span><i></i><span>Rilis</span><i></i>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num reveal">01</p>
+          <div class="section-head-main reveal">
+            <h2>Tentang</h2>
+            <p class="section-intro">Yang saya butuhkan untuk membangun sesuatu: waktu, data, dan alat yang bisa diulang.</p>
+          </div>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Saya tidak suka menyebut diri engineer sebelum ada bukti. Karena itu pekerjaan saya
+              berbentuk proyek yang bisa dibuka, dilatih, diuji, dan dirilis: korpus, kode, metrik,
+              dan hasilnya — termasuk bagian yang gagal.
+            </p>
+            <p>
+              Proyek terbesarnya adalah <strong>Kawi-100M</strong>, model 100M berbahasa dua yang
+              dilatih dari nol. Ia tidak sempurna: instruction-following-nya masih lemah, dan itu
+              saya tulis terbuka di model card. Saya lebih percaya hasil yang jujur daripada yang
+              terlihat bagus.
+            </p>
+            <p>
+              Saya bekerja dengan free tier — Kaggle, Colab, dan GitHub Actions — karena budget
+              nol bukan alasan untuk menyembunyikan biaya, melainkan batas yang harus dirancang
+              dengan baik.
+            </p>
+          </div>
+
+          <aside class="fact-card reveal" aria-label="Fakta singkat">
+            <p class="fact-title">Data singkat</p>
+            <dl class="facts">
+              <div><dt>Lokasi</dt><dd>Indonesia</dd></div>
+              <div><dt>Fokus</dt><dd>LLM kecil, dari nol</dd></div>
+              <div><dt>Bahasa</dt><dd>Indonesia &amp; Inggris</dd></div>
+              <div><dt>Sumber daya</dt><dd>0 budget · free tier</dd></div>
+              <div><dt>Output</dt><dd>kode, korpus, bobot, dokumen</dd></div>
+            </dl>
+            <p class="fact-note">Semua yang ditampilkan adalah pekerjaan yang publik dan bisa ditelusuri.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="work">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num reveal">02</p>
+          <div class="section-head-main reveal">
+            <h2>Karya</h2>
+            <p class="section-intro">Dua proyek yang publik dan bisa ditelusuri: satu model bahasa, satu sistem kerja untuk agent.</p>
+          </div>
+        </header>
+
+        <article class="project project-feature reveal">
+          <div class="project-main">
+            <div class="project-tags">
+              <span>LLM</span><span>Python</span><span>From scratch</span>
+            </div>
+            <h3>Kawi-100M</h3>
+            <p class="project-sub">Model 100M berbahasa Indonesia–Inggris, dilatih dari nol.</p>
+            <p class="project-desc">
+              Pipeline lengkap untuk model gaya Llama: BPE tokenizer, korpus 11,73 miliar token,
+              arsitektur, pretraining 10.000 langkah, SFT, evaluasi, dan ekspor bobot. Dua varian
+              terbit: Base dan Instruct (eksperimen). Keduanya punya metrik dan batas yang ditulis
+              sendiri.
+            </p>
+            <ul class="project-links">
+              <li><a href="https://github.com/aryasep-a/Kawi-100M" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="https://huggingface.co/KawiLM/kawi-100m" target="_blank" rel="noopener noreferrer">HF Base ↗</a></li>
+              <li><a href="https://huggingface.co/KawiLM/kawi-100m-instruct" target="_blank" rel="noopener noreferrer">HF Instruct ↗</a></li>
+              <li><a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" target="_blank" rel="noopener noreferrer">Dataset ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="project-side">
+            <dl class="metrics">
+              <div><dt>Params</dt><dd>100M</dd></div>
+              <div><dt>Training tokens</dt><dd>5,24B</dd></div>
+              <div><dt>Steps</dt><dd>10.000</dd></div>
+              <div><dt>Val loss</dt><dd>2,3052</dd></div>
+            </dl>
+            <p class="project-note">
+              SFT: 28.598 pasangan, empat iterasi. Instruction-following masih lemah — didokumentasikan
+              terbuka, bukan disembunyikan.
+            </p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <div class="project-tags">
+              <span>Agent</span><span>Skills</span><span>Prosedur</span>
+            </div>
+            <h3>agent-playbook</h3>
+            <p class="project-sub">Sistem kerja untuk agent AI: 60 skill, tiga kategori, v1.0.0.</p>
+            <p class="project-desc">
+              Kumpulan skill yang dipakai menjalankan pekerjaan teknis: membuktikan klaim, merancang,
+              menulis kode, menyiapkan data, melatih model, mengevaluasi, dan merilis. Bukan prompt
+              instan — ada prosedur, gate kualitas, dan bukti yang harus ada sebelum selesai.
+            </p>
+            <ul class="project-links">
+              <li><a href="https://github.com/aryasep-a/agent-playbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="project-side">
+            <dl class="metrics">
+              <div><dt>Skill</dt><dd>60</dd></div>
+              <div><dt>Kategori</dt><dd>3</dd></div>
+              <div><dt>Versi</dt><dd>v1.0.0</dd></div>
+              <div><dt>Format</dt><dd>Agent Skills</dd></div>
+            </dl>
+            <p class="project-note">
+              Direpisahkan jadi core, engineering, dan AI/ML, masing-masing dengan input, langkah,
+              dan output yang jelas.
+            </p>
+          </div>
+        </article>
+
+        <div class="site-note reveal">
+          <p>
+            <strong>Situs ini:</strong> statis, HTML + CSS + JS, tanpa framework dan tanpa kuki.
+            Build-nya cuma mengecek aset lalu menyalin ke <code>dist/</code> — tidak ada install
+            dependency.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num reveal">03</p>
+          <div class="section-head-main reveal">
+            <h2>Cara kerja</h2>
+            <p class="section-intro">Empat langkah yang saya pakai ulang, termasuk saat hasilnya tidak bagus.</p>
+          </div>
+        </header>
+
+        <ol class="process-list">
+          <li class="process-item reveal">
+            <span class="process-index">01</span>
+            <h3>Bukti dulu</h3>
+            <p>Klaim dicek ke kode, log, atau dokumen sebelum masuk ke portofolio. Tidak ada angka dari ingatan.</p>
+          </li>
+          <li class="process-item reveal">
+            <span class="process-index">02</span>
+            <h3>Bangun pipeline</h3>
+            <p>Korpus dibersihkan, ditokenisasi, dan di-shard ulang. Training direproduksi dari config, bukan dari perasaan.</p>
+          </li>
+          <li class="process-item reveal">
+            <span class="process-index">03</span>
+            <h3>Latih dan ukur</h3>
+            <p>Setiap run punya metrik dan batas. Kegagalan dicatat dengan nama, bukan disembunyikan di akhir laporan.</p>
+          </li>
+          <li class="process-item reveal">
+            <span class="process-index">04</span>
+            <h3>Evaluasi &amp; rilis</h3>
+            <p>Bobot diuji, dikemas, dan dirilis dengan keterbatasan yang jelas — termasuk kalau modelnya belum layak dipakai.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num reveal">04</p>
+          <div class="section-head-main reveal">
+            <h2>Keahlian</h2>
+            <p class="section-intro">Daftar yang benar-benar saya pakai. Tanpa bar "level" atau angka kemampuan.</p>
+          </div>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3>Bahasa model</h3>
+            <p class="skill-note">Arsitektur dan pelatihan dari nol.</p>
+            <ul class="tags">
+              <li>Python</li><li>PyTorch</li><li>Decoder-only</li><li>RMSNorm</li><li>RoPE</li><li>SwiGLU</li><li>GQA</li><li>Autograd</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Data</h3>
+            <p class="skill-note">Dari mentah sampai siap dilatih.</p>
+            <ul class="tags">
+              <li>BPE tokenizer</li><li>Cleaning</li><li>Deduplikasi</li><li>Decontaminasi</li><li>FIM</li><li>Packing</li><li>Sharding</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Evaluasi</h3>
+            <p class="skill-note">Metrik yang bisa dipercaya.</p>
+            <ul class="tags">
+              <li>Bits-per-byte</li><li>HumanEval</li><li>MBPP</li><li>MMLU</li><li>Golden set</li><li>Gate rilis</li><li>Analisis kegagalan</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Rilis &amp; infrastruktur</h3>
+            <p class="skill-note">Dari laptop ke publik.</p>
+            <ul class="tags">
+              <li>safetensors</li><li>ONNX</li><li>Hugging Face</li><li>GitHub Actions</li><li>Git</li><li>Kaggle</li><li>Colab</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num reveal">05</p>
+          <div class="section-head-main reveal">
+            <h2>Kontak</h2>
+            <p class="section-intro">Ada yang ingin dibangun, diteliti, atau dibahas? Email langsung terbuka.</p>
+          </div>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-main reveal">
+            <h3>Mari kita bicara.</h3>
+            <p>
+              Situs ini statis: tidak ada form, tidak ada kuki, tidak ada analytics. Kalau mau
+              menyapa, kirim email langsung — akan saya baca sendiri.
+            </p>
+            <div class="email-line">
+              <a href="mailto:aryasep.anggara@gmail.com">aryasep.anggara@gmail.com</a>
+              <button class="copy-btn" type="button" data-copy="aryasep.anggara@gmail.com">Salin email</button>
+            </div>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <ul class="socials reveal" aria-label="Profil sosial">
+            <li><a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>aryasep-a</strong></a></li>
+            <li><a href="https://huggingface.co/KawiLM" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><strong>KawiLM</strong></a></li>
+            <li><a href="https://instagram.com/aryasptn.a" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>aryasptn.a</strong></a></li>
+            <li><a href="https://t.me/aryaseptian" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>aryaseptian</strong></a></li>
+            <li><a href="https://www.reddit.com/u/aryasep-a" target="_blank" rel="noopener noreferrer"><span>Reddit</span><strong>u/aryasep-a</strong></a></li>
+            <li><a href="https://discord.com/users/1415594328826450011" target="_blank" rel="noopener noreferrer"><span>Discord</span><strong>aryaseptian.a</strong></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Arya Septian Anggara</p>
+      <p class="footer-mid">Dibuat dari nol · statis · tanpa kuki</p>
+      <p><a href="https://github.com/aryasep-a/aryaseptian-portfolio" target="_blank" rel="noopener noreferrer">Kode di GitHub ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
