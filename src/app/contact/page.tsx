@@ -176,7 +176,7 @@ export default function ContactPage() {
             <p className="eyebrow">Privat</p>
             <h3>Jekoor: ringkas saja.</h3>
             <p>
-              Strategi, ladder, dan artifact tokenizer 32k publik; audit/benchmark/
+              Strategi dan ladder publik; tokenizer + corpus privat; audit/benchmark/
               pipeline internal tidak.
             </p>
           </article>

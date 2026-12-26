@@ -169,7 +169,7 @@ export default function LabPage() {
             <h3>Jekoor: ringkas, tanpa internal.</h3>
             <p>
               Audit, benchmark, pipeline, dan incident Jekoor tidak dipublikasikan.
-              Yang publik: organisasi HF + tokenizer 32k.
+              Yang publik: organisasi HF saja; tokenizer + corpus privat.
             </p>
           </article>
           <article>

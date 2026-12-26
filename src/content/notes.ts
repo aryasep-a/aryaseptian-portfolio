@@ -129,7 +129,7 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Batas kebijakan publik dan scope internal; detail bisa bocor jadi tempelan.",
     decision:
-      "Tahan detail pipeline sampai fix kritis; publikasikan ringkasan strategi dan artifact tokenizer 32k saja.",
+      "Tahan detail pipeline sampai fix kritis; publikasikan ringkasan strategi saja, tokenizer dan corpus privat.",
     tags: ["Jekoor", "Pipeline", "Privat"],
     visibility: "Privat / ringkas",
     projectSlugs: ["jekoor"],
@@ -138,14 +138,14 @@ export const fieldNotes: FieldNote[] = [
     slug: "2026-jekoor-corpus",
     index: "09",
     year: "2026",
-    title: "Korpus DataTrove: privat",
+    title: "Korpus Jekoor: privat",
     problem:
-      "Pemrosesan korpus DataTrove untuk ladder 50M→100M→200M.",
+      "Pemrosesan korpus internal untuk ladder 50M→100M→200M.",
     root:
       "Proses berat berbasis CPU; detail pipeline dan hasil internal tidak perlu publik.",
     decision:
-      "Jaga detail internal; publikasikan hanya ringkasan strategi dan artifact publik.",
-    tags: ["Jekoor", "DataTrove", "Privat"],
+      "Jaga detail internal; publikasikan hanya ringkasan strategi; tokenizer dan corpus privat.",
+    tags: ["Jekoor", "Privat"],
     visibility: "Privat / ringkas",
     projectSlugs: ["jekoor"],
   },

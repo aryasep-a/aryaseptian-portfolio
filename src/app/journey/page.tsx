@@ -138,8 +138,8 @@ export default function JourneyPage() {
           <p className="eyebrow">Privasi / Jekoor</p>
           <p>
             Detail internal Jekoor (audit, benchmark, pipeline, incident) tidak
-            dipublikasikan. Yang ditampilkan: ringkasan strategi, ladder, dan
-            artifact tokenizer 32k publik.
+            dipublikasikan. Yang ditampilkan: ringkasan strategi dan ladder;
+            tokenizer + corpus privat.
           </p>
         </div>
       </section>
