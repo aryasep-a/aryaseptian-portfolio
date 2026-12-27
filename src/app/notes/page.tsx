@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 export const metadata = {
   title: "Catatan / 9 field notes",
   description:
-    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5.2/10, kuota compute, dan catatan Jekoor: pipeline public, corpus private.",
+    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5.2/10, kuota compute, dan catatan jekoor-pipeline: repo GitHub public, corpus private.",
   alternates: { canonical: "/notes" },
 };
 
@@ -92,15 +92,15 @@ export default function NotesPage() {
           index="02"
           id="notes-privacy-title"
           eyebrow="Privasi / batas publikasi"
-          title="Jekoor Pipeline: publik, logic model belum."
+          title="jekoor-pipeline: GitHub repo public, logic model belum."
           note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat. Jekoor logic model public but belum mulai."
         />
         <div className="privacy-strip">
           <div>
             <p className="eyebrow">Publik / batas</p>
-            <h3>Catatan Jekoor: pipeline public, logic model belum.</h3>
+            <h3>Catatan jekoor-pipeline: GitHub repo public, logic model belum.</h3>
             <p>
-              jekoor-pipeline + tokenizer publik; Jekoor logic model public
+              repo jekoor-pipeline GitHub public + tokenizer public; Jekoor logic model public
               but belum mulai; jekoor-corpus dan jekoor-tokens private sampai
               rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.

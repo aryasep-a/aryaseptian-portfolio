@@ -79,9 +79,9 @@ export const benchmarks: Benchmark[] = [
     confidence: "estimated",
   },
   {
-    label: "Jekoor Pipeline",
-    value: "Publik (pipeline)",
-    note: "logic model public but not started; corpus/tokens private",
+    label: "jekoor-pipeline",
+    value: "GitHub public",
+    note: "repo GitHub + tokenizer public; logic model public but not started; corpus/tokens private",
     confidence: "verified",
   },
 ];

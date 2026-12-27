@@ -87,7 +87,7 @@ export default function Home() {
               </div>
               <div>
                 <span>04 / Public</span>
-                <strong>Jekoor Pipeline</strong>
+                <strong>jekoor-pipeline</strong>
                 <span className="status-line">
                   <span className="dot dot--active" aria-hidden="true"></span>
                   Public
@@ -118,7 +118,7 @@ export default function Home() {
           id="spotlight-title"
           eyebrow="01 / Systems"
           title="Tiga sistem, satu keputusan berhenti."
-          note="Kawi-100M, agent-playbook, dan Jekoor Pipeline. Sisanya ada di ledger penuh."
+          note="Kawi-100M, agent-playbook, dan repo jekoor-pipeline. Sisanya ada di ledger penuh."
         />
         <Stagger className="spotlight-grid" stagger={0.06}>
           {spotlightProjects.map((project) => (
@@ -154,8 +154,8 @@ export default function Home() {
         </Stagger>
         <div className="note">
           <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
-          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor Pipeline
-          publik; tokenizer model publik, corpus/tokens private. <code>arya-site</code>
+          rekonsiliasi keputusan dan temuan, bukan link repo. Repo jekoor-pipeline
+          GitHub publik; tokenizer publik, corpus/tokens private. <code>arya-site</code>
           dan repo lama diarsipkan.
         </div>
       </section>
@@ -166,7 +166,7 @@ export default function Home() {
           id="public-artifacts-title"
           eyebrow="02 / Public artifacts"
           title="Yang sudah ada publik."
-          note="KawiLM org + Jekoor pipeline; ini bukti publik, bukan klaim training lengkap."
+          note="KawiLM org + repo jekoor-pipeline GitHub; ini bukti publik, bukan klaim training lengkap."
         />
         <div className="artifact-grid">
           {publicArtifacts.map((artifact) => (
@@ -182,7 +182,7 @@ export default function Home() {
         </div>
         <div className="note">
           <strong>Catatan:</strong> <code>Jekoor/Jekoor</code> (logic model) public
-          tapi belum mulai; fokus aktif <code>jekoor-pipeline</code> + tokenizer.
+          tapi belum mulai; fokus aktif repo jekoor-pipeline + tokenizer.
           Semua entri di atas public di Hugging Face/GitHub, bukan korpus internal.
         </div>
       </section>

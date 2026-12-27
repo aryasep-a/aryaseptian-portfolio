@@ -56,7 +56,7 @@ Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
   OOM, dan throughput 16.183,3 tok/s. Tidak ada link publik karena repo
   dihapus; halaman berisi keputusan dan temuan.
 - **agent-playbook** — aktif: repo publik, 60 skill, 30 test, CI.
-- **Jekoor Pipeline** — publik: jekoor-pipeline + tokenizer; jekoor-corpus
+- **jekoor-pipeline** — GitHub repo publik: repo pipeline + tokenizer; jekoor-corpus
   dan jekoor-tokens private sampai rilis final. Pipeline logic final (131 tests,
   ruff clean), repo MIT. Repo `Jekoor/Jekoor` (logic model) public but belum
   mulai. Tanpa audit/benchmark internal.
@@ -82,8 +82,8 @@ Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
 dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 
 Kawi-200M tidak punya link publik karena repo-nya dihapus. KawiLM
-`kawi-corpus` dan `kawi-tokenizer` publik dan di-link. jekoor-pipeline + tokenizer
-publik; Jekoor logic model public but belum mulai; corpus/tokens-nya private
+`kawi-corpus` dan `kawi-tokenizer` publik dan di-link. repo jekoor-pipeline GitHub publik
++ tokenizer public; Jekoor logic model public but belum mulai; corpus/tokens-nya private
 sampai rilis final. `arya-site` (repo lama)
 diarsipkan dan tidak dijadikan acuan desain.
 
