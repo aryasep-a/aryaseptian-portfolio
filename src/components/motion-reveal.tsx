@@ -91,8 +91,8 @@ export function TextReveal({
         <Fragment key={`${word}-${index}`}>
           <motion.span
             className="word"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { y: 16 }}
+                      whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{
               duration: reduce ? 0 : 0.45,
