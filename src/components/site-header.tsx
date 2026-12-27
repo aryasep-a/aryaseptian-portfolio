@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
+import { NavIcon } from "@/components/nav-icon";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -29,6 +30,17 @@ export function SiteHeader() {
 
   const closeMenu = () => setOpen(false);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
@@ -38,14 +50,11 @@ export function SiteHeader() {
         <Link
           href="/"
           className="brand"
-          aria-label="Arya — Beranda"
+          aria-label="arya. — Beranda"
           onClick={closeMenu}
         >
-          <span className="brand-mark" aria-hidden="true">
-            /
-          </span>
           <span className="brand-text">
-            Arya<em>build sheet</em>
+            arya<span className="brand-dot">.</span>
           </span>
         </Link>
 
@@ -72,13 +81,10 @@ export function SiteHeader() {
           className="menu-toggle"
           aria-expanded={open}
           aria-controls="mobile-nav"
+          aria-label={open ? "Tutup menu" : "Buka menu"}
           onClick={() => setOpen((value) => !value)}
         >
-          <span>{open ? "Tutup" : "Menu"}</span>
-          <span className="menu-lines" aria-hidden="true">
-            <i />
-            <i />
-          </span>
+          <NavIcon open={open} />
         </button>
       </div>
 

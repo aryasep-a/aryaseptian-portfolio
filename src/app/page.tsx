@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { LayerBoard } from "@/components/layer-board";
 import { ProjectLedger } from "@/components/project-ledger";
 import { SectionHeading } from "@/components/section-heading";
+import { RevealArticle, Stagger } from "@/components/motion-reveal";
+import { HeroParallax } from "@/components/hero-parallax";
 import { computeItems } from "@/content/uses";
 import { agentPrinciples } from "@/content/system";
 import { fieldNotes } from "@/content/notes";
@@ -37,6 +40,7 @@ export default function Home() {
             <div className="hero-actions">
               <Link className="button" href="/work">
                 Lihat sistem
+                <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
               <Link className="button button-ghost" href="/journey">
                 Baca log
@@ -71,7 +75,9 @@ export default function Home() {
           </div>
 
           <div className="hero-visual">
-            <LayerBoard variant="system" />
+            <HeroParallax>
+              <LayerBoard variant="system" />
+            </HeroParallax>
           </div>
         </div>
 
@@ -91,9 +97,9 @@ export default function Home() {
           title="Empat sistem, satu keputusan berhenti."
           note="Kawi-100M, Kawi-200M, agent-playbook, dan Jekoor. Sisanya ada di ledger penuh."
         />
-        <div className="spotlight-grid">
-          {spotlightProjects.map((project) => (
-            <article className="spotlight-card" key={project.slug} data-reveal>
+        <Stagger className="spotlight-grid" stagger={0.06}>
+          {spotlightProjects.map((project, index) => (
+            <RevealArticle key={project.slug} className="spotlight-card" delay={index * 0.06}>
               <Link href={`/work/${project.slug}`}>
                 <div className="card-topline">
                   <span className="card-index">{project.index}</span>
@@ -117,9 +123,9 @@ export default function Home() {
                 </div>
                 <span className="card-link">Buka sheet →</span>
               </Link>
-            </article>
+            </RevealArticle>
           ))}
-        </div>
+        </Stagger>
         <div className="note">
           <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
           rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor privat;
@@ -145,9 +151,9 @@ export default function Home() {
           title="Rute, bukan highlight reel."
           note="Tahun per tahun: apa yang dijalani, apa yang berhenti, dan apa yang diputuskan."
         />
-        <div className="route-preview">
-          {timeline.map((entry) => (
-            <article className="route-stop" key={entry.year} data-reveal>
+        <Stagger className="route-preview" stagger={0.07}>
+          {timeline.map((entry, index) => (
+            <RevealArticle key={entry.year} className="route-stop" delay={index * 0.07}>
               <div className="route-year">
                 <span>{entry.year}</span>
               </div>
@@ -179,9 +185,9 @@ export default function Home() {
                   </details>
                 ) : null}
               </div>
-            </article>
+            </RevealArticle>
           ))}
-        </div>
+        </Stagger>
         <div className="journey-footer">
           <Link className="text-link" href="/journey">
             Buka lengkap jejak →
@@ -199,9 +205,9 @@ export default function Home() {
           title="Catatan yang tidak dihilangkan."
           note="Tiga catatan terbaru; sembilan catatan penuh ada di /notes."
         />
-        <div className="note-grid">
-          {fieldNotes.slice(0, 3).map((note) => (
-            <article className="note-card" key={note.slug} data-reveal>
+        <Stagger className="note-grid" stagger={0.06}>
+          {fieldNotes.slice(0, 3).map((note, index) => (
+            <RevealArticle key={note.slug} className="note-card" delay={index * 0.06}>
               <div className="card-topline">
                 <span className="card-index">{note.index}</span>
                 <span className="status-pill">{note.visibility}</span>
@@ -218,9 +224,9 @@ export default function Home() {
               <p>
                 <strong>Keputusan:</strong> {note.decision}
               </p>
-            </article>
+            </RevealArticle>
           ))}
-        </div>
+        </Stagger>
         <div className="journey-footer">
           <Link className="text-link" href="/notes">
             Buka 9 catatan →
@@ -235,8 +241,8 @@ export default function Home() {
           title="Sistem kerja dan compute, tanpa cerita yang terlalu besar."
           note="Prinsip agent, loop keputusan, dan batas autopilot — plus compute yang dipakai untuk training/benchmark vs CI."
         />
-        <div className="manual-lab-grid">
-          <article className="manual-panel" data-reveal>
+        <Stagger className="manual-lab-grid" stagger={0.08}>
+          <RevealArticle className="manual-panel" delay={0}>
             <p className="eyebrow">Manual / agent</p>
             <h3>Prinsip yang dipakai, bukan daftar slogan.</h3>
             <ul>
@@ -251,9 +257,9 @@ export default function Home() {
             <Link className="text-link" href="/manual">
               Buka manual lengkap →
             </Link>
-          </article>
+          </RevealArticle>
 
-          <article className="lab-panel" data-reveal>
+          <RevealArticle className="lab-panel" delay={0.08}>
             <p className="eyebrow">Lab / compute</p>
             <h3>Kuota dipakai sesuai jalur.</h3>
             <ul>
@@ -268,8 +274,8 @@ export default function Home() {
             <Link className="text-link" href="/lab">
               Buka lab / benchmark →
             </Link>
-          </article>
-        </div>
+          </RevealArticle>
+        </Stagger>
 
         <div className="manual-lab-foot">
           <div>

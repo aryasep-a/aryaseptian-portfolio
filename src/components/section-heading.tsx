@@ -1,3 +1,5 @@
+import { TextReveal } from "@/components/motion-reveal";
+
 export function SectionHeading({
   index,
   eyebrow,
@@ -16,7 +18,7 @@ export function SectionHeading({
       </div>
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
+        <TextReveal text={title} />
         {note ? <p className="section-note">{note}</p> : null}
       </div>
     </header>

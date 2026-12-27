@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { RevealObserver } from "@/components/reveal-observer";
+import { LenisProvider } from "@/components/lenis-provider";
+import { PageTransition } from "@/components/page-transition";
 import { site, socials } from "@/content/site";
 import "./globals.css";
 
@@ -109,11 +110,6 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('motion-ready')",
-          }}
-        />
         <div className="bg-fx" aria-hidden="true">
           <div className="bg-wash" />
           <div className="bg-grid" />
@@ -121,14 +117,16 @@ export default function RootLayout({
           <div className="bg-aurora bg-aurora--two" />
           <div className="bg-scan" />
         </div>
-        <RevealObserver />
+        <LenisProvider>
         <a id="top" href="#main" className="skip-link">
           Lewat ke konten
         </a>
         <SiteHeader />
-        <RevealObserver />
-        <main id="main">{children}</main>
+        <main id="main">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <SiteFooter />
+        </LenisProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

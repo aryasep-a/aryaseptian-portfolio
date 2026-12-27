@@ -1,7 +1,27 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import {
+  siDiscord,
+  siGithub,
+  siHuggingface,
+  siInstagram,
+  siReddit,
+  siTelegram,
+} from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
+import { BrandIcon } from "@/components/brand-icon";
 import { CopyEmail } from "@/components/copy-email";
 import { SectionHeading } from "@/components/section-heading";
 import { orgs, site, socials } from "@/content/site";
+
+const socialIcons: Record<string, SimpleIcon> = {
+  GitHub: siGithub,
+  "Hugging Face": siHuggingface,
+  Reddit: siReddit,
+  Telegram: siTelegram,
+  Discord: siDiscord,
+  Instagram: siInstagram,
+};
 
 export const metadata = {
   title: "Kontak",
@@ -63,19 +83,22 @@ export default function ContactPage() {
             <p className="eyebrow">Email / formal</p>
             <h3>{site.email}</h3>
             <p>Untuk proposal, kolaborasi, atau hal yang perlu rekam.</p>
-            <a href={`mailto:${site.email}`}>Kirim email ↗</a>
+            <a href={`mailto:${site.email}`}>
+              Kirim email <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </article>
           {socials.map((social) => (
             <article className="channel-card" key={social.href}>
               <p className="eyebrow">{social.group}</p>
               <h3>
+                <BrandIcon icon={socialIcons[social.label]} label={social.label} />
                 <a href={social.href} rel="noreferrer" target="_blank">
                   {social.label}
                 </a>
               </h3>
               <p className="channel-handle">@{social.handle.replace(/^u\//, "")}</p>
               <a href={social.href} rel="noreferrer" target="_blank">
-                Buka channel ↗
+                Buka channel <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </article>
           ))}

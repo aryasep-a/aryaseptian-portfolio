@@ -1,5 +1,24 @@
 import Link from "next/link";
+import {
+  siDiscord,
+  siGithub,
+  siHuggingface,
+  siInstagram,
+  siReddit,
+  siTelegram,
+} from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
+import { BrandIcon } from "@/components/brand-icon";
 import { orgs, site, socials } from "@/content/site";
+
+const socialIcons: Record<string, SimpleIcon> = {
+  GitHub: siGithub,
+  "Hugging Face": siHuggingface,
+  Reddit: siReddit,
+  Telegram: siTelegram,
+  Discord: siDiscord,
+  Instagram: siInstagram,
+};
 
 export function SiteFooter() {
   return (
@@ -31,6 +50,7 @@ export function SiteFooter() {
           <div className="footer-small-links">
             {socials.map((social) => (
               <a key={social.href} href={social.href} rel="noreferrer" target="_blank">
+                <BrandIcon icon={socialIcons[social.label]} label={social.label} />
                 {social.label}
               </a>
             ))}
