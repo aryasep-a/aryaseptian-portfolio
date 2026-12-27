@@ -787,6 +787,43 @@ svg {
   text-transform: uppercase;
 }
 
+.board-preview {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.board-switch {
+  display: inline-flex;
+  gap: 4px;
+  justify-self: start;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.board-switch button {
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.board-switch button:hover {
+  color: var(--ink);
+}
+
+.board-switch button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .board-head {
   display: flex;
   justify-content: space-between;
