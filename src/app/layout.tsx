@@ -110,13 +110,6 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
-        <div className="bg-fx" aria-hidden="true">
-          <div className="bg-wash" />
-          <div className="bg-grid" />
-          <div className="bg-aurora bg-aurora--one" />
-          <div className="bg-aurora bg-aurora--two" />
-          <div className="bg-scan" />
-        </div>
         <LenisProvider>
         <a id="top" href="#main" className="skip-link">
           Lewat ke konten
