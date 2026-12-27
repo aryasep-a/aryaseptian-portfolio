@@ -123,13 +123,13 @@ export const fieldNotes: FieldNote[] = [
     slug: "2026-jekoor-pipeline",
     index: "08",
     year: "2026",
-    title: "Pipeline Jekoor: publik",
+    title: "Jekoor Pipeline: publik",
     problem:
-      "Pipeline logic sekarang publik; corpus dan tokens masih private sampai v1.0.0.",
+      "jekoor-pipeline publik; repo Jekoor (logic model) public but belum mulai; corpus/tokens masih private sampai v1.0.0.",
     root:
       "Batas publikasi: kode pipeline dan tokenizer artifact bisa dipublikasikan; data training belum.",
     decision:
-      "Publikasikan pipeline logic + tokenizer model; jaga jekoor-corpus dan jekoor-tokens private sampai v1.0.0.",
+      "Publikasikan jekoor-pipeline + tokenizer model; Jekoor logic model public tapi belum mulai; jaga jekoor-corpus dan jekoor-tokens private sampai v1.0.0.",
     tags: ["Jekoor", "Pipeline", "Publik"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],

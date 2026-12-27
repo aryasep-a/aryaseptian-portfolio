@@ -7,7 +7,21 @@ import {
   getProject,
   projects,
   spotlightProjects,
+  type ProjectMeta,
 } from "@/content/projects";
+
+function statusDotClass(status: ProjectMeta["status"]): string {
+  switch (status) {
+    case "active":
+      return "dot--active";
+    case "freeze":
+      return "dot--freeze";
+    case "archived":
+      return "dot--archived";
+    default:
+      return "dot--private";
+  }
+}
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -84,7 +98,7 @@ export default async function ProjectPage({
             <p className="eyebrow">{project.eyebrow}</p>
             <h1>
               {project.title}
-              <em>{project.statusLabel}</em>
+              <em><span className={`dot ${statusDotClass(project.status)}`} aria-hidden="true"></span>{project.statusLabel}</em>
             </h1>
             <p className="hero-lede">
             {project.demoLink ? (
@@ -107,7 +121,7 @@ export default async function ProjectPage({
           <aside className="project-aside" aria-label="Status project">
             <div className="aside-row">
               <span>Status</span>
-              <strong>{project.statusLabel}</strong>
+              <strong><span className={`dot ${statusDotClass(project.status)}`} aria-hidden="true"></span>{project.statusLabel}</strong>
             </div>
             <div className="aside-row">
               <span>Visibility</span>

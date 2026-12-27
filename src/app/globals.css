@@ -615,6 +615,65 @@ main,
   text-transform: uppercase;
 }
 
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  border-top: 1px solid var(--ink);
+}
+
+.artifact-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.artifact-row > svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.artifact-row:hover strong {
+  color: var(--blue);
+}
+
+.artifact-kind {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono, var(--font-mono-fallback));
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.artifact-row strong {
+  display: block;
+  font-family: var(--font-display, var(--font-display-fallback));
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.artifact-note {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.artifact-row:last-child {
+  border-bottom: 0;
+}
+
 .hero-foot strong {
   color: var(--blue);
 }
@@ -1020,7 +1079,18 @@ main,
   }
 }
 
+@media (max-width: 900px) {
+  .spotlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
+  .spotlight-grid,
+  .artifact-grid {
+    grid-template-columns: 1fr;
+  }
+
   .folio-strip {
     grid-template-columns: 1fr;
   }
@@ -1071,8 +1141,23 @@ main,
 
 .spotlight-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.status-line .dot {
+  margin-right: 0;
+}
+
+.status-pill .dot {
+  margin-right: 6px;
 }
 
 .spotlight-card {

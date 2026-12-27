@@ -62,7 +62,7 @@ export default function ContactPage() {
           </div>
           <div className="aside-row">
             <span>Publikasi</span>
-            <strong>Jekoor: pipeline public</strong>
+            <strong>Jekoor Pipeline: pipeline public</strong>
           </div>
           <p className="aside-note">
             Repo pipeline + tokenizer v2 public; corpus/tokens private sampai
@@ -172,7 +172,7 @@ export default function ContactPage() {
               <li><Link href="/work/kawi-100m">Kawi-100M</Link></li>
               <li><Link href="/work/kawi-200m">Kawi-200M</Link></li>
               <li><Link href="/work/agent-playbook">agent-playbook</Link></li>
-              <li><Link href="/work/jekoor">Jekoor (publik)</Link></li>
+              <li><Link href="/work/jekoor">Jekoor Pipeline (publik)</Link></li>
             </ul>
             <p className="muted">
               Tidak ada form; tidak ada data tambahan yang dikumpulkan. Kalau
@@ -188,7 +188,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; pipeline Jekoor public, corpus/tokens private; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; jekoor-pipeline public, Jekoor logic model public but belum mulai, corpus/tokens private; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>
@@ -201,9 +201,9 @@ export default function ContactPage() {
           </article>
           <article>
             <p className="eyebrow">Publik / batas</p>
-            <h3>Jekoor: pipeline public, corpus private.</h3>
+            <h3>Jekoor Pipeline: pipeline public, logic model belum.</h3>
             <p>
-              Strategi, ladder, pipeline logic, dan tokenizer v2 publik;
+              jekoor-pipeline public; Jekoor logic model public but belum mulai;
               jekoor-corpus dan jekoor-tokens private. Audit/benchmark/incident
               internal tidak.
             </p>

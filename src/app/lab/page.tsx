@@ -170,11 +170,12 @@ export default function LabPage() {
         <div className="rules-grid">
           <article>
             <p className="eyebrow">Publik / batas</p>
-            <h3>Jekoor: pipeline public, corpus private.</h3>
+            <h3>Jekoor Pipeline: pipeline public, logic model belum.</h3>
             <p>
-              Repo pipeline + tokenizer v2 publik; jekoor-corpus dan
-              jekoor-tokens private sampai v1.0.0. Audit, benchmark, dan
-              incident internal tetap tidak dipublikasikan.
+              jekoor-pipeline + tokenizer v2 publik; Jekoor logic model public
+              but belum mulai; jekoor-corpus dan jekoor-tokens private sampai
+              v1.0.0. Audit, benchmark, dan incident internal tetap tidak
+              dipublikasikan.
             </p>
           </article>
           <article>

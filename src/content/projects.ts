@@ -118,7 +118,7 @@ export const projects: ProjectMeta[] = [
     tags: ["Archived", "Kill decision", "Audit"],
     stack: ["Python", "PyTorch", "DDP", "BPE", "Kaggle", "GitHub Actions"],
     updated: "27 Desember 2026",
-    featured: true,
+    featured: false,
     privacy:
       "Repo dihapus. Halaman ini rekonsiliasi keputusan dan temuan, bukan link repo.",
     metrics: [
@@ -195,28 +195,29 @@ export const projects: ProjectMeta[] = [
   {
     slug: "jekoor",
     index: "04",
-    title: "Jekoor",
+    title: "Jekoor Pipeline",
     eyebrow: "Publik · pipeline",
     status: "active",
     statusLabel: "Publik · pipeline 0.4.0-dev",
     visibility: "Publik",
     year: "2026",
-    scope: "Ladder 50M → 200M",
+    scope: "Pipeline + tokenizer",
     summary:
-      "Pipeline Jekoor publik: corpus cleaning, tokenizer artifact v2, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Repo pipeline MIT; korpus/tokens masih private sampai v1.0.0.",
+      "jekoor-pipeline publik: corpus cleaning, tokenizer artifact v2, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Repo pipeline MIT; korpus/tokens masih private sampai v1.0.0. Repo Jekoor (logic model) public, tapi belum mulai.",
     verdict:
-      "Aktif dan publik. Pipeline logic final (131 tests, ruff clean), tokenizer v2 publik; repo ini bukan LM repo dan tanpa weights/checkpoints. Corpus/tokens tetap private.",
+      "Aktif dan publik. Pipeline logic final (131 tests, ruff clean), tokenizer v2 publik; repo ini bukan LM repo dan tanpa weights/checkpoints. `Jekoor/Jekoor` (logic model) public but belum mulai; fokus sekarang pipeline/tokenisasi. Corpus/tokens tetap private.",
     tags: ["Public", "Pipeline", "Tokenization", "CI"],
     stack: ["DataTrove", "Kaggle CPU", "GitHub Actions", "BPE", "JAX/Levanter (eksperimen)"],
     updated: "27 Desember 2026",
     featured: true,
     privacy:
-      "Publik: repo pipeline MIT + tokenizer model public. `Jekoor/jekoor-corpus` dan `Jekoor/jekoor-tokens` private sampai v1.0.0. Tanpa weights/checkpoints atau korpus penuh.",
+      "Publik: jekoor-pipeline MIT + tokenizer v2 public; `Jekoor/Jekoor` (logic model) public but belum mulai. `Jekoor/jekoor-corpus` dan `Jekoor/jekoor-tokens` private sampai v1.0.0. Tanpa weights/checkpoints atau korpus penuh.",
     metrics: [
       { label: "Repo", value: "Publik", note: "Jekoor/jekoor-pipeline", confidence: "verified" },
       { label: "Pipeline", value: "0.4.0-dev", note: "pre-v1.0.0", confidence: "verified" },
       { label: "Tests", value: "131 passed", confidence: "verified" },
       { label: "Tokenizer", value: "v2 / 32.832", note: "artifact publik", confidence: "verified" },
+      { label: "Logic model", value: "Public / not started", note: "Jekoor/Jekoor; belum fokus", confidence: "verified" },
       { label: "Corpus", value: "Private", note: "jekoor-corpus; rebuilding", confidence: "private" },
       { label: "Tokens", value: "Private", note: "jekoor-tokens; belum dijalankan", confidence: "private" },
     ],

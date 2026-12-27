@@ -8,6 +8,19 @@ import type { ProjectMeta } from "@/content/projects";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+function statusDotClass(status: ProjectMeta["status"]): string {
+  switch (status) {
+    case "active":
+      return "dot--active";
+    case "freeze":
+      return "dot--freeze";
+    case "archived":
+      return "dot--archived";
+    default:
+      return "dot--private";
+  }
+}
+
 type Filter = string;
 
 export function ProjectLedger({ projects }: { projects: ProjectMeta[] }) {
@@ -82,7 +95,10 @@ export function ProjectLedger({ projects }: { projects: ProjectMeta[] }) {
               <Link href={`/work/${project.slug}`} className="project-card-link">
                 <div className="card-topline">
                   <span className="card-index">{project.index}</span>
-                  <span className="status-pill">{project.statusLabel}</span>
+                  <span className="status-pill">
+                    <span className={`dot ${statusDotClass(project.status)}`} aria-hidden="true"></span>
+                    {project.statusLabel}
+                  </span>
                 </div>
                 <h3>{project.title}</h3>
                 <p className="card-scope">{project.scope}</p>

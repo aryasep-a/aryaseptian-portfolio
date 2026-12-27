@@ -21,7 +21,7 @@ export default function WorkPage() {
             Semua yang pernah <em>dijalankan.</em>
           </h1>
           <p className="hero-lede">
-            Spotlight 4 dilihat penuh; sisanya tetap masuk. Project lama, yang
+            Spotlight 3 dilihat penuh; sisanya tetap masuk. Project lama, yang
             berhenti, produk, dan privat tidak dibuang dari record.
           </p>
           <div className="hero-actions">

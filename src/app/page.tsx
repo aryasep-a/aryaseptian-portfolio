@@ -9,15 +9,29 @@ import { computeItems } from "@/content/uses";
 import { agentPrinciples } from "@/content/system";
 import { fieldNotes } from "@/content/notes";
 import { orgs } from "@/content/site";
-import { spotlightProjects, projects } from "@/content/projects";
+import { spotlightProjects, projects, type ProjectMeta } from "@/content/projects";
 import { timeline } from "@/content/timeline";
+import { publicArtifacts } from "@/content/public-artifacts";
 
 export const metadata = {
   title: "Build from zero · Arya",
   description:
-    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 11 proyek, 5 tahun, 4 spotlight.",
+    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 11 proyek, 5 tahun, 3 spotlight.",
   alternates: { canonical: "/" },
 };
+
+function statusDotClass(status: ProjectMeta["status"]): string {
+  switch (status) {
+    case "active":
+      return "dot--active";
+    case "freeze":
+      return "dot--freeze";
+    case "archived":
+      return "dot--archived";
+    default:
+      return "dot--private";
+  }
+}
 
 export default function Home() {
   const latest = timeline[timeline.length - 1];
@@ -50,26 +64,34 @@ export default function Home() {
               <div>
                 <span>01 / System</span>
                 <strong>Kawi-100M</strong>
-                <span className="dot dot--freeze" aria-hidden="true"></span>
-                Freeze
+                <span className="status-line">
+                  <span className="dot dot--freeze" aria-hidden="true"></span>
+                  Freeze
+                </span>
               </div>
               <div>
                 <span>02 / Archive</span>
                 <strong>Kawi-200M</strong>
-                <span className="dot dot--archived" aria-hidden="true"></span>
-                Archived
+                <span className="status-line">
+                  <span className="dot dot--archived" aria-hidden="true"></span>
+                  Archived
+                </span>
               </div>
               <div>
                 <span>03 / System</span>
                 <strong>agent-playbook</strong>
-                <span className="dot dot--active" aria-hidden="true"></span>
-                Active
+                <span className="status-line">
+                  <span className="dot dot--active" aria-hidden="true"></span>
+                  Active
+                </span>
               </div>
               <div>
                 <span>04 / Public</span>
-                <strong>Jekoor</strong>
-                <span className="dot dot--active" aria-hidden="true"></span>
-                Public
+                <strong>Jekoor Pipeline</strong>
+                <span className="status-line">
+                  <span className="dot dot--active" aria-hidden="true"></span>
+                  Public
+                </span>
               </div>
             </div>
           </div>
@@ -95,8 +117,8 @@ export default function Home() {
           index="01"
           id="spotlight-title"
           eyebrow="01 / Systems"
-          title="Empat sistem, satu keputusan berhenti."
-          note="Kawi-100M, Kawi-200M, agent-playbook, dan Jekoor. Sisanya ada di ledger penuh."
+          title="Tiga sistem, satu keputusan berhenti."
+          note="Kawi-100M, agent-playbook, dan Jekoor Pipeline. Sisanya ada di ledger penuh."
         />
         <Stagger className="spotlight-grid" stagger={0.06}>
           {spotlightProjects.map((project) => (
@@ -104,7 +126,10 @@ export default function Home() {
               <Link href={`/work/${project.slug}`}>
                 <div className="card-topline">
                   <span className="card-index">{project.index}</span>
-                  <span className="status-pill">{project.statusLabel}</span>
+                  <span className="status-pill">
+                  <span className={`dot ${statusDotClass(project.status)}`} aria-hidden="true"></span>
+                  {project.statusLabel}
+                </span>
                 </div>
                 <h3>{project.title}</h3>
                 <p className="card-scope">{project.scope}</p>
@@ -129,9 +154,36 @@ export default function Home() {
         </Stagger>
         <div className="note">
           <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
-          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor pipeline publik;
-          tokenizer model publik, corpus/tokens private. <code>arya-site</code> dan repo lama
-          diarsipkan.
+          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor Pipeline
+          publik; tokenizer model publik, corpus/tokens private. <code>arya-site</code>
+          dan repo lama diarsipkan.
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="public-artifacts-title">
+        <SectionHeading
+          index="02"
+          id="public-artifacts-title"
+          eyebrow="02 / Public artifacts"
+          title="Yang sudah ada publik."
+          note="KawiLM org + Jekoor pipeline; ini bukti publik, bukan klaim training lengkap."
+        />
+        <div className="artifact-grid">
+          {publicArtifacts.map((artifact) => (
+            <a className="artifact-row" href={artifact.href} key={artifact.href} target="_blank" rel="noreferrer">
+              <div>
+                <span className="artifact-kind">{artifact.kind}</span>
+                <strong>{artifact.label}</strong>
+                <span className="artifact-note">{artifact.note}</span>
+              </div>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <div className="note">
+          <strong>Catatan:</strong> <code>Jekoor/Jekoor</code> (logic model) public
+          tapi belum mulai; fokus aktif <code>jekoor-pipeline</code> + tokenizer.
+          Semua entri di atas public di Hugging Face/GitHub, bukan korpus internal.
         </div>
       </section>
 
@@ -140,7 +192,7 @@ export default function Home() {
           index="02"
           id="ledger-title"
           eyebrow="Full ledger / semua yang pernah dijalankan"
-          title="Spotlight 4, record 11."
+          title="Spotlight 3, record 11."
           note="Semua project, termasuk lama, berhenti, produk, dan privat. Filter per tahun/spotlight. Tidak ada link mati untuk repo yang dihapus."
         />
         <ProjectLedger projects={projects} />
@@ -148,7 +200,7 @@ export default function Home() {
 
       <section className="section journey-preview" aria-labelledby="journey-title">
         <SectionHeading
-          index="03"
+          index="04"
           id="journey-title"
           eyebrow="Journey / 2020–2026"
           title="Rute, bukan highlight reel."
@@ -203,7 +255,7 @@ export default function Home() {
 
       <section className="section notes-preview" aria-labelledby="notes-title">
         <SectionHeading
-          index="04"
+          index="05"
           id="notes-title"
           eyebrow="Field notes / stuck & lessons"
           title="Catatan yang tidak dihilangkan."
@@ -240,7 +292,7 @@ export default function Home() {
 
       <section className="section manual-lab" aria-labelledby="manual-title">
         <SectionHeading
-          index="05"
+          index="06"
           id="manual-title"
           eyebrow="Manual & lab / bagaimana saya kerja"
           title="Sistem kerja dan compute, tanpa cerita yang terlalu besar."
