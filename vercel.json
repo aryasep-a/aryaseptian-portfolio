@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/kawi-demo",
+      "destination": "https://huggingface.co/spaces/KawiLM/kawi-demo",
+      "statusCode": 301
+    },
+    {
+      "source": "/kawi-demo/",
+      "destination": "https://huggingface.co/spaces/KawiLM/kawi-demo",
+      "statusCode": 301
+    }
+  ]
+}

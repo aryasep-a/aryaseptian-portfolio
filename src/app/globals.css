@@ -556,6 +556,12 @@ main,
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
 }
 
+.hero-lede a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

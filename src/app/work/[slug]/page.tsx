@@ -86,7 +86,23 @@ export default async function ProjectPage({
               {project.title}
               <em>{project.statusLabel}</em>
             </h1>
-            <p className="hero-lede">{project.summary}</p>
+            <p className="hero-lede">
+            {project.demoLink ? (
+              <>
+                {project.summary}{" "}
+                <a
+                  href={project.demoLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {project.demoLink.label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </>
+            ) : (
+              project.summary
+            )}
+          </p>
           </div>
           <aside className="project-aside" aria-label="Status project">
             <div className="aside-row">
