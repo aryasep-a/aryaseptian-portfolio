@@ -130,11 +130,82 @@ svg {
   will-change: transform;
 }
 
-.bg-canvas {
+.bg-fx {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: -80px;
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-drift 90s linear infinite;
+}
+
+.bg-aurora {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.bg-aurora--one {
+  width: 90vmax;
+  height: 90vmax;
+  left: -30vmax;
+  top: -40vmax;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.22), transparent 64%);
+  animation: aurora-one 26s ease-in-out infinite alternate;
+}
+
+.bg-aurora--two {
+  width: 80vmax;
+  height: 80vmax;
+  right: -25vmax;
+  bottom: -35vmax;
+  background: radial-gradient(circle, rgba(216, 68, 44, 0.18), transparent 64%);
+  animation: aurora-two 32s ease-in-out infinite alternate;
+}
+
+.bg-perspective {
+  position: absolute;
+  right: -25%;
+  bottom: -60vh;
+  left: -25%;
+  height: 150vh;
+  opacity: 0.55;
+  perspective: 700px;
+}
+
+.bg-perspective-grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.14) 1px, transparent 1px);
+  background-size: 80px 80px;
+  transform: rotateX(62deg) scale(1.4);
+  transform-origin: center bottom;
+  animation: horizon-drift 18s linear infinite;
+}
+
+.bg-scan {
+  position: absolute;
+  top: -10%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(29, 78, 216, 0.35),
+    transparent
+  );
+  animation: scan-down 14s linear infinite;
 }
 
 main,
@@ -3243,6 +3314,66 @@ main,
   }
 }
 
+@keyframes grid-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+
+@keyframes aurora-one {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(5vw, 4vh, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-two {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+
+  to {
+    transform: translate3d(-4vw, -3vh, 0) scale(1);
+  }
+}
+
+@keyframes horizon-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotateX(62deg) scale(1.4);
+  }
+
+  to {
+    transform: translate3d(0, 80px, 0) rotateX(62deg) scale(1.4);
+  }
+}
+
+@keyframes scan-down {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 120vh, 0);
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -3369,7 +3500,7 @@ main,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-canvas,
+  .bg-fx *,
   .mobile-nav {
     animation: none;
   }
