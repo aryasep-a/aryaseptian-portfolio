@@ -211,7 +211,7 @@ export const projects: ProjectMeta[] = [
     updated: "27 Desember 2026",
     featured: true,
     privacy:
-      "Publik: jekoor-pipeline MIT + tokenizer v2 public; `Jekoor/Jekoor` (logic model) public but belum mulai. `Jekoor/jekoor-corpus` dan `Jekoor/jekoor-tokens` private sampai v1.0.0. Tanpa weights/checkpoints atau korpus penuh.",
+      "Publik: jekoor-pipeline MIT + tokenizer v2 public; `Jekoor/Jekoor` (logic model) public but belum mulai. Dataset public setelah kriteria + 0.1.0; di 10M docs public corpus 0.1.0-dev, bukan 0.1.0, karena quota private HF 100GB; mapping private tetap 0.1.0; promotion/quota/owner check masih perlu; token public promotion terpisah. Corpus/tokens private sampai v1.0.0; tanpa weights/checkpoints atau korpus penuh.",
     metrics: [
       { label: "Repo", value: "Publik", note: "Jekoor/jekoor-pipeline", confidence: "verified" },
       { label: "Pipeline", value: "0.4.0-dev", note: "pre-v1.0.0", confidence: "verified" },

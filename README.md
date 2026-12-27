@@ -65,6 +65,26 @@ Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
   status, batas, dan kesimpulan sesuai data; yang berhenti/diarsipkan ditandai
   eksplisit.
 
+### Jekoor versioning / public promotion
+
+| Kategori | Version |
+|---|---|
+| Pipeline | `0.4.0-dev` |
+| Tokenizer | `0.1.8-sample` |
+| Tokens | `0.1.0` <20B; `0.2.0` 20B; `0.3.0` 30B; … `1.0.0` 100B |
+| Corpus | `0.1.0` 10M docs; `0.2.0` 20M; … `1.0.0` 100M docs |
+
+Dataset langsung public setelah kriteria terpenuhi dan lolos 0.1.0. Di 10M docs,
+public corpus hanya `0.1.0-dev` — bukan `0.1.0` — karena quota private HF 100GB.
+Mapping private tetap `0.1.0`; public promotion/quota/owner check tetap perlu.
+Token public promotion masih terpisah. `0.1.0 <20B` adalah starting range asumsi;
+kalau titik nanti beda, koreksi.
+
+Actual metadata belum diubah: pipeline pyproject `0.4.0` / docs `0.4.0-dev`,
+tokenizer HF `v2.0.0`, datasets `pre-1.0.0` — itu planning/evaluation gate.
+Kalau 100B/100M final target, pipeline docs target `20–50B` masih perlu
+disamakan; itu planning item.
+
 Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
 **ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (sengaja tidak
 dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
