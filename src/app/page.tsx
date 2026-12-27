@@ -24,75 +24,72 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="kicker">LLM builder / AI-ML engineer · Indonesia</p>
+            <p className="kicker">AI/ML engineer / LLM from scratch / 2020–2026</p>
             <h1>
-              Build <em>from zero.</em>
+              BUILD<br />
+              FROM <em>ZERO.</em>
             </h1>
             <p className="hero-lede">
-              Saya membangun model bahasa kecil dari nol, menulis korpus, tokenizer,
-              pretraining, dan SFT — lalu menuliskan angka, batas, dan keputusan.
-              Fokus: AI engineering dengan budget nol, evidence, dan sistem kerja
-              yang reusable.
+              Korpus, tokenizer, pretraining, SFT, evaluasi, dan rilis — tanpa
+              pretrained weight, distilasi, atau API pihak ketiga di Kawi. Setiap
+              angka punya label; setiap batas punya alasan.
             </p>
             <div className="hero-actions">
               <Link className="button" href="/work">
-                Lihat 11 karya
+                Lihat sistem
               </Link>
               <Link className="button button-ghost" href="/journey">
-                Jejak 2020–2026
+                Baca log
               </Link>
             </div>
-            <dl className="hero-stats">
+            <div className="folio-strip" aria-label="Status proyek">
               <div>
-                <dt>Proyek</dt>
-                <dd>11</dd>
+                <span>01 / System</span>
+                <strong>Kawi-100M</strong>
+                <span className="dot dot--freeze" aria-hidden="true"></span>
+                Freeze
               </div>
               <div>
-                <dt>Tahun</dt>
-                <dd>5</dd>
+                <span>02 / Archive</span>
+                <strong>Kawi-200M</strong>
+                <span className="dot dot--archived" aria-hidden="true"></span>
+                Archived
               </div>
               <div>
-                <dt>Spotlight</dt>
-                <dd>4</dd>
+                <span>03 / System</span>
+                <strong>agent-playbook</strong>
+                <span className="dot dot--active" aria-hidden="true"></span>
+                Active
               </div>
               <div>
-                <dt>Field notes</dt>
-                <dd>9</dd>
+                <span>04 / Private</span>
+                <strong>Jekoor</strong>
+                <span className="dot dot--private" aria-hidden="true"></span>
+                Private
               </div>
-            </dl>
+            </div>
           </div>
 
           <div className="hero-visual">
-            <div className="sheet-head">
-              <span>01 / build sheet</span>
-              <span>5 stages / 1 loop</span>
-            </div>
             <LayerBoard />
-            <div className="hero-card">
-              <div className="hero-card-topline">
-                <span>Record</span>
-                <span>11 / 11</span>
-              </div>
-              <p>
-                Spotlight 4 + ledger penuh. Yang berhenti juga ikut masuk, dengan
-                status dan alasannya.
-              </p>
-              <div className="hero-card-meta">
-                <span>2020</span>
-                <span>2026</span>
-                <span>Privat / publik</span>
-              </div>
-            </div>
           </div>
+        </div>
+
+        <div className="hero-foot">
+          <span>
+            <strong>Build sheet / 001</strong> — 27 Des 2026
+          </span>
+          <span>2020 → 2026 / fondasi, bukti, putusan berhenti</span>
+          <span>ID / EN metadata</span>
         </div>
       </section>
 
       <section className="section" aria-labelledby="spotlight-title">
         <SectionHeading
           index="01"
-          eyebrow="Spotlight 4 / hasil yang paling terbaca"
-          title="Empat halaman yang paling banyak ditanyakan."
-          note="Satu untuk model, satu untuk keputusan stop, satu untuk sistem kerja, dan satu yang privat. Sisanya ada di ledger penuh."
+          eyebrow="01 / Systems"
+          title="Empat sistem, satu keputusan berhenti."
+          note="Kawi-100M, Kawi-200M, agent-playbook, dan Jekoor. Sisanya ada di ledger penuh."
         />
         <div className="spotlight-grid">
           {spotlightProjects.map((project) => (
@@ -122,6 +119,12 @@ export default function Home() {
               </Link>
             </article>
           ))}
+        </div>
+        <div className="note">
+          <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
+          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor privat;
+          organisasi HF Jekoor saja publik. <code>arya-site</code> dan repo lama
+          diarsipkan.
         </div>
       </section>
 
