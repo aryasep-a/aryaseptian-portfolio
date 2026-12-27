@@ -232,7 +232,7 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Dua repo / situs dwibahasa",
     summary:
-      "Dua repo publik dan situs dwibahasa di Vercel, dengan integrasi `/kawi-demo`. `aryaseptian-portfolio` aktif; `arya-site` diarsipkan. Ini tahap rebuild berikutnya.",
+      "Dua repo publik dan situs dwibahasa di Vercel. `aryaseptian-portfolio` aktif; `arya-site` diarsipkan. Demo Kawi dijalankan sebagai HF Space.",
     verdict:
       "Fondasi publik yang aktif untuk identitas dan dokumentasi. Site ini adalah rebuild Blueprint dari nol; repo lama tetap ada di history.",
     tags: ["Web", "Vercel", "Bilingual", "Static / Next"],

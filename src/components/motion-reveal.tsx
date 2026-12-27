@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -88,21 +88,22 @@ export function TextReveal({
   return (
     <h2 id={id} className={className}>
       {words.map((word, index) => (
-        <motion.span
-          key={`${word}-${index}`}
-          className="word"
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          transition={{
-            duration: reduce ? 0 : 0.45,
-            delay: reduce ? 0 : index * 0.025,
-            ease,
-          }}
-        >
-          {word}
-          {" "}
-        </motion.span>
+        <Fragment key={`${word}-${index}`}>
+          <motion.span
+            className="word"
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+            transition={{
+              duration: reduce ? 0 : 0.45,
+              delay: reduce ? 0 : index * 0.025,
+              ease,
+            }}
+          >
+            {word}
+          </motion.span>
+          {index < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </h2>
   );
