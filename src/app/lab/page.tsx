@@ -94,7 +94,7 @@ export default function LabPage() {
           id="benchmarks-title"
           eyebrow="Benchmark / public"
           title="Angka, sumber, dan label."
-          note="Tiga baris: throughput Kawi-200M, estimasi pretrain, dan Jekoor privat. Estimasi tidak dipaksa terlihat sebagai fakta."
+          note="Tiga baris: throughput Kawi-200M, estimasi pretrain, dan Jekoor pipeline public; corpus/tokens private. Estimasi tidak dipaksa terlihat sebagai fakta."
         />
         <div className="benchmark-wrap">
           <table className="benchmark-table">
@@ -165,15 +165,16 @@ export default function LabPage() {
           id="lab-rules-title"
           eyebrow="Rules / privasi & biaya"
           title="Apa yang tidak masuk lab."
-          note="Jekoor detail internal, benchmark privat, dan link mati tidak dipublikasikan. Biaya/kuota ditulis sebagai snapshot."
+          note="Jekoor pipeline public; benchmark/incident internal dan corpus/tokens privat tidak dipublikasikan. Biaya/kuota ditulis sebagai snapshot."
         />
         <div className="rules-grid">
           <article>
-            <p className="eyebrow">Privat</p>
-            <h3>Jekoor: ringkas, tanpa internal.</h3>
+            <p className="eyebrow">Publik / batas</p>
+            <h3>Jekoor: pipeline public, corpus private.</h3>
             <p>
-              Audit, benchmark, pipeline, dan incident Jekoor tidak dipublikasikan.
-              Yang publik: organisasi HF saja; tokenizer + corpus privat.
+              Repo pipeline + tokenizer v2 publik; jekoor-corpus dan
+              jekoor-tokens private sampai v1.0.0. Audit, benchmark, dan
+              incident internal tetap tidak dipublikasikan.
             </p>
           </article>
           <article>

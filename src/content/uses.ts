@@ -80,9 +80,9 @@ export const benchmarks: Benchmark[] = [
   },
   {
     label: "Jekoor",
-    value: "Tidak dipublikasikan",
-    note: "detail internal privat sampai final production",
-    confidence: "private",
+    value: "Publik (pipeline)",
+    note: "repo pipeline + tokenizer; corpus/tokens private",
+    confidence: "verified",
   },
 ];
 

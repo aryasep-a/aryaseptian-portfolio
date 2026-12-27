@@ -66,10 +66,10 @@ export default function Home() {
                 Active
               </div>
               <div>
-                <span>04 / Private</span>
+                <span>04 / Public</span>
                 <strong>Jekoor</strong>
-                <span className="dot dot--private" aria-hidden="true"></span>
-                Private
+                <span className="dot dot--active" aria-hidden="true"></span>
+                Public
               </div>
             </div>
           </div>
@@ -129,8 +129,8 @@ export default function Home() {
         </Stagger>
         <div className="note">
           <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
-          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor privat;
-          organisasi HF Jekoor saja publik. <code>arya-site</code> dan repo lama
+          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor pipeline publik;
+          tokenizer model publik, corpus/tokens private. <code>arya-site</code> dan repo lama
           diarsipkan.
         </div>
       </section>

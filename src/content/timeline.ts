@@ -66,7 +66,7 @@ export const timeline: TimelineEntry[] = [
     title: "Web, bot, automasi, AI/LLM & agent",
     paragraphs: [
       "Musidol bot musik Telegram; portofolio bahasa Indonesia/Inggris; kurikulum harian AI engineering; agent-playbook; Kawi-100M; Kawi-200M; dan Jekoor. Skala realistis turun ke tangga 50M→100M→200M.",
-      "Kawi-200M di-reset, dikembangkan sampai 2B korpus, lalu di-archive/dihapus setelah audit. Kawi-100M menjadi freeze aktif; agent-playbook rilis v1.0.0; Jekoor privat dengan ladder 50M→100M→200M.",
+      "Kawi-200M di-reset, dikembangkan sampai 2B korpus, lalu di-archive/dihapus setelah audit. Kawi-100M menjadi freeze aktif; agent-playbook rilis v1.0.0; Jekoor pipeline publik + tokenizer, corpus/tokens private sampai v1.0.0.",
     ],
     tags: ["Musidol", "LLM", "agents", "Kawi", "Jekoor", "portfolio"],
     projectSlugs: [

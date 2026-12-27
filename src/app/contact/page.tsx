@@ -61,12 +61,13 @@ export default function ContactPage() {
             <strong>Tidak ada SLA</strong>
           </div>
           <div className="aside-row">
-            <span>Privasi</span>
-            <strong>Jekoor privat</strong>
+            <span>Publikasi</span>
+            <strong>Jekoor: pipeline public</strong>
           </div>
           <p className="aside-note">
-            Detail internal Jekoor tidak saya umumkan lewat form/chat. Untuk
-            kolaborasi riset, sebutkan konteks dan batasnya.
+            Repo pipeline + tokenizer v2 public; corpus/tokens private sampai
+            v1.0.0. Detail internal lain tidak saya umumkan lewat form/chat.
+            Untuk kolaborasi riset, sebutkan konteks dan batasnya.
           </p>
         </aside>
       </section>
@@ -171,7 +172,7 @@ export default function ContactPage() {
               <li><Link href="/work/kawi-100m">Kawi-100M</Link></li>
               <li><Link href="/work/kawi-200m">Kawi-200M</Link></li>
               <li><Link href="/work/agent-playbook">agent-playbook</Link></li>
-              <li><Link href="/work/jekoor">Jekoor (privat)</Link></li>
+              <li><Link href="/work/jekoor">Jekoor (publik)</Link></li>
             </ul>
             <p className="muted">
               Tidak ada form; tidak ada data tambahan yang dikumpulkan. Kalau
@@ -187,7 +188,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; detail internal Jekoor privat; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; pipeline Jekoor public, corpus/tokens private; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>
@@ -199,11 +200,12 @@ export default function ContactPage() {
             </p>
           </article>
           <article>
-            <p className="eyebrow">Privat</p>
-            <h3>Jekoor: ringkas saja.</h3>
+            <p className="eyebrow">Publik / batas</p>
+            <h3>Jekoor: pipeline public, corpus private.</h3>
             <p>
-              Strategi dan ladder publik; tokenizer + corpus privat; audit/benchmark/
-              pipeline internal tidak.
+              Strategi, ladder, pipeline logic, dan tokenizer v2 publik;
+              jekoor-corpus dan jekoor-tokens private. Audit/benchmark/incident
+              internal tidak.
             </p>
           </article>
           <article>

@@ -136,11 +136,11 @@ export default function JourneyPage() {
         </div>
 
         <div className="journey-privacy">
-          <p className="eyebrow">Privasi / Jekoor</p>
+          <p className="eyebrow">Publik / Jekoor</p>
           <p>
-            Detail internal Jekoor (audit, benchmark, pipeline, incident) tidak
-            dipublikasikan. Yang ditampilkan: ringkasan strategi dan ladder;
-            tokenizer + corpus privat.
+            Repo pipeline Jekoor public + tokenizer v2 public; jekoor-corpus dan
+            jekoor-tokens private sampai v1.0.0. Audit, benchmark, dan incident
+            internal tetap tidak dipublikasikan.
           </p>
         </div>
       </section>

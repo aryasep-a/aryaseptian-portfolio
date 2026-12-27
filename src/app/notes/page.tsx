@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 export const metadata = {
   title: "Catatan / 9 field notes",
   description:
-    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5.2/10, kuota compute, dan catatan privat Jekoor.",
+    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5.2/10, kuota compute, dan catatan Jekoor: pipeline public, corpus private.",
   alternates: { canonical: "/notes" },
 };
 
@@ -53,8 +53,8 @@ export default function NotesPage() {
             <strong>2020 / 2025 / 2026</strong>
           </div>
           <p className="aside-note">
-            Catatan Jekoor 07–09 sengaja privat/ringkas; detail internal tidak
-            dipublikasikan.
+            Catatan 07–08 Jekoor publik; 09 korpus privat. Detail
+            audit/benchmark/internal tetap tidak dipublikasikan.
           </p>
         </aside>
       </section>
@@ -92,16 +92,17 @@ export default function NotesPage() {
           index="02"
           id="notes-privacy-title"
           eyebrow="Privasi / batas publikasi"
-          title="Jekoor tidak dibuka dari catatan."
-          note="Catatan 07–09 hanya strategi/ringkasan; audit, benchmark, pipeline, dan incident internal tetap privat."
+          title="Jekoor: publik sebagian."
+          note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat."
         />
         <div className="privacy-strip">
           <div>
-            <p className="eyebrow">Privat / ringkas</p>
-            <h3>Catatan Jekoor: ringkas, tanpa detail internal.</h3>
+            <p className="eyebrow">Publik / batas</p>
+            <h3>Catatan Jekoor: pipeline public, corpus private.</h3>
             <p>
-              Untuk detail pipeline, hasil audit, dan incident, hubungi lewat
-              kontak jika relevan; publik tidak akan menampilkan temuan internal.
+              Repo pipeline + tokenizer v2 publik; jekoor-corpus dan
+              jekoor-tokens private sampai v1.0.0. Untuk detail corpus,
+              benchmark, dan incident, hubungi lewat kontak jika relevan.
             </p>
           </div>
           <Link className="text-link" href="/contact">

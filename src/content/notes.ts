@@ -114,24 +114,24 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Strategi bergeser ke library/tools yang matang, repretrain, dan tangga 50M→100M→200M.",
     decision:
-      "Terapkan strategi Jekoor; detail internal tetap privat sampai final production.",
-    tags: ["Jekoor", "Strategi", "Privat"],
-    visibility: "Privat / ringkas",
+      "Terapkan strategi Jekoor; repo pipeline publik, corpus/tokens private sampai v1.0.0.",
+    tags: ["Jekoor", "Strategi", "Publik"],
+    visibility: "Publik",
     projectSlugs: ["jekoor"],
   },
   {
     slug: "2026-jekoor-pipeline",
     index: "08",
     year: "2026",
-    title: "Pipeline Jekoor: privat",
+    title: "Pipeline Jekoor: publik",
     problem:
-      "Rancangan pipeline internal dipikirkan tapi tidak dipublikasikan.",
+      "Pipeline logic sekarang publik; corpus dan tokens masih private sampai v1.0.0.",
     root:
-      "Batas kebijakan publik dan scope internal; detail bisa bocor jadi tempelan.",
+      "Batas publikasi: kode pipeline dan tokenizer artifact bisa dipublikasikan; data training belum.",
     decision:
-      "Tahan detail pipeline sampai fix kritis; publikasikan ringkasan strategi saja, tokenizer dan corpus privat.",
-    tags: ["Jekoor", "Pipeline", "Privat"],
-    visibility: "Privat / ringkas",
+      "Publikasikan pipeline logic + tokenizer model; jaga jekoor-corpus dan jekoor-tokens private sampai v1.0.0.",
+    tags: ["Jekoor", "Pipeline", "Publik"],
+    visibility: "Publik",
     projectSlugs: ["jekoor"],
   },
   {
@@ -144,8 +144,8 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Proses berat berbasis CPU; detail pipeline dan hasil internal tidak perlu publik.",
     decision:
-      "Jaga detail internal; publikasikan hanya ringkasan strategi; tokenizer dan corpus privat.",
-    tags: ["Jekoor", "Privat"],
+      "Publikasikan pipeline/tokenizer; jaga corpus private sampai v1.0.0. Tokenizer model tetap publik.",
+    tags: ["Jekoor", "Corpus", "Privat"],
     visibility: "Privat / ringkas",
     projectSlugs: ["jekoor"],
   },

@@ -56,9 +56,10 @@ Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
   OOM, dan throughput 16.183,3 tok/s. Tidak ada link publik karena repo
   dihapus; halaman berisi keputusan dan temuan.
 - **agent-playbook** — aktif v1.0.0: repo publik, 60 skill, 30 test, CI.
-- **Jekoor** — privat: org HF saja publik; tokenizer + corpus privat. Ladder
-  50M→100M→200M dan detail pipeline tidak dipublikasikan. Tanpa audit/
-  benchmark internal.
+- **Jekoor** — publik: repo pipeline + tokenizer v2; jekoor-corpus dan
+  jekoor-tokens private sampai v1.0.0. Pipeline logic final (131 tests, ruff
+  clean), repo MIT. Ladder 50M→100M→200M dan pipeline tidak lagi sepenuhnya
+  privat, tapi korpus/tokens tetap internal. Tanpa audit/benchmark internal.
 - **portfolio-sites**, **musidol**, **roblox-tools**, **godot-go**,
   **web-exploration**, **bot-telegram**, dan **toko-online** — masing-masing
   status, batas, dan kesimpulan sesuai data; yang berhenti/diarsipkan ditandai
@@ -69,9 +70,9 @@ Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
 dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 
 Kawi-200M tidak punya link publik karena repo-nya dihapus. KawiLM
-`kawi-corpus` dan `kawi-tokenizer` publik dan di-link. Jekoor tidak
-menampilkan audit/benchmark internal; tokenizer + corpus-nya privat.
-`arya-site` (repo lama) diarsipkan dan tidak dijadikan acuan desain.
+`kawi-corpus` dan `kawi-tokenizer` publik dan di-link. Jekoor pipeline + tokenizer
+publik; corpus/tokens-nya private sampai v1.0.0. `arya-site` (repo lama)
+diarsipkan dan tidak dijadikan acuan desain.
 
 ## Build & develop
 
