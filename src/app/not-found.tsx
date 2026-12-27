@@ -10,10 +10,10 @@ export default function NotFound() {
     <section className="not-found">
       <p className="kicker">404 / route not found</p>
       <h1>
-        Lalu <em>lintas.</em>
+        Halaman <em>tidak ditemukan.</em>
       </h1>
       <p className="hero-lede">
-        Rute ini tidak ada. Record tetap di ledger: 11 project, 5 tahun, 9 catatan.
+        Rute ini tidak ada. Record tetap di ledger: 11 project, 2020–2026, 9 catatan.
         Coba kembali ke halaman utama atau ledger.
       </p>
       <div className="hero-actions">

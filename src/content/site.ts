@@ -6,7 +6,7 @@ export const site = {
   email: "aryasep.anggara@gmail.com",
   url: "https://aryaseptian.my.id",
   updated: "27 Desember 2026",
-  edition: "Blueprint / 2027",
+  edition: "Blueprint / 2026",
   bio: "Saya membangun model bahasa kecil dari nol dan menuliskan keputusan, angka, dan batasnya. Fokus: pretraining, kurasi korpus, tokenizer, SFT, benchmark GPU/TPU dengan budget nol — plus catatan retrieval/agent.",
 };
 
@@ -70,13 +70,3 @@ export const nav = [
   { label: "Lab", href: "/lab" },
   { label: "Kontak", href: "/contact" },
 ];
-
-export const spotlightSlugs = [
-  "kawi-100m",
-  "kawi-200m",
-  "agent-playbook",
-  "jekoor",
-];
-
-export const allProjectCount = 11;
-export const yearRange = "2020–2026";

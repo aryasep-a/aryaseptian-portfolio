@@ -7,7 +7,7 @@ import { projects, spotlightProjects } from "@/content/projects";
 export const metadata = {
   title: "Karya / 11 project",
   description:
-    "Ledger lengkap 11 project Arya: spotlight 4, lama/berhenti, produk, dan privat. Filter per tahun dan status.",
+    "Ledger lengkap 11 project Arya: spotlight 3, lama/berhenti, produk, dan privat. Filter per tahun dan status.",
   alternates: { canonical: "/work" },
 };
 
@@ -36,7 +36,7 @@ export default function WorkPage() {
         <aside className="page-aside" aria-label="Ringkasan karya">
           <div className="aside-row">
             <span>Spotlight</span>
-            <strong>4</strong>
+            <strong>3</strong>
           </div>
           <div className="aside-row">
             <span>Total project</span>
@@ -63,7 +63,7 @@ export default function WorkPage() {
           id="ledger-title"
           eyebrow="Full ledger / filter per tahun"
           title="11 baris, 11 keputusan."
-          note="Spotlight ditandai; filter spotlight memunculkan 4. Untuk project privat/produk, detail internal tidak dipublikasikan."
+          note="Spotlight ditandai; filter spotlight memunculkan 3. Untuk project privat/produk, detail internal tidak dipublikasikan."
         />
         <ProjectLedger projects={projects} />
       </section>

@@ -33,7 +33,7 @@ const variants: Record<
         meta: "masalah / user / batas",
         metric: "brief",
         detail:
-          "Mulai dari masalah, siapa yang terpaksa, dan batas hasil. Kalau belum bisa diukur, belum ada keputusan.",
+          "Mulai dari masalah, siapa yang terdampak, dan batas hasil. Kalau belum bisa diukur, belum ada keputusan.",
         artifact: "masalah → ukuran",
       },
       {
@@ -69,7 +69,7 @@ const variants: Record<
         meta: "docs / artifact / monitor",
         metric: "ship",
         detail:
-          "Documentation, artifact, dan catatan batas. Kalau tidak bisa diulang, anggap belum jadi.",
+          "Dokumentasi, artifact, dan catatan batas. Kalau tidak bisa diulang, anggap belum jadi.",
         artifact: "artifact + catatan",
       },
     ],
@@ -94,7 +94,7 @@ const variants: Record<
         meta: "job kecil / batch / cut",
         metric: "free",
         detail:
-          "Mulai dari job kecil, batch kalau perlu, dan cut cepat saat kuota atau waktu mulai ngerusak.",
+          "Mulai dari job kecil, batch kalau perlu, dan cut cepat saat kuota atau waktu mulai merusak.",
         artifact: "job kecil → batch",
       },
       {

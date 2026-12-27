@@ -84,7 +84,7 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Upload checkpoint tidak atomic, TokenDataset belum shard-aware, skip step GradScaler, dan weights_only=False.",
     decision:
-      "Berhenti/men-archive Kawi-200M setelah audit; pakai biayanya untuk memperkuat process di proyek berikutnya.",
+      "Berhenti/meng-archive Kawi-200M setelah audit; pakai hasil auditnya untuk memperkuat proses di proyek berikutnya.",
     tags: ["Kawi-200M", "Audit", "Reliability", "2026"],
     visibility: "Publik",
     projectSlugs: ["kawi-200m"],
@@ -112,7 +112,7 @@ export const fieldNotes: FieldNote[] = [
     problem:
       "Menulis semua pipeline dari nol terlalu mahal untuk waktu/eksplorasi.",
     root:
-      "Strategi bergeser ke library/tools yang matang, repretrain, dan tangga 50M→100M→200M.",
+      "Strategi bergeser ke library/tools yang matang, re-pretrain, dan tangga 50M→100M→200M.",
     decision:
       "Terapkan strategi Jekoor; repo pipeline publik, corpus/tokens private sampai rilis final.",
     tags: ["Jekoor", "Strategi", "Publik"],
@@ -123,13 +123,13 @@ export const fieldNotes: FieldNote[] = [
     slug: "2026-jekoor-pipeline",
     index: "08",
     year: "2026",
-    title: "jekoor-pipeline: GitHub repo public",
+    title: "jekoor-pipeline: GitHub repo publik",
     problem:
-      "repo GitHub publik Jekoor/jekoor-pipeline; repo Jekoor (logic model) public but belum mulai; corpus/tokens masih private sampai rilis final.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline; repo Jekoor (logic model) publik, tapi belum mulai; corpus/tokens masih private sampai rilis final.",
     root:
       "Batas publikasi: kode pipeline dan tokenizer artifact bisa dipublikasikan; data training belum.",
     decision:
-      "Jaga repo jekoor-pipeline + tokenizer publik; Jekoor logic model public tapi belum mulai; jaga jekoor-corpus dan jekoor-tokens private sampai rilis final.",
+      "Jaga repo jekoor-pipeline + tokenizer publik; Jekoor logic model publik, tapi belum mulai; jaga jekoor-corpus dan jekoor-tokens private sampai rilis final.",
     tags: ["Jekoor", "Pipeline", "Publik"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],

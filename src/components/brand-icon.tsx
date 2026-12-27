@@ -14,8 +14,7 @@ export function BrandIcon({
       aria-hidden="true"
       focusable="false"
     >
-      <path fill="currentColor" d={icon.path} />
-      <title>{label}</title>
+      <path fill="currentColor" d={icon.path} data-icon={label} />
     </svg>
   );
 }

@@ -40,7 +40,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [pathname]);
 
   const closeMenu = () => setOpen(false);
 
@@ -111,16 +111,17 @@ export function SiteHeader() {
       {open ? (
         <div id="mobile-nav" className="mobile-nav">
           <nav aria-label="Navigasi mobile">
-            {nav.map((item) => (
+            {nav.map((item, index) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
+                className={isActive(item.href) ? "is-active" : undefined}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
                 <span>{item.label}</span>
                 <span className="mobile-nav-index">
-                  {String(nav.indexOf(item) + 1).padStart(2, "0")}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
               </Link>
             ))}

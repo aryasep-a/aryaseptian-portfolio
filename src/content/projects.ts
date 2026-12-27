@@ -67,27 +67,27 @@ export const projects: ProjectMeta[] = [
       {
         label: "Korpus",
         value: "11.73B token",
-        note: "11,729,405,914 train token across 12 parts",
+        note: "11.729.405.914 train token across 12 parts",
         confidence: "verified",
       },
-      { label: "Training tokens", value: "5.24B", confidence: "verified" },
-      { label: "Pretraining steps", value: "10,000", confidence: "verified" },
+      { label: "Training tokens", value: "5,24B", confidence: "verified" },
+      { label: "Pretraining steps", value: "10.000", confidence: "verified" },
       {
         label: "Val loss",
-        value: "2.3052",
-        note: "held-out eval 2.3367",
+        value: "2,3052",
+        note: "held-out eval 2,3367",
         confidence: "verified",
       },
       { label: "SFT pairs", value: "28.598", note: "empat iterasi", confidence: "verified" },
       {
         label: "Base code / MC evals",
-        value: "0.0 / 0.39% / 26.2%",
+        value: "0,0 / 0,39% / 26,2%",
         note: "HumanEval / MBPP / MMLU-eng",
         confidence: "verified",
       },
       {
         label: "Instruct bpb",
-        value: "0.8909 → 0.8564",
+        value: "0,8909 → 0,8564",
         note: "2M held-out tokens",
         confidence: "verified",
       },
@@ -114,7 +114,7 @@ export const projects: ProjectMeta[] = [
     summary:
       "Proyek Gen 1 yang di-reset total, dikembangkan sampai korpus 2B dan benchmark 2×T4, lalu di-archive dan dihapus setelah audit penuh.",
     verdict:
-      "Saya berhenti. Audit 5.2/10 dan 27 temuan, beban maintenance, serta batas free tier membuat lanjut lebih mahal daripada berganti ke pendekatan yang lebih efisien.",
+      "Saya berhenti. Audit 5,2/10 dan 27 temuan, beban maintenance, serta batas free tier membuat lanjut lebih mahal daripada berganti ke pendekatan yang lebih efisien.",
     tags: ["Archived", "Kill decision", "Audit"],
     stack: ["Python", "PyTorch", "DDP", "BPE", "Kaggle", "GitHub Actions"],
     updated: "27 Desember 2026",
@@ -125,7 +125,7 @@ export const projects: ProjectMeta[] = [
       {
         label: "Train tokens",
         value: "2.202.065.740",
-        note: "3,087,026 dokumen · CPU-only, 0 GPU hours",
+        note: "3.087.026 dokumen · CPU-only, 0 GPU hours",
         confidence: "verified",
       },
       {
@@ -151,7 +151,7 @@ export const projects: ProjectMeta[] = [
       { label: "SFT golden", value: "550", note: "record approved", confidence: "verified" },
       {
         label: "Full audit",
-        value: "5.2/10",
+        value: "5,2/10",
         note: "99/99 file · 27 temuan (2 Critical, 7 High, 11 Medium, 7 Low)",
         confidence: "verified",
       },
@@ -171,7 +171,7 @@ export const projects: ProjectMeta[] = [
     summary:
       "Kumpulan 60 skill universal dan project-neutral untuk AI coding agent: prosedur, gate kualitas, dan bukti — bukan prompt instan.",
     verdict:
-      "Reles, lolos validasi skill, pytest 30 passed, dan CI aktif. Ini sistem kerja yang dipakai, bukan kumpulan kuliah.",
+      "Rilis, lolos validasi skill, pytest 30 passed, dan CI aktif. Ini sistem kerja yang dipakai, bukan sekadar kumpulan tugas kuliah.",
     tags: ["Reusable", "Project-neutral", "CI"],
     stack: ["Agent Skills", "Hermes", "Python", "pytest", "GitHub Actions"],
     updated: "27 Desember 2026",
@@ -202,21 +202,21 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Pipeline code + tokenizer",
     summary:
-      "Repo GitHub publik Jekoor/jekoor-pipeline: corpus cleaning, tokenizer artifact, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Ini repo pipeline, bukan repo model LM. Repo Jekoor/Jekoor (logic model) public but belum mulai.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline: corpus cleaning, tokenizer artifact, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Ini repo pipeline, bukan repo model LM. Repo Jekoor/Jekoor (logic model) publik, tapi belum mulai.",
     verdict:
-      "Repo GitHub publik; pipeline logic final (131 tests, ruff clean), tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. `Jekoor/Jekoor` (logic model) public but belum mulai; fokus sekarang pipeline/tokenisasi. Corpus/tokens tetap private.",
+      "Repo GitHub publik; pipeline logic final (131 tests, ruff clean), tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik, tapi belum mulai; fokus sekarang pipeline/tokenisasi. Corpus/tokens tetap private.",
     tags: ["GitHub", "Public", "Pipeline", "Tokenization", "CI"],
     stack: ["DataTrove", "Kaggle CPU", "GitHub Actions", "BPE", "JAX/Levanter (eksperimen)"],
     updated: "27 Desember 2026",
     featured: true,
     privacy:
-      "Repo GitHub publik Jekoor/jekoor-pipeline (MIT) + tokenizer public. `Jekoor/Jekoor` (logic model) public but belum mulai. Dataset public setelah kriteria dan lolos rilis; di 10M docs public corpus adalah snapshot dev, bukan rilis, karena quota private HF 100GB; mapping private tetap sama; promotion/quota/owner check masih perlu; token public promotion terpisah. Corpus/tokens private sampai rilis final; tanpa weights/checkpoints atau korpus penuh.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline (MIT) + tokenizer publik. Jekoor/Jekoor (logic model) publik, tapi belum mulai. Dataset publik setelah kriteria dan lolos rilis; di 10M docs corpus publik adalah snapshot dev, bukan rilis, karena quota private HF 100GB; mapping private tetap sama; promotion/quota/owner check masih perlu; token publik promotion terpisah. Corpus/tokens private sampai rilis final; tanpa weights/checkpoints atau korpus penuh.",
     metrics: [
-      { label: "Repo", value: "GitHub public", note: "Jekoor/jekoor-pipeline", confidence: "verified" },
+      { label: "Repo", value: "GitHub publik", note: "Jekoor/jekoor-pipeline", confidence: "verified" },
       { label: "Pipeline", value: "Aktif", note: "code repo", confidence: "verified" },
       { label: "Tests", value: "131 passed", confidence: "verified" },
       { label: "Tokenizer", value: "32.832", note: "artifact publik", confidence: "verified" },
-      { label: "Logic model", value: "Public / not started", note: "Jekoor/Jekoor; belum fokus", confidence: "verified" },
+      { label: "Logic model", value: "Publik / belum mulai", note: "Jekoor/Jekoor; belum fokus", confidence: "verified" },
       { label: "Corpus", value: "Private", note: "jekoor-corpus; rebuilding", confidence: "private" },
       { label: "Tokens", value: "Private", note: "jekoor-tokens; belum dijalankan", confidence: "private" },
     ],
@@ -237,11 +237,7 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Dua repo / situs dwibahasa",
     summary:
-      "Dua repo publik dan situs dwibahasa di Vercel. `aryaseptian-portfolio` aktif; `arya-site` diarsipkan. Demo Kawi: ",
-    demoLink: {
-      label: "HF Space",
-      href: "https://huggingface.co/spaces/KawiLM/kawi-demo",
-    },
+      "Dua repo publik dan situs dwibahasa di Vercel. aryaseptian-portfolio aktif; arya-site diarsipkan. Demo Kawi ada di HF Space kawi-demo.",
     verdict:
       "Fondasi publik yang aktif untuk identitas dan dokumentasi. Site ini adalah rebuild Blueprint dari nol; repo lama tetap ada di history.",
     tags: ["Web", "Vercel", "Bilingual", "Static / Next"],
@@ -251,11 +247,12 @@ export const projects: ProjectMeta[] = [
       { label: "Repo", value: "2", note: "portfolio + arya-site", confidence: "verified" },
       { label: "Hosting", value: "Vercel", note: "production + preview", confidence: "verified" },
       { label: "Bahasa", value: "ID / EN", note: "metadata dan kontak", confidence: "verified" },
-      { label: "Route", value: "19", note: "termasuk 11 project detail", confidence: "verified" },
+      { label: "Route", value: "18", note: "7 top-level + 11 project detail", confidence: "verified" },
     ],
     links: [
       { label: "GitHub aryasep-a/aryaseptian-portfolio", href: "https://github.com/aryasep-a/aryaseptian-portfolio" },
       { label: "GitHub aryasep-a/arya-site", href: "https://github.com/aryasep-a/arya-site" },
+      { label: "HF Space demo Kawi", href: "https://huggingface.co/spaces/KawiLM/kawi-demo" },
     ],
   },
   {
@@ -338,7 +335,7 @@ export const projects: ProjectMeta[] = [
     tags: ["PHP", "Python", "React", "Tailwind", "Fondasi"],
     stack: ["PHP", "Python", "React", "Tailwind"],
     updated: "27 Desember 2026",
-    privacy: "Fondasi belajar; tidak ada repo publik yang dipublikasikan.",
+    privacy: "Fondasi belajar; tidak ada repo publik yang dipajang.",
     metrics: [],
     links: [],
   },
@@ -353,13 +350,13 @@ export const projects: ProjectMeta[] = [
     year: "2023",
     scope: "First bot / fork / rewrite / custom",
     summary:
-      "Bot pertama dibaca dari repo open-source, dipelajari tiap file, lalu ditulis ulang sampai mandiri. Lalu layanan bot kustom/custom.",
+      "Bot pertama dibaca dari repo open-source, dipelajari tiap file, lalu ditulis ulang sampai mandiri. Lalu layanan bot kustom.",
     verdict:
       "Pola kerja yang saya pakai sampai sekarang: baca, pahami, tulis ulang, uji, lalu pakai untuk kebutuhan nyata.",
     tags: ["Telegram", "Python", "JS", "Custom bot"],
     stack: ["Python", "JavaScript", "Telegram Bot API"],
     updated: "27 Desember 2026",
-    privacy: "Fondasi/layanan lama; tidak ada repo publik yang dipublikasikan.",
+    privacy: "Fondasi/layanan lama; tidak ada repo publik yang dipajang.",
     metrics: [],
     links: [],
   },
@@ -376,7 +373,7 @@ export const projects: ProjectMeta[] = [
     summary:
       "Sekolah vokasional HTML/CSS: portofolio, kartu web, halaman kecil. Toko online berhenti di stok dan pembayaran karena belum memahami API.",
     verdict:
-      "Stuck pertama yang mengajarkan pentingnya API/backend. Bukan produk; ini pondasi cara saya membaca sistem.",
+      "Stuck pertama yang mengajarkan pentingnya API/backend. Bukan produk; ini fondasi cara saya membaca sistem.",
     tags: ["HTML/CSS", "Vokasional", "API", "Early"],
     stack: ["HTML", "CSS", "HTTP/API basics"],
     updated: "27 Desember 2026",

@@ -19,13 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes.map((route) => ({
-      url: `${base}${route}`,
+      url: `${base}${route === "" ? "/" : `${route}/`}`,
       lastModified: updated,
       changeFrequency: "monthly" as const,
       priority: route === "" ? 1 : 0.7,
     })),
     ...projects.map((project) => ({
-      url: `${base}/work/${project.slug}`,
+      url: `${base}/work/${project.slug}/`,
       lastModified: updated,
       changeFrequency: "monthly" as const,
       priority: 0.8,

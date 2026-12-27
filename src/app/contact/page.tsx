@@ -37,7 +37,7 @@ export default function ContactPage() {
         <div className="page-hero-copy">
           <p className="kicker">Kontak / route</p>
           <h1>
-            Bicara, <em>jangan blunt.</em>
+            Bicara, <em>jelas aja.</em>
           </h1>
           <p className="hero-lede">
             Email untuk hal formal; Telegram/Discord untuk chat cepat. Untuk
@@ -62,10 +62,10 @@ export default function ContactPage() {
           </div>
           <div className="aside-row">
             <span>Publikasi</span>
-            <strong>jekoor-pipeline: repo GitHub public</strong>
+            <strong>jekoor-pipeline: repo GitHub publik</strong>
           </div>
           <p className="aside-note">
-            Repo pipeline + tokenizer public; corpus/tokens private sampai
+            Repo pipeline + tokenizer publik; corpus/tokens private sampai
             rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
             Untuk kolaborasi riset, sebutkan konteks dan batasnya.
           </p>
@@ -98,10 +98,14 @@ export default function ContactPage() {
                   {social.label}
                 </a>
               </h3>
-              <p className="channel-handle">@{social.handle.replace(/^u\//, "")}</p>
-              <a href={social.href} rel="noreferrer" target="_blank">
+              <p className="channel-handle">
+                {social.label === "Reddit"
+                  ? social.handle
+                  : `@${social.handle}`}
+              </p>
+              <p>
                 Buka channel <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+              </p>
             </article>
           ))}
         </div>
@@ -122,7 +126,7 @@ export default function ContactPage() {
           index="02"
           id="plan-title"
           eyebrow="Site plan / route"
-          title="Dari email ke artefact."
+          title="Dari email ke artifact."
           note="Tujuan paling cepat: baca 11 karya / jejak; lalu kirim konteks kalau ada yang relevan."
         />
         <div className="plan-grid">
@@ -188,7 +192,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub public, Jekoor logic model public but belum mulai, corpus/tokens private; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik, tapi belum mulai, corpus/tokens private; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>
@@ -201,11 +205,11 @@ export default function ContactPage() {
           </article>
           <article>
             <p className="eyebrow">Publik / batas</p>
-            <h3>jekoor-pipeline: GitHub repo public, logic model belum.</h3>
+            <h3>jekoor-pipeline: GitHub repo publik, logic model belum.</h3>
             <p>
-              repo jekoor-pipeline GitHub public; Jekoor logic model public but belum mulai;
-              jekoor-corpus dan jekoor-tokens private. Audit/benchmark/incident
-              internal tidak.
+              Repo jekoor-pipeline GitHub publik; Jekoor logic model publik, tapi
+              belum mulai; jekoor-corpus dan jekoor-tokens private. Audit/
+              benchmark/incident internal tidak dipublikasikan.
             </p>
           </article>
           <article>

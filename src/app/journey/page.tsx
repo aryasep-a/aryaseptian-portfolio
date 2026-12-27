@@ -20,7 +20,7 @@ export default function JourneyPage() {
             Rute, bukan <em>highlight reel.</em>
           </h1>
           <p className="hero-lede">
-            Lima tahun, 11 project, dan beberapa keputusan berhenti. Yang terlihat
+            Sepanjang 2020–2026, 11 project, dan beberapa keputusan berhenti. Yang terlihat
             adalah apa yang dijalani, apa yang gagal, dan apa yang diputuskan.
           </p>
           <div className="hero-actions">
@@ -34,7 +34,7 @@ export default function JourneyPage() {
         </div>
         <aside className="page-aside" aria-label="Ringkasan jejak">
           <div className="aside-row">
-            <span>Tahun</span>
+            <span>Bab</span>
             <strong>5</strong>
           </div>
           <div className="aside-row">
@@ -42,7 +42,7 @@ export default function JourneyPage() {
             <strong>11</strong>
           </div>
           <div className="aside-row">
-            <span>Catatan stuck</span>
+            <span>Catatan berhenti</span>
             <strong>9</strong>
           </div>
           <div className="aside-row">
@@ -138,8 +138,8 @@ export default function JourneyPage() {
         <div className="journey-privacy">
           <p className="eyebrow">Publik / Jekoor</p>
           <p>
-            repo jekoor-pipeline GitHub public + tokenizer public; Jekoor logic model public but
-            belum mulai; jekoor-corpus dan jekoor-tokens private sampai rilis final.
+            Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
+            tapi belum mulai; jekoor-corpus dan jekoor-tokens private sampai rilis final.
             Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
           </p>
         </div>

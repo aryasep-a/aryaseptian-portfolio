@@ -1,6 +1,6 @@
 export type PublicArtifact = {
   label: string;
-  kind: "Model" | "Dataset" | "Space" | "Repo";
+  kind: "Model" | "Dataset" | "Space" | "Repo" | "Tokenizer";
   href: string;
   note: string;
 };
@@ -34,7 +34,7 @@ export const publicArtifacts: PublicArtifact[] = [
     label: "kawi-corpus",
     kind: "Dataset",
     href: "https://huggingface.co/datasets/KawiLM/kawi-corpus",
-    note: "11.729,405,914 train token",
+    note: "11.729.405.914 train token",
   },
   {
     label: "kawi-tokenizer",
@@ -56,7 +56,7 @@ export const publicArtifacts: PublicArtifact[] = [
   },
   {
     label: "Jekoor tokenizer",
-    kind: "Model",
+    kind: "Tokenizer",
     href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k",
     note: "32.832 vocab",
   },

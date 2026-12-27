@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 export const metadata = {
   title: "Catatan / 9 field notes",
   description:
-    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5.2/10, kuota compute, dan catatan jekoor-pipeline: repo GitHub public, corpus private.",
+    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo GitHub publik, corpus private.",
   alternates: { canonical: "/notes" },
 };
 
@@ -24,7 +24,7 @@ export default function NotesPage() {
           </h1>
           <p className="hero-lede">
             Catatan masalah, akar, dan keputusan — bukan ringkasan yang sudah
-            dirapikan jadi cerita sukses. 01–06 publik, 07–09 privat/ringkas.
+            dirapikan jadi cerita sukses. 01–08 publik, 09 privat/ringkas.
           </p>
           <div className="hero-actions">
             <Link className="button" href="/work">
@@ -92,16 +92,16 @@ export default function NotesPage() {
           index="02"
           id="notes-privacy-title"
           eyebrow="Privasi / batas publikasi"
-          title="jekoor-pipeline: GitHub repo public, logic model belum."
-          note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat. Jekoor logic model public but belum mulai."
+          title="jekoor-pipeline: GitHub repo publik, logic model belum."
+          note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat. Jekoor logic model publik, tapi belum mulai."
         />
         <div className="privacy-strip">
           <div>
             <p className="eyebrow">Publik / batas</p>
-            <h3>Catatan jekoor-pipeline: GitHub repo public, logic model belum.</h3>
+            <h3>Catatan jekoor-pipeline: GitHub repo publik, logic model belum.</h3>
             <p>
-              repo jekoor-pipeline GitHub public + tokenizer public; Jekoor logic model public
-              but belum mulai; jekoor-corpus dan jekoor-tokens private sampai
+              Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
+              tapi belum mulai; jekoor-corpus dan jekoor-tokens private sampai
               rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.
             </p>

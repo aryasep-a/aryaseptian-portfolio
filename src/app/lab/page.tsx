@@ -94,7 +94,7 @@ export default function LabPage() {
           id="benchmarks-title"
           eyebrow="Benchmark / public"
           title="Angka, sumber, dan label."
-          note="Tiga baris: throughput Kawi-200M, estimasi pretrain, dan repo jekoor-pipeline GitHub public; corpus/tokens private. Estimasi tidak dipaksa terlihat sebagai fakta."
+          note="Dua baris: throughput Kawi-200M dan estimasi pretrain; corpus/tokens private. Estimasi tidak dipaksa terlihat sebagai fakta."
         />
         <div className="benchmark-wrap">
           <table className="benchmark-table">
@@ -165,15 +165,15 @@ export default function LabPage() {
           id="lab-rules-title"
           eyebrow="Rules / privasi & biaya"
           title="Apa yang tidak masuk lab."
-          note="Repo jekoor-pipeline GitHub public; benchmark/incident internal dan corpus/tokens privat tidak dipublikasikan. Biaya/kuota ditulis sebagai snapshot."
+          note="Repo jekoor-pipeline GitHub publik; benchmark/incident internal dan corpus/tokens privat tidak dipublikasikan. Biaya/kuota ditulis sebagai snapshot."
         />
         <div className="rules-grid">
           <article>
             <p className="eyebrow">Publik / batas</p>
-            <h3>jekoor-pipeline: GitHub repo public, logic model belum.</h3>
+            <h3>jekoor-pipeline: GitHub repo publik, logic model belum.</h3>
             <p>
-              repo jekoor-pipeline GitHub public + tokenizer public; Jekoor logic model public
-              but belum mulai; jekoor-corpus dan jekoor-tokens private sampai
+              Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
+              tapi belum mulai; jekoor-corpus dan jekoor-tokens private sampai
               rilis final. Audit, benchmark, dan incident internal tetap tidak
               dipublikasikan.
             </p>

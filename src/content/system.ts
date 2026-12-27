@@ -27,20 +27,20 @@ export const agentPrinciples: AgentPrinciple[] = [
   {
     id: "04",
     title: "Living decisions, no bloat",
-    text: "Keputusan lama diperbarui di tempat dengan catatan revisi singkat. Jadi menumpuk daftar konflik baru.",
+    text: "Keputusan lama diperbarui di tempat dengan catatan revisi singkat. Jangan menumpuk daftar konflik baru.",
     practice: "Satu keputusan, satu tempat, revisi singkat.",
   },
   {
     id: "05",
     title: "Reusable & project-neutral",
-    text: "Skill dan prompt generik tidak mengekang nama repo/path lokal. Daya pakai harus tetap ada proyek berikutnya.",
+    text: "Skill dan prompt generik tidak mengekang nama repo/path lokal. Daya pakai harus tetap ada di proyek berikutnya.",
     practice: "Parameterkan, bukan hard-code.",
   },
   {
     id: "06",
     title: "Parallel audit & verification",
     text: "Pecah pekerjaan independen ke jalur paralel dan wajibkan kriteria verifikasi terukur sebelum menyimpulkan.",
-    practice: "Definisi selesai harus terukur, bukan sekadar langsung.",
+    practice: "Definisi selesai harus terukur, bukan sekadar jalan cepat.",
   },
 ];
 

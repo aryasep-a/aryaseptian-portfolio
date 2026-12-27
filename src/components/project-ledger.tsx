@@ -38,7 +38,7 @@ export function ProjectLedger({ projects }: { projects: ProjectMeta[] }) {
       { value: "all", label: "Semua", count: projects.length },
       {
         value: "spotlight",
-        label: `Spotlight ${projects.filter((project) => project.featured).length}`,
+        label: "Spotlight",
         count: projects.filter((project) => project.featured).length,
       },
       ...[...counts.entries()]
@@ -75,7 +75,7 @@ export function ProjectLedger({ projects }: { projects: ProjectMeta[] }) {
       </p>
 
       <div className="project-grid">
-        <AnimatePresence>
+        <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (
             <motion.article
               key={project.slug}

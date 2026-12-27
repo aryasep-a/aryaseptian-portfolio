@@ -31,12 +31,12 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
   title: {
-    default: "Arya — Build from zero",
+    default: "Arya",
     template: "%s · Arya",
   },
   description:
-    "Portofolio Arya Septian Anggara: LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2027.",
-  applicationName: "Arya — Build from zero",
+    "Portofolio Arya Septian Anggara: LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2026.",
+  applicationName: "Arya",
   keywords: [
     "LLM",
     "AI/ML engineer",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     siteName: "Arya — Build from zero",
     title: "Arya — Build from zero",
     description:
-      "LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2027.",
+      "LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2026.",
     url: "https://aryaseptian.my.id/",
     images: [
       {
@@ -111,14 +111,14 @@ export default function RootLayout({
     <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body id="top">
         <LenisProvider>
-        <a href="#main" className="skip-link">
-          Lewat ke konten
-        </a>
-        <SiteHeader />
-        <main id="main">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <SiteFooter />
+          <a href="#main" className="skip-link">
+            Langsung ke konten
+          </a>
+          <SiteHeader />
+          <main id="main">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <SiteFooter />
         </LenisProvider>
         <script
           type="application/ld+json"

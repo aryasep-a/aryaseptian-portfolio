@@ -33,7 +33,7 @@ export const timeline: TimelineEntry[] = [
     year: "2023",
     title: "Python, JavaScript & bot Telegram",
     paragraphs: [
-      "Sistem kasir dan kalkulator. Bot pertama dibaca dari repo open-source, dipelajari tiap file, lalu ditulis ulang sampai mandiri. Lalu layanan bot kustom/custom.",
+      "Sistem kasir dan kalkulator. Bot pertama dibaca dari repo open-source, dipelajari tiap file, lalu ditulis ulang sampai mandiri. Lalu layanan bot kustom.",
     ],
     tags: ["Python", "JS", "Telegram", "custom bot"],
     projectSlugs: ["bot-telegram"],
@@ -66,7 +66,7 @@ export const timeline: TimelineEntry[] = [
     title: "Web, bot, automasi, AI/LLM & agent",
     paragraphs: [
       "Musidol bot musik Telegram; portofolio bahasa Indonesia/Inggris; kurikulum harian AI engineering; agent-playbook; Kawi-100M; Kawi-200M; dan Jekoor. Skala realistis turun ke tangga 50M→100M→200M.",
-      "Kawi-200M di-reset, dikembangkan sampai 2B korpus, lalu di-archive/dihapus setelah audit. Kawi-100M menjadi freeze aktif; agent-playbook rilis; repo jekoor-pipeline GitHub publik + tokenizer, corpus/tokens private sampai rilis final.",
+      "Kawi-200M di-reset, dikembangkan sampai 2B korpus, lalu di-archive/dihapus setelah audit. Kawi-100M menjadi freeze aktif; agent-playbook rilis; Repo jekoor-pipeline GitHub publik + tokenizer, corpus/tokens private sampai rilis final.",
     ],
     tags: ["Musidol", "LLM", "agents", "Kawi", "Jekoor", "portfolio"],
     projectSlugs: [
@@ -89,7 +89,7 @@ export const timeline: TimelineEntry[] = [
 export const decisionLog = [
   "Pivot 0.5B–1.5B+ → tangga 50M/100M/200M.",
   "Archive & drop Kawi-200M setelah audit 5.2/10.",
-  "Jekoor: library/tools matang + repretrain, bukan menulis semuanya.",
+  "Jekoor: library/tools matang + re-pretrain, bukan menulis semuanya.",
   "CPU test/lint ke GitHub Actions; Kaggle untuk training/benchmark.",
   "Tokenisasi ditahan sampai fix kritis (privat).",
 ];

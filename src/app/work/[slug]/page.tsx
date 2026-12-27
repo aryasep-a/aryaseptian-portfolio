@@ -69,13 +69,14 @@ export default async function ProjectPage({
     (item) => item.slug !== slug,
   ).slice(0, 2);
 
+  const updatedISO = new Date("2026-12-27").toISOString().slice(0, 10);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Project",
     name: project.title,
     description: project.summary,
     url: `https://aryaseptian.my.id/work/${project.slug}`,
-    dateModified: "2026-12-27",
+    dateModified: updatedISO,
     author: {
       "@type": "Person",
       name: "Arya Septian Anggara",
@@ -91,15 +92,12 @@ export default async function ProjectPage({
           <Link className="text-link" href="/work">
             ← Kembali ke ledger 11
           </Link>
-          <span className="card-index">{project.index} / 11</span>
+          <span className="card-index">{project.index} / {projects.length}</span>
         </div>
         <div className="project-hero-grid">
           <div>
             <p className="eyebrow">{project.eyebrow}</p>
-            <h1>
-              {project.title}
-              <em><span className={`dot ${statusDotClass(project.status)}`} aria-hidden="true"></span>{project.statusLabel}</em>
-            </h1>
+            <h1>{project.title}</h1>
             <p className="hero-lede">
             {project.demoLink ? (
               <>
@@ -135,7 +133,6 @@ export default async function ProjectPage({
               <span>Scope</span>
               <strong>{project.scope}</strong>
             </div>
-            <p className="aside-note">{project.verdict}</p>
           </aside>
         </div>
       </section>
@@ -172,7 +169,7 @@ export default async function ProjectPage({
                 <h3>Tidak ada metrik publik yang saya tunjukkan.</h3>
                 <p>
                   Ini catatan experience/foundation/produk. Metrik teknisnya bisa
-                  tidak dimpublikasikan karena repo, produk, atau batas internal.
+                  tidak dipublikasikan karena repo, produk, atau batas internal.
                   Yang tetap dibahas: masalah, akar, keputusan, dan batas.
                 </p>
               </div>

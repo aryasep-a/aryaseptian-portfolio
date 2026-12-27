@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
-import { agentPlaybook, decisionBoundary, loop } from "@/content/system";
+import { agentPlaybook, agentPrinciples, decisionBoundary, loop } from "@/content/system";
 
 export const metadata = {
   title: "Manual / agent OS",
@@ -10,12 +10,12 @@ export const metadata = {
 };
 
 const livingDecisions = [
-  "Kawi-200M: archive & drop setelah audit 5.2/10.",
+  "Kawi-200M: archive & drop setelah audit 5,2/10.",
   "Skala: turun ke tangga 50M/100M/200M, bukan 0.5B–1.5B+.",
-  "jekoor-pipeline: repo GitHub publik + tokenizer public; logic model public but belum mulai; corpus/tokens private.",
+  "jekoor-pipeline: repo GitHub publik + tokenizer publik; logic model publik, tapi belum mulai; corpus/tokens private.",
   "CI: test/lint CPU di GitHub Actions; Kaggle untuk training/benchmark.",
   "Tokenisasi: ditahan sampai fix kritis (privat).",
-  "Portfolio: rebuild Blueprint 2027; repo lama diarsipkan.",
+  "Portfolio: rebuild Blueprint 2026; repo lama diarsipkan.",
 ];
 
 const projectNeutral = [
@@ -93,44 +93,7 @@ export default function ManualPage() {
           note="Setiap prinsip punya praktik yang bisa dicek. Kalau tidak bisa dicek, belum selesai."
         />
         <div className="principle-grid">
-          {[
-            {
-              id: "01",
-              title: "Mutual cross-check",
-              text: "AI tidak dianggap sumber kebenaran mutlak. Klaim harus dicek ke kode, output command, atau dokumen resmi primer — dan berani menolak kalau bukti bertentangan.",
-              practice: "Setelah jawaban besar, minta bukti: file, log, atau output. Tanpa bukti, tandai UNVERIFIED.",
-            },
-            {
-              id: "02",
-              title: "Label kepastian eksplisit",
-              text: "Pisahkan VERIFIED, ESTIMATED, dan UNVERIFIED. Angka dan status tidak boleh menyamar sebagai fakta hanya karena terdengar yakin.",
-              practice: "Setiap metrik punya sumber dan label. Estimasi wajib disebut estimasi.",
-            },
-            {
-              id: "03",
-              title: "Autopilot with decision boundary",
-              text: "Agent berani eksekusi teknis yang jelas, tetapi wajib berhenti dan bertanya untuk branding, penamaan akun/org, scope dataset, kebijakan publik, dan tradeoff besar kualitas vs compute.",
-              practice: "Kebijakan publik dan scope adalah batas, bukan detail teknis.",
-            },
-            {
-              id: "04",
-              title: "Living decisions, no bloat",
-              text: "Keputusan lama diperbarui di tempat dengan catatan revisi singkat. Jadi menumpuk daftar konflik baru.",
-              practice: "Satu keputusan, satu tempat, revisi singkat.",
-            },
-            {
-              id: "05",
-              title: "Reusable & project-neutral",
-              text: "Skill dan prompt generik tidak mengekang nama repo/path lokal. Daya pakai harus tetap ada proyek berikutnya.",
-              practice: "Parameterkan, bukan hard-code.",
-            },
-            {
-              id: "06",
-              title: "Parallel audit & verification",
-              text: "Pecah pekerjaan independen ke jalur paralel dan wajibkan kriteria verifikasi terukur sebelum menyimpulkan.",
-              practice: "Definisi selesai harus terukur, bukan sekadar langsung.",
-            },
-          ].map((principle) => (
+          {agentPrinciples.map((principle) => (
             <article className="principle-card" key={principle.id}>
               <div className="card-topline">
                 <span className="card-index">{principle.id}</span>
@@ -241,14 +204,14 @@ export default function ManualPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link
+            <a
               className="text-link"
               href="https://github.com/aryasep-a/agent-playbook"
               rel="noreferrer"
               target="_blank"
             >
               agent-playbook ↗
-            </Link>
+            </a>
           </div>
         </div>
 

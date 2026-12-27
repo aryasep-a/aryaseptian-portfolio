@@ -1,10 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 
 export function CopyEmail() {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  const showCopied = () => {
+    setCopied(true);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2400);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const copy = async () => {
     const fallback = () => {
@@ -15,21 +28,21 @@ export function CopyEmail() {
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
       textarea.select();
+      let copied = false;
       try {
-        document.execCommand("copy");
-        setCopied(true);
+        copied = document.execCommand("copy");
       } catch {
-        setCopied(false);
+        copied = false;
       } finally {
         textarea.remove();
       }
-      window.setTimeout(() => setCopied(false), 2400);
+      if (copied) showCopied();
+      else setCopied(false);
     };
 
     try {
       await navigator.clipboard.writeText(site.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      showCopied();
     } catch {
       fallback();
     }

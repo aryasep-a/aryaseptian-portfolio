@@ -14,9 +14,9 @@ import { timeline } from "@/content/timeline";
 import { publicArtifacts } from "@/content/public-artifacts";
 
 export const metadata = {
-  title: "Build from zero · Arya",
+  title: "Build from zero",
   description:
-    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 11 proyek, 5 tahun, 3 spotlight.",
+    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 11 proyek, 2020–2026, 3 spotlight.",
   alternates: { canonical: "/" },
 };
 
@@ -116,7 +116,7 @@ export default function Home() {
         <SectionHeading
           index="01"
           id="spotlight-title"
-          eyebrow="01 / Systems"
+          eyebrow="Systems"
           title="Tiga sistem, satu keputusan berhenti."
           note="Kawi-100M, agent-playbook, dan repo jekoor-pipeline. Sisanya ada di ledger penuh."
         />
@@ -164,7 +164,7 @@ export default function Home() {
         <SectionHeading
           index="02"
           id="public-artifacts-title"
-          eyebrow="02 / Public artifacts"
+          eyebrow="Public artifacts"
           title="Yang sudah ada publik."
           note="KawiLM org + repo jekoor-pipeline GitHub; ini bukti publik, bukan klaim training lengkap."
         />
@@ -181,15 +181,15 @@ export default function Home() {
           ))}
         </div>
         <div className="note">
-          <strong>Catatan:</strong> <code>Jekoor/Jekoor</code> (logic model) public
+          <strong>Catatan:</strong> <code>Jekoor/Jekoor</code> (logic model) publik,
           tapi belum mulai; fokus aktif repo jekoor-pipeline + tokenizer.
-          Semua entri di atas public di Hugging Face/GitHub, bukan korpus internal.
+          Semua entri di atas publik di Hugging Face/GitHub, bukan korpus internal.
         </div>
       </section>
 
       <section className="section ledger-section" aria-labelledby="ledger-title">
         <SectionHeading
-          index="02"
+          index="03"
           id="ledger-title"
           eyebrow="Full ledger / semua yang pernah dijalankan"
           title="Spotlight 3, record 11."

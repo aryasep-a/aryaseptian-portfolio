@@ -25,13 +25,13 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <p className="footer-kicker">Arya / record 2027</p>
+          <p className="footer-kicker">Arya / record 2026</p>
           <p className="footer-copy">
-            Kami tidak menempelkan klaim tanpa bukti. Yang terlihat adalah kode,
+            Saya tidak menempelkan klaim tanpa bukti. Yang terlihat adalah kode,
             angka, batas, dan keputusan — termasuk yang berhenti.
           </p>
           <p className="footer-email">
-            <Link href={`mailto:${site.email}`}>{site.email}</Link>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span>© {new Date(site.updated).getFullYear()} {site.name}</span>
         <span>Blueprint / 12 kolom / satu record</span>
         <a href="#top">↑ ke atas</a>
       </div>

@@ -27,13 +27,13 @@ tidak dipublikasikan.
 - **Next.js 16.5.3** (App Router) + **React 19.3.1** + **TypeScript**
 - **Static export** (`output: "export"`, `trailingSlash: true`) → `dist/`
 - CSS murni, tanpa framework CSS; `next/font` untuk tiga font di atas
-- Tanpa database, form, auth, runtime API, atau kunci rapat di repo
+- Tanpa database, form, auth, runtime API, atau kunci privat/rahasia di repo
 
 ## Rute
 
 | Rute | Isi |
 | --- | --- |
-| `/` | Hero, spotlight 4, ledger 11, preview journey, notes, manual/lab |
+| `/` | Hero, spotlight 3, ledger 11, preview journey, notes, manual/lab |
 | `/work/` | Ledger 11 proyek + filter `all`, `spotlight`, `2020`–`2026` |
 | `/work/[slug]/` | 11 case study, termasuk arsip/privat |
 | `/journey/` | 5 entry timeline, 11 tautan proyek, 3 catatan, 5 decision log |
@@ -44,12 +44,12 @@ tidak dipublikasikan.
 | `404` / `sitemap.xml` / `robots.txt` | Halaman tidak ditemukan, sitemap, dan aturan bot |
 
 Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
-`notes.ts` (9 entri), `system.ts`, dan `uses.ts`.
+`notes.ts` (9 entri), `system.ts`, `uses.ts`, `site.ts`, dan `public-artifacts.ts`.
 
 ## Isi & provenance
 
 - **Kawi-100M** — aktif/freeze: 11,73B korpus, 5,24B trained, 10.000 steps,
-  val loss 2.3052, dan hasil eval/ instruct yang terdokumentasi. Repo publik,
+  val loss 2,3052, dan hasil eval/instruct yang terdokumentasi. Repo publik,
   model/dataset HF, dan demo Space; dataset `kawi-corpus` dan tokenizer
   `kawi-tokenizer` publik dan di-link.
 - **Kawi-200M** — arsip/dihapus: audit 5,2/10 dengan 27 temuan, 2B korpus,
@@ -58,32 +58,32 @@ Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
 - **agent-playbook** — aktif: repo publik, 60 skill, 30 test, CI.
 - **jekoor-pipeline** — GitHub repo publik: repo pipeline + tokenizer; jekoor-corpus
   dan jekoor-tokens private sampai rilis final. Pipeline logic final (131 tests,
-  ruff clean), repo MIT. Repo `Jekoor/Jekoor` (logic model) public but belum
-  mulai. Tanpa audit/benchmark internal.
+  ruff clean), repo MIT. Repo `Jekoor/Jekoor` (logic model) publik, tapi
+  belum mulai. Tanpa audit/benchmark internal.
 - **portfolio-sites**, **musidol**, **roblox-tools**, **godot-go**,
   **web-exploration**, **bot-telegram**, dan **toko-online** — masing-masing
   status, batas, dan kesimpulan sesuai data; yang berhenti/diarsipkan ditandai
   eksplisit.
 
-### Jekoor public promotion
+### Promosi publik Jekoor
 
-Dataset public after criteria and release. At 10M docs, public corpus is a dev
-snapshot, not the release, because private HF 100GB quota; private mapping stays
-the same; promotion/quota/owner check still needed; token public promotion is
-separate. The starting token range is an assumption and can be corrected later.
+Dataset publik setelah memenuhi kriteria dan lolos rilis. Di 10M docs, corpus
+publik hanya snapshot dev, bukan rilis, karena kuota private HF 100GB; mapping
+private tetap sama; promotion/quota/owner check masih perlu; promotion token
+publik terpisah. Rentang token awal (`0,10` <20B) adalah asumsi dan bisa
+diperbaiki nanti.
 
-Actual metadata is unchanged: pipeline pyproject/docs, tokenizer HF, and datasets
-remain at their current planning/evaluation-gate values. If 100B/100M is the
-final target, the pipeline docs target `20–50B` still needs alignment; that is a
-planning item.
+Metadata aktual belum diubah: pyproject/docs pipeline, tokenizer HF, dan dataset
+tetap di nilai planning/evaluation-gate saat ini. Kalau 100B/100M adalah target
+final, target docs pipeline `20–50B` masih perlu disamakan; itu item planning.
 
 Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
 **ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (sengaja tidak
 dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 
 Kawi-200M tidak punya link publik karena repo-nya dihapus. KawiLM
-`kawi-corpus` dan `kawi-tokenizer` publik dan di-link. repo jekoor-pipeline GitHub publik
-+ tokenizer public; Jekoor logic model public but belum mulai; corpus/tokens-nya private
+`kawi-corpus` dan `kawi-tokenizer` publik dan di-link. Repo jekoor-pipeline GitHub publik
++ tokenizer publik; Jekoor logic model publik, tapi belum mulai; corpus/tokens-nya private
 sampai rilis final. `arya-site` (repo lama)
 diarsipkan dan tidak dijadikan acuan desain.
 
@@ -113,8 +113,8 @@ Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
 
 ## Quality checks
 
-- `npm run build` menghasilkan 22 halaman statis; `npm run lint` bersih.
-- `/work/` memfilter 11 → 4 (Spotlight 4) → 6 (2026) → 1 (2020) → 11 (Semua).
+- `npm run build` menghasilkan 22 halaman statis (termasuk meta/404); `npm run lint` bersih.
+- `/work/` memfilter 11 → 3 (spotlight) → 6 (2026) → 1 (2020) → 11 (Semua).
 - Mobile 390px, tablet 768px, desktop 1024px, dan 1440px: tanpa horizontal
   overflow di 18 rute konten.
 - Reveal section berjalan saat masuk viewport dan mati pada
@@ -129,4 +129,4 @@ Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
 
 - Tidak ada API key/token di repo. Token Vercel/GitHub tidak disimpan di sini.
 - Tidak ada form, analytics, atau kuki aplikasi.
-- Repo lama `arya-site` diarsipkan; situs ini adalah edisi 2027.
+- Repo lama `arya-site` diarsipkan; situs ini adalah edisi 2026.

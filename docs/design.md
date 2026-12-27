@@ -56,7 +56,7 @@ journey, preview notes, dan blok manual/lab. Rute lain:
 ## Responsive
 
 - Desktop 1440: grid 12 kolom, kontainer 1240px.
-- Tablet 1024/768: hero dan grid berubah; filter tetap rapuh.
+- Tablet 1024/768: hero dan grid berubah; filter tetap rapi.
 - Phone 390: satu kolom untuk ledger/grid; nav mobile; tanpa horizontal overflow
   di 18 rute konten.
 - Grid menggunakan `minmax(0, 1fr)` agar konten tidak memaksa lebar lebih besar.
@@ -76,8 +76,9 @@ journey, preview notes, dan blok manual/lab. Rute lain:
 
 - Setiap metrik publik harus punya sumber atau label kepercayaan.
 - `Kawi-200M` tanpa link publik karena repo dihapus; halaman berisi keputusan/audit.
-- `Jekoor` tetap privat: org HF saja publik; tokenizer + corpus privat. Tidak
-  ada audit/benchmark internal.
+- `Jekoor/jekoor-pipeline` publik di GitHub + tokenizer publik; `Jekoor/Jekoor`
+  logic model publik tapi belum mulai; `jekoor-corpus`/`jekoor-tokens` private
+  sampai rilis final. Tidak ada audit/benchmark internal.
 - KawiLM `kawi-corpus` dan `kawi-tokenizer` publik dan di-link.
 - `arya-site` diarsipkan dan bukan acuan desain.
 - Tidak ada klaim proyek RAG publik, jawaban LLM, atau retrieval API live.
@@ -85,7 +86,7 @@ journey, preview notes, dan blok manual/lab. Rute lain:
 ## Files
 
 - `src/app/globals.css` — tokens, halaman, komponen, responsive, motion.
-- `src/components/reveal-observer.tsx` — observer reveal section.
+- `src/components/motion-reveal.tsx` — observer reveal section.
 - `src/content/projects.ts` — 11 proyek, metrik, keyakinan, link.
 - `src/content/timeline.ts`, `notes.ts`, `system.ts`, `uses.ts` — data.
 - `public/og.png`, `public/favicon.svg` — social preview dan browser mark.

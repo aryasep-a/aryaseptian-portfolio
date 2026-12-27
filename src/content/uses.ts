@@ -50,7 +50,7 @@ export const platforms = [
   },
   {
     name: "Android Termux + PC",
-    use: "Lokal, rapid prototip, dan workflow lintas platform.",
+    use: "Lokal, prototipe cepat, dan workflow lintas platform.",
   },
   {
     name: "Hermes Agent",
@@ -77,12 +77,6 @@ export const benchmarks: Benchmark[] = [
     value: "34–39 jam",
     note: "dari throughput terukur · estimasi",
     confidence: "estimated",
-  },
-  {
-    label: "jekoor-pipeline",
-    value: "GitHub public",
-    note: "repo GitHub + tokenizer public; logic model public but not started; corpus/tokens private",
-    confidence: "verified",
   },
 ];
 
