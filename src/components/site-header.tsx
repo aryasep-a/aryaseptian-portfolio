@@ -2,12 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(window.scrollY > 8);
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   const closeMenu = () => setOpen(false);
 
@@ -15,7 +33,7 @@ export function SiteHeader() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="site-header">
+    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <div className="header-inner">
         <Link
           href="/"
@@ -63,6 +81,12 @@ export function SiteHeader() {
           </span>
         </button>
       </div>
+
+      <div
+        className="header-progress"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
 
       {open ? (
         <div id="mobile-nav" className="mobile-nav">

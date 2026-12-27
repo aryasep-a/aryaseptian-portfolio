@@ -109,6 +109,12 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('motion-ready')",
+          }}
+        />
+        <div className="site-bg" aria-hidden="true" />
         <a id="top" href="#main" className="skip-link">
           Lewat ke konten
         </a>

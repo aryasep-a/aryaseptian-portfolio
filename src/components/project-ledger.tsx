@@ -51,6 +51,7 @@ export function ProjectLedger({ projects }: { projects: ProjectMeta[] }) {
           <article
             key={project.slug}
             className="project-card"
+            data-reveal
             data-year={project.year}
             data-featured={project.featured ? "true" : "false"}
           >

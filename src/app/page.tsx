@@ -93,7 +93,7 @@ export default function Home() {
         />
         <div className="spotlight-grid">
           {spotlightProjects.map((project) => (
-            <article className="spotlight-card" key={project.slug}>
+            <article className="spotlight-card" key={project.slug} data-reveal>
               <Link href={`/work/${project.slug}`}>
                 <div className="card-topline">
                   <span className="card-index">{project.index}</span>
@@ -147,7 +147,7 @@ export default function Home() {
         />
         <div className="route-preview">
           {timeline.map((entry) => (
-            <article className="route-stop" key={entry.year}>
+            <article className="route-stop" key={entry.year} data-reveal>
               <div className="route-year">
                 <span>{entry.year}</span>
               </div>
@@ -201,7 +201,7 @@ export default function Home() {
         />
         <div className="note-grid">
           {fieldNotes.slice(0, 3).map((note) => (
-            <article className="note-card" key={note.slug}>
+            <article className="note-card" key={note.slug} data-reveal>
               <div className="card-topline">
                 <span className="card-index">{note.index}</span>
                 <span className="status-pill">{note.visibility}</span>
@@ -236,7 +236,7 @@ export default function Home() {
           note="Prinsip agent, loop keputusan, dan batas autopilot — plus compute yang dipakai untuk training/benchmark vs CI."
         />
         <div className="manual-lab-grid">
-          <article className="manual-panel">
+          <article className="manual-panel" data-reveal>
             <p className="eyebrow">Manual / agent</p>
             <h3>Prinsip yang dipakai, bukan daftar slogan.</h3>
             <ul>
@@ -253,7 +253,7 @@ export default function Home() {
             </Link>
           </article>
 
-          <article className="lab-panel">
+          <article className="lab-panel" data-reveal>
             <p className="eyebrow">Lab / compute</p>
             <h3>Kuota dipakai sesuai jalur.</h3>
             <ul>
