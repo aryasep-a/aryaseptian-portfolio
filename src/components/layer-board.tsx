@@ -128,7 +128,7 @@ const variants: Record<
   },
 };
 
-export function LayerBoard({ variant = "workflow" }: { variant?: BoardVariant }) {
+export function LayerBoard({ variant = "system" }: { variant?: BoardVariant }) {
   const config = variants[variant];
   const [stage, setStage] = useState(0);
   const active = config.stages[stage];

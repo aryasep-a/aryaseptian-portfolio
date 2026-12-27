@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BoardPreview } from "@/components/board-preview";
+import { LayerBoard } from "@/components/layer-board";
 import { ProjectLedger } from "@/components/project-ledger";
 import { SectionHeading } from "@/components/section-heading";
 import { computeItems } from "@/content/uses";
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
 
           <div className="hero-visual">
-            <BoardPreview />
+            <LayerBoard variant="system" />
           </div>
         </div>
 
