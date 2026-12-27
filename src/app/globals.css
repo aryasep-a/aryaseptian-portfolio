@@ -110,8 +110,7 @@ svg {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--line-strong);
-  background: rgba(242, 235, 221, 0.94);
-  backdrop-filter: blur(12px);
+  background: rgba(242, 235, 221, 0.97);
 }
 
 .site-header.is-scrolled {
@@ -131,33 +130,17 @@ svg {
   will-change: transform;
 }
 
-.site-bg {
+.bg-canvas {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(29, 78, 216, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 78, 216, 0.075) 1px, transparent 1px);
-  background-size: 64px 64px;
-  opacity: 0.72;
-  animation: grid-drift 120s linear infinite;
 }
 
 main,
 .site-footer {
   position: relative;
   z-index: 1;
-}
-
-@keyframes grid-drift {
-  0% {
-    background-position: 0 0;
-  }
-
-  100% {
-    background-position: 64px 64px;
-  }
 }
 
 .header-inner {
@@ -3195,9 +3178,8 @@ main,
   }
 
   .drawing line.dash {
-    stroke-dasharray: 140;
-    stroke-dashoffset: 140;
-    animation: draw-line 900ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    opacity: 0;
+    animation: line-in 600ms 250ms ease both;
   }
 
   .drawing circle {
@@ -3218,7 +3200,6 @@ main,
 
   html.motion-ready [data-reveal] {
     opacity: 0;
-    translate: 0 16px;
   }
 
   html.motion-ready [data-reveal].is-revealed {
@@ -3239,9 +3220,13 @@ main,
   }
 }
 
-@keyframes draw-line {
+@keyframes line-in {
+  from {
+    opacity: 0;
+  }
+
   to {
-    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
@@ -3273,12 +3258,10 @@ main,
 @keyframes reveal-in {
   from {
     opacity: 0;
-    translate: 0 16px;
   }
 
   to {
     opacity: 1;
-    translate: 0 0;
   }
 }
 
@@ -3386,14 +3369,13 @@ main,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-bg,
+  .bg-canvas,
   .mobile-nav {
     animation: none;
   }
 
   html.motion-ready [data-reveal] {
     opacity: 1;
-    translate: 0 0;
   }
 }
 

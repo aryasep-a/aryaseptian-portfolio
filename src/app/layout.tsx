@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { BackgroundCanvas } from "@/components/background-canvas";
 import { RevealObserver } from "@/components/reveal-observer";
 import { site, socials } from "@/content/site";
 import "./globals.css";
@@ -114,7 +115,8 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('motion-ready')",
           }}
         />
-        <div className="site-bg" aria-hidden="true" />
+        <BackgroundCanvas />
+        <RevealObserver />
         <a id="top" href="#main" className="skip-link">
           Lewat ke konten
         </a>
