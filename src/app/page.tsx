@@ -93,13 +93,14 @@ export default function Home() {
       <section className="section" aria-labelledby="spotlight-title">
         <SectionHeading
           index="01"
+          id="spotlight-title"
           eyebrow="01 / Systems"
           title="Empat sistem, satu keputusan berhenti."
           note="Kawi-100M, Kawi-200M, agent-playbook, dan Jekoor. Sisanya ada di ledger penuh."
         />
         <Stagger className="spotlight-grid" stagger={0.06}>
-          {spotlightProjects.map((project, index) => (
-            <RevealArticle key={project.slug} className="spotlight-card" delay={index * 0.06}>
+          {spotlightProjects.map((project) => (
+            <RevealArticle key={project.slug} className="spotlight-card">
               <Link href={`/work/${project.slug}`}>
                 <div className="card-topline">
                   <span className="card-index">{project.index}</span>
@@ -137,6 +138,7 @@ export default function Home() {
       <section className="section ledger-section" aria-labelledby="ledger-title">
         <SectionHeading
           index="02"
+          id="ledger-title"
           eyebrow="Full ledger / semua yang pernah dijalankan"
           title="Spotlight 4, record 11."
           note="Semua project, termasuk lama, berhenti, produk, dan privat. Filter per tahun/spotlight. Tidak ada link mati untuk repo yang dihapus."
@@ -147,13 +149,14 @@ export default function Home() {
       <section className="section journey-preview" aria-labelledby="journey-title">
         <SectionHeading
           index="03"
+          id="journey-title"
           eyebrow="Journey / 2020–2026"
           title="Rute, bukan highlight reel."
           note="Tahun per tahun: apa yang dijalani, apa yang berhenti, dan apa yang diputuskan."
         />
         <Stagger className="route-preview" stagger={0.07}>
-          {timeline.map((entry, index) => (
-            <RevealArticle key={entry.year} className="route-stop" delay={index * 0.07}>
+          {timeline.map((entry) => (
+            <RevealArticle key={entry.year} className="route-stop">
               <div className="route-year">
                 <span>{entry.year}</span>
               </div>
@@ -201,13 +204,14 @@ export default function Home() {
       <section className="section notes-preview" aria-labelledby="notes-title">
         <SectionHeading
           index="04"
+          id="notes-title"
           eyebrow="Field notes / stuck & lessons"
           title="Catatan yang tidak dihilangkan."
           note="Tiga catatan terbaru; sembilan catatan penuh ada di /notes."
         />
         <Stagger className="note-grid" stagger={0.06}>
-          {fieldNotes.slice(0, 3).map((note, index) => (
-            <RevealArticle key={note.slug} className="note-card" delay={index * 0.06}>
+          {fieldNotes.slice(0, 3).map((note) => (
+            <RevealArticle key={note.slug} className="note-card">
               <div className="card-topline">
                 <span className="card-index">{note.index}</span>
                 <span className="status-pill">{note.visibility}</span>
@@ -237,12 +241,13 @@ export default function Home() {
       <section className="section manual-lab" aria-labelledby="manual-title">
         <SectionHeading
           index="05"
+          id="manual-title"
           eyebrow="Manual & lab / bagaimana saya kerja"
           title="Sistem kerja dan compute, tanpa cerita yang terlalu besar."
           note="Prinsip agent, loop keputusan, dan batas autopilot — plus compute yang dipakai untuk training/benchmark vs CI."
         />
         <Stagger className="manual-lab-grid" stagger={0.08}>
-          <RevealArticle className="manual-panel" delay={0}>
+          <RevealArticle className="manual-panel">
             <p className="eyebrow">Manual / agent</p>
             <h3>Prinsip yang dipakai, bukan daftar slogan.</h3>
             <ul>
@@ -259,7 +264,7 @@ export default function Home() {
             </Link>
           </RevealArticle>
 
-          <RevealArticle className="lab-panel" delay={0.08}>
+          <RevealArticle className="lab-panel">
             <p className="eyebrow">Lab / compute</p>
             <h3>Kuota dipakai sesuai jalur.</h3>
             <ul>

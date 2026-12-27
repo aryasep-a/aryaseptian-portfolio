@@ -113,6 +113,7 @@ export default async function ProjectPage({
       <section className="section project-detail" aria-labelledby="project-detail-title">
         <SectionHeading
           index="01"
+          id="project-detail-title"
           eyebrow="Evidence / metric & batas"
           title="Angka, stack, dan apa yang tidak masuk."
           note="Setiap baris punya label kepastian. Project tanpa metrik publik ditandai sebagai experience/foundation, bukan produk."
@@ -212,6 +213,7 @@ export default async function ProjectPage({
       <section className="section related-section" aria-labelledby="related-title">
         <SectionHeading
           index="02"
+          id="related-title"
           eyebrow="Related / catatan & proyek"
           title="Baca satu langkah lagi."
           note="Catatan field yang terkait, lalu proyek lain di tahun yang sama atau spotlight."

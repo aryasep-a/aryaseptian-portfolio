@@ -60,6 +60,7 @@ export default function WorkPage() {
       <section className="section ledger-section" aria-labelledby="ledger-title">
         <SectionHeading
           index="01"
+          id="ledger-title"
           eyebrow="Full ledger / filter per tahun"
           title="11 baris, 11 keputusan."
           note="Spotlight ditandai; filter spotlight memunculkan 4. Untuk project privat/produk, detail internal tidak dipublikasikan."
@@ -70,6 +71,7 @@ export default function WorkPage() {
       <section className="section work-notes" aria-labelledby="work-notes-title">
         <SectionHeading
           index="02"
+          id="work-notes-title"
           eyebrow="Catatan terkait"
           title="Yang perlu dibaca sebelum menyimpulkan."
           note="Tiga catatan dari ledger: skala awal, OOM Kawi-200M, dan audit 5.2/10. Semua catatan ada di /notes."

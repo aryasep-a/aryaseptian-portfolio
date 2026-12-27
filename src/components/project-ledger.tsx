@@ -3,26 +3,36 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { ProjectMeta } from "@/content/projects";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-type Filter = "all" | "spotlight" | "2020" | "2023" | "2024" | "2025" | "2026";
-
-const filters: { value: Filter; label: string; count: number }[] = [
-  { value: "all", label: "Semua", count: 11 },
-  { value: "spotlight", label: "Spotlight 4", count: 4 },
-  { value: "2020", label: "2020", count: 1 },
-  { value: "2023", label: "2023", count: 1 },
-  { value: "2024", label: "2024", count: 1 },
-  { value: "2025", label: "2025", count: 2 },
-  { value: "2026", label: "2026", count: 6 },
-];
+type Filter = string;
 
 export function ProjectLedger({ projects }: { projects: ProjectMeta[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const reduce = useReducedMotion();
+
+  const filters = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const project of projects) {
+      const year = String(project.year);
+      counts.set(year, (counts.get(year) ?? 0) + 1);
+    }
+
+    return [
+      { value: "all", label: "Semua", count: projects.length },
+      {
+        value: "spotlight",
+        label: `Spotlight ${projects.filter((project) => project.featured).length}`,
+        count: projects.filter((project) => project.featured).length,
+      },
+      ...[...counts.entries()]
+        .sort(([a], [b]) => Number(b) - Number(a))
+        .map(([year, count]) => ({ value: year, label: year, count })),
+    ];
+  }, [projects]);
 
   const visible = projects.filter((project) => {
     if (filter === "all") return true;

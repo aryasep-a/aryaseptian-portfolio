@@ -64,6 +64,7 @@ export default function LabPage() {
       <section className="section lab-compute" aria-labelledby="compute-title">
         <SectionHeading
           index="01"
+          id="compute-title"
           eyebrow="Compute / jalur"
           title="Kuota dipakai sesuai pekerjaan."
           note="Training/benchmark di akselerator; test/lint dan proses ringan di CPU/CI. Ini mencegah kuota GPU terbuang."
@@ -90,6 +91,7 @@ export default function LabPage() {
       <section className="section lab-benchmarks" aria-labelledby="benchmarks-title">
         <SectionHeading
           index="02"
+          id="benchmarks-title"
           eyebrow="Benchmark / public"
           title="Angka, sumber, dan label."
           note="Tiga baris: throughput Kawi-200M, estimasi pretrain, dan Jekoor privat. Estimasi tidak dipaksa terlihat sebagai fakta."
@@ -134,6 +136,7 @@ export default function LabPage() {
       <section className="section lab-platforms" aria-labelledby="platforms-title">
         <SectionHeading
           index="03"
+          id="platforms-title"
           eyebrow="Platform & tooling"
           title="Infrastruktur yang dipakai."
           note="Hub, hosting, lokal, dan orkestrasi agent. Bukan daftar semua tools; yang relevan."
@@ -159,6 +162,7 @@ export default function LabPage() {
       <section className="section lab-rules" aria-labelledby="lab-rules-title">
         <SectionHeading
           index="04"
+          id="lab-rules-title"
           eyebrow="Rules / privasi & biaya"
           title="Apa yang tidak masuk lab."
           note="Jekoor detail internal, benchmark privat, dan link mati tidak dipublikasikan. Biaya/kuota ditulis sebagai snapshot."

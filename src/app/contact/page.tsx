@@ -74,6 +74,7 @@ export default function ContactPage() {
       <section className="section contact-channels" aria-labelledby="channels-title">
         <SectionHeading
           index="01"
+          id="channels-title"
           eyebrow="Channels / semua jalur"
           title="Email + publik, tanpa form."
           note="Pilih jalur yang paling nyaman. Semua link dibuka di tab baru; tidak ada data form yang dikumpulkan."
@@ -118,6 +119,7 @@ export default function ContactPage() {
       <section className="section contact-plan" aria-labelledby="plan-title">
         <SectionHeading
           index="02"
+          id="plan-title"
           eyebrow="Site plan / route"
           title="Dari email ke artefact."
           note="Tujuan paling cepat: baca 11 karya / jejak; lalu kirim konteks kalau ada yang relevan."
@@ -182,6 +184,7 @@ export default function ContactPage() {
       <section className="section contact-archive" aria-labelledby="contact-archive-title">
         <SectionHeading
           index="03"
+          id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
           note="Repo dihapus tidak dipasang link mati; detail internal Jekoor privat; klaim tanpa bukti tidak dipasang."

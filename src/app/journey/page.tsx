@@ -72,6 +72,7 @@ export default function JourneyPage() {
       <section className="section journey-section" aria-labelledby="journey-title">
         <SectionHeading
           index="01"
+          id="journey-title"
           eyebrow="Timeline / 2020–2026"
           title="Lima bab, satu record."
           note="Setiap tahun memuat project terkait dan catatan stuck/lessons. Klik judul project untuk buka halaman detailnya."

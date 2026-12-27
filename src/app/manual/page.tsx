@@ -87,6 +87,7 @@ export default function ManualPage() {
       <section className="section manual-principles" aria-labelledby="principles-title">
         <SectionHeading
           index="01"
+          id="principles-title"
           eyebrow="Prinsip / 6"
           title="Cara kerja, bukan slogan."
           note="Setiap prinsip punya praktik yang bisa dicek. Kalau tidak bisa dicek, belum selesai."
@@ -149,6 +150,7 @@ export default function ManualPage() {
       <section className="section manual-loop" aria-labelledby="loop-title">
         <SectionHeading
           index="02"
+          id="loop-title"
           eyebrow="Loop / intake to record"
           title="Siklus yang tidak boleh bolak-balik."
           note="Intake, verify, decision boundary, act, record, repeat. Tiap langkah punya bukti atau batas."
@@ -179,6 +181,7 @@ export default function ManualPage() {
       <section className="section manual-boundary" aria-labelledby="boundary-title">
         <SectionHeading
           index="03"
+          id="boundary-title"
           eyebrow="Batas / autonomous vs ask"
           title="Kapan agent boleh jalan, kapan harus berhenti."
           note="Teknis yang jelas bisa dieksekusi; branding, scope data, kebijakan publik, dan tradeoff besar harus lewat manusia."
@@ -208,6 +211,7 @@ export default function ManualPage() {
       <section className="section manual-living" aria-labelledby="living-title">
         <SectionHeading
           index="04"
+          id="living-title"
           eyebrow="Living decisions / project-neutral"
           title="Keputusan hidup, skill yang pindah."
           note="Keputusan diperbarui di tempat; skill generik tidak mengekang repo/path lokal."

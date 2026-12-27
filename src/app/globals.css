@@ -7,11 +7,13 @@
   --blue-soft: #e6ecf8;
   --red: #d8442c;
   --red-soft: #f6e4df;
+  --amber: #8a5a00;
+  --green: #1e5b45;
   --line: rgba(18, 18, 16, 0.18);
   --line-strong: rgba(18, 18, 16, 0.72);
-  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --font-display-fallback: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-sans-fallback: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono-fallback: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 *,
@@ -21,7 +23,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 92px;
 }
 
@@ -29,7 +30,7 @@ body {
   margin: 0;
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans, var(--font-sans-fallback));
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -40,7 +41,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 0.95;
@@ -94,7 +95,7 @@ svg {
   background: var(--ink);
   color: var(--paper);
   padding: 10px 14px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 11px;
   text-decoration: none;
 }
@@ -130,6 +131,7 @@ svg {
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
+  transition: none;
 }
 
 main,
@@ -157,7 +159,7 @@ main,
 }
 
 .brand-text {
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
@@ -185,7 +187,7 @@ main,
   padding: 10px 11px;
   border: 1px solid transparent;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -202,7 +204,7 @@ main,
   display: flex;
   flex-direction: column;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.08em;
   line-height: 1.45;
@@ -274,7 +276,7 @@ main,
   padding: 14px 0;
   border-top: 1px solid var(--line);
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.65rem;
   text-decoration: none;
 }
@@ -285,7 +287,7 @@ main,
 
 .mobile-nav-index {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -295,7 +297,7 @@ main,
   gap: 16px;
   margin-top: 18px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -320,7 +322,7 @@ main,
 .footer-kicker {
   margin: 0 0 12px;
   color: #9ec0ff;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -338,7 +340,7 @@ main,
 
 .footer-email a {
   color: #fff;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 13px;
   text-decoration: none;
 }
@@ -346,7 +348,7 @@ main,
 .footer-label {
   margin: 0 0 12px;
   color: #9ec0ff;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -392,7 +394,7 @@ main,
 .footer-edition {
   margin-top: 18px;
   color: #9ec0ff;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -406,7 +408,7 @@ main,
   justify-content: space-between;
   gap: 16px;
   color: #b9b2a5;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -422,7 +424,7 @@ main,
 .eyebrow {
   margin: 0 0 14px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -454,7 +456,7 @@ main,
   height: 64px;
   border: 1px solid var(--blue);
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 13px;
 }
 
@@ -480,7 +482,7 @@ main,
   background: var(--ink);
   color: var(--paper);
   padding: 14px 18px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -509,7 +511,7 @@ main,
   display: inline-block;
   border-bottom: 1px solid currentColor;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -580,14 +582,14 @@ main,
 
 .hero-stats dt {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
 
 .hero-stats dd {
   margin: 4px 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 2rem;
   font-weight: 600;
 }
@@ -601,7 +603,7 @@ main,
   padding: 16px 0;
   border-top: 1px solid var(--ink);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -633,14 +635,14 @@ main,
 
 .folio-strip span {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .folio-strip strong {
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.1;
@@ -674,7 +676,7 @@ main,
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -713,7 +715,7 @@ main,
 
 .layer-number {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   color: var(--blue);
 }
@@ -725,7 +727,7 @@ main,
 .layer-label {
   display: block;
   margin-top: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -741,7 +743,7 @@ main,
 .layer-kicker {
   margin: 0 0 12px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -752,7 +754,7 @@ main,
   justify-content: space-between;
   gap: 12px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -779,7 +781,7 @@ main,
 
 .layer-artifact span {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -797,7 +799,7 @@ main,
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -812,7 +814,7 @@ main,
   flex-wrap: wrap;
   gap: 8px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -824,7 +826,7 @@ main,
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -867,7 +869,7 @@ main,
 
 .stage .num {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -877,7 +879,7 @@ main,
 
 .stage .label {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.08rem;
   font-weight: 600;
   line-height: 1.1;
@@ -887,7 +889,7 @@ main,
   display: block;
   margin-top: 2px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -899,7 +901,7 @@ main,
 
 .stage .metric {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
   text-align: right;
 }
@@ -915,7 +917,7 @@ main,
 
 .stage-detail .label {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -932,7 +934,7 @@ main,
   display: block;
   margin-top: 10px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -956,12 +958,20 @@ main,
 }
 
 .drawing .dash {
+  stroke: var(--blue);
+  stroke-linecap: round;
   stroke-dasharray: 2 5;
+}
+
+.drawing circle.solid {
+  fill: var(--blue);
+  stroke: var(--paper-2);
+  stroke-width: 2;
 }
 
 .drawing text {
   fill: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
 }
 
@@ -976,7 +986,7 @@ main,
 
 .note strong {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -986,7 +996,7 @@ main,
   padding: 1px 4px;
   border: 1px solid var(--line);
   background: var(--paper);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 12px;
 }
 
@@ -1034,7 +1044,7 @@ main,
 
 .card-index {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
   letter-spacing: 0.06em;
 }
@@ -1045,7 +1055,7 @@ main,
   border: 1px solid var(--line-strong);
   padding: 3px 6px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.04em;
   line-height: 1.3;
@@ -1078,7 +1088,7 @@ main,
 .project-card {
   position: relative;
   overflow: hidden;
-  transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: translate 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .spotlight-card > a::before,
@@ -1104,7 +1114,7 @@ main,
 .spotlight-card:focus-within,
 .project-card:hover,
 .project-card:focus-within {
-  transform: translateY(-3px);
+  translate: 0 -3px;
 }
 
 .spotlight-card:hover > a::before,
@@ -1121,7 +1131,7 @@ main,
 
 .card-scope {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1145,7 +1155,7 @@ main,
 .card-metrics span {
   display: block;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1154,7 +1164,7 @@ main,
 .card-metrics strong {
   display: block;
   margin-top: 2px;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.15rem;
   font-weight: 500;
 }
@@ -1170,7 +1180,7 @@ main,
 .tag-list span {
   border: 1px solid var(--line);
   padding: 4px 7px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   text-transform: uppercase;
 }
@@ -1179,7 +1189,7 @@ main,
   margin-top: auto;
   padding-top: 18px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1211,7 +1221,7 @@ main,
   background: transparent;
   color: var(--ink);
   padding: 8px 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1234,7 +1244,7 @@ main,
 .ledger-count {
   margin: 16px 0 24px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1279,7 +1289,7 @@ main,
   gap: 12px;
   margin-top: 16px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1321,7 +1331,7 @@ main,
 
 .route-year {
   color: var(--blue);
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 4rem;
   line-height: 0.9;
 }
@@ -1342,7 +1352,7 @@ main,
   border: 1px solid var(--line-strong);
   padding: 6px 8px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-decoration: none;
 }
@@ -1360,7 +1370,7 @@ main,
 
 .route-note summary {
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -1425,7 +1435,7 @@ main,
 
 .note-list dt {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1447,7 +1457,7 @@ main,
   border: 1px solid var(--line);
   padding: 6px 8px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-decoration: none;
 }
@@ -1494,7 +1504,7 @@ main,
 .manual-panel li span,
 .lab-panel li span {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1504,7 +1514,7 @@ main,
 .lab-panel li strong {
   display: block;
   margin: 6px 0 4px;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.35rem;
   font-weight: 500;
 }
@@ -1580,7 +1590,7 @@ main,
   padding: 12px 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1613,7 +1623,7 @@ main,
   background: var(--ink);
   color: var(--paper);
   padding: 10px 14px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1621,7 +1631,7 @@ main,
 }
 
 .copy-email a {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 12px;
   text-decoration: none;
 }
@@ -1666,7 +1676,7 @@ main,
 .year-index span {
   display: block;
   color: var(--blue);
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.8rem;
   line-height: 1;
 }
@@ -1694,7 +1704,7 @@ main,
 
 .journey-year {
   color: var(--blue);
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 4.5rem;
   line-height: 0.9;
 }
@@ -1704,7 +1714,7 @@ main,
   max-width: 150px;
   margin-top: 12px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1734,7 +1744,7 @@ main,
   border: 1px solid var(--line-strong);
   padding: 8px 10px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
   text-decoration: none;
 }
@@ -1757,7 +1767,7 @@ main,
 
 .journey-note summary {
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -1797,7 +1807,7 @@ main,
 
 .journey-decision li span {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -1885,7 +1895,7 @@ main,
   display: block;
   margin-bottom: 4px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1909,14 +1919,14 @@ main,
 
 .loop-list li span {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
 }
 
 .loop-list li strong {
   display: block;
   margin: 8px 0;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.4rem;
   font-weight: 500;
 }
@@ -1982,7 +1992,7 @@ main,
 
 .living-panel li span {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -2045,7 +2055,7 @@ main,
   display: block;
   margin-bottom: 4px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2073,7 +2083,7 @@ main,
 .benchmark-table thead th {
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2092,7 +2102,7 @@ main,
   display: inline-block;
   border: 1px solid var(--line);
   padding: 2px 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 8px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2166,7 +2176,7 @@ main,
 .tool-list span {
   border: 1px solid var(--line);
   padding: 6px 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -2232,14 +2242,14 @@ main,
 
 .channel-handle {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 11px;
 }
 
 .channel-card > a {
   display: inline-block;
   margin-top: 18px;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -2292,7 +2302,7 @@ main,
 .plan-node > span {
   width: 34px;
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -2376,7 +2386,7 @@ main,
   align-items: center;
   gap: 20px;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2399,7 +2409,7 @@ main,
   display: block;
   margin-top: 16px;
   color: var(--red);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 0.28em;
   font-style: normal;
   font-weight: 400;
@@ -2436,7 +2446,7 @@ main,
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2456,7 +2466,7 @@ main,
 
 .metric-row dt {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2468,7 +2478,7 @@ main,
 
 .metric-row dd strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-display, var(--font-display-fallback));
   font-size: 1.5rem;
   font-weight: 500;
 }
@@ -2514,7 +2524,7 @@ main,
   padding: 12px 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2611,7 +2621,7 @@ main,
 
 .related-list a span {
   color: var(--blue);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, var(--font-mono-fallback));
   font-size: 10px;
 }
 
@@ -3136,8 +3146,7 @@ main,
   .hero-lede,
   .hero-actions,
   .folio-strip,
-  .hero-visual,
-  .hero-foot {
+.hero-foot {
     animation: hero-in 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
@@ -3167,19 +3176,19 @@ main,
 
   .drawing line.dash {
     opacity: 0;
-    animation: line-in 600ms 250ms ease both;
+    animation: line-in 600ms 150ms ease both;
   }
 
   .drawing circle {
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    animation: dot-in 450ms 900ms ease forwards;
+    animation: dot-in 450ms 500ms ease forwards;
   }
 
   .drawing text {
     opacity: 0;
-    animation: text-in 350ms 1100ms ease forwards;
+    animation: text-in 350ms 700ms ease forwards;
   }
 
   .mobile-nav {
@@ -3210,6 +3219,11 @@ main,
 }
 
 @keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -3245,23 +3259,11 @@ main,
   transform: translateX(2px);
 }
 
-.header-progress {
-  transition: transform 120ms linear;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .mobile-nav {
-    animation: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .section.is-visible {
-    animation: none;
   }
 
   *,

@@ -62,6 +62,7 @@ export default function NotesPage() {
       <section className="section notes-section" aria-labelledby="notes-list-title">
         <SectionHeading
           index="01"
+          id="notes-list-title"
           eyebrow="Field notes / semua"
           title="9 catatan, 3 akar masalah."
           note="Akar masalah yang berulang: gap compute, batas publikasi, dan disiplin versioning/audit."
@@ -89,6 +90,7 @@ export default function NotesPage() {
       <section className="section notes-privacy" aria-labelledby="notes-privacy-title">
         <SectionHeading
           index="02"
+          id="notes-privacy-title"
           eyebrow="Privasi / batas publikasi"
           title="Jekoor tidak dibuka dari catatan."
           note="Catatan 07–09 hanya strategi/ringkasan; audit, benchmark, pipeline, dan incident internal tetap privat."

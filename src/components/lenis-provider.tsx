@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { useReducedMotion } from "framer-motion";
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
@@ -11,8 +12,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     if (reduce) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      lerp: 0.1,
+      lerp: 0.12,
       smoothWheel: true,
     });
 

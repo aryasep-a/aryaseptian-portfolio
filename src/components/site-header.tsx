@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { NavIcon } from "@/components/nav-icon";
 
@@ -10,19 +10,33 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrolled(window.scrollY > 8);
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      frameRef.current = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const nextScrolled = y > 8;
+        setScrolled((previous) =>
+          previous === nextScrolled ? previous : nextScrolled
+        );
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${
+            max > 0 ? Math.min(1, y / max) : 0
+          })`;
+        }
+        frameRef.current = null;
+      });
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -90,7 +104,7 @@ export function SiteHeader() {
 
       <div
         className="header-progress"
-        style={{ transform: `scaleX(${progress})` }}
+        ref={progressRef}
         aria-hidden="true"
       />
 

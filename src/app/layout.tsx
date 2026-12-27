@@ -109,9 +109,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body>
+      <body id="top">
         <LenisProvider>
-        <a id="top" href="#main" className="skip-link">
+        <a href="#main" className="skip-link">
           Lewat ke konten
         </a>
         <SiteHeader />
