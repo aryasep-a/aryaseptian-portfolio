@@ -138,8 +138,8 @@ export default function JourneyPage() {
         <div className="journey-privacy">
           <p className="eyebrow">Publik / Jekoor</p>
           <p>
-            jekoor-pipeline + tokenizer v2 publik; Jekoor logic model public but
-            belum mulai; jekoor-corpus dan jekoor-tokens private sampai v1.0.0.
+            jekoor-pipeline + tokenizer publik; Jekoor logic model public but
+            belum mulai; jekoor-corpus dan jekoor-tokens private sampai rilis final.
             Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
           </p>
         </div>

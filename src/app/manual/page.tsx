@@ -12,7 +12,7 @@ export const metadata = {
 const livingDecisions = [
   "Kawi-200M: archive & drop setelah audit 5.2/10.",
   "Skala: turun ke tangga 50M/100M/200M, bukan 0.5B–1.5B+.",
-  "Jekoor Pipeline: pipeline public + tokenizer v2; logic model public but belum mulai; corpus/tokens private sampai v1.0.0.",
+  "Jekoor Pipeline: pipeline public + tokenizer public; logic model public but belum mulai; corpus/tokens private.",
   "CI: test/lint CPU di GitHub Actions; Kaggle untuk training/benchmark.",
   "Tokenisasi: ditahan sampai fix kritis (privat).",
   "Portfolio: rebuild Blueprint 2027; repo lama diarsipkan.",
@@ -28,7 +28,7 @@ const projectNeutral = [
 const auditChecks = [
   "Jalur CPU vs akselerator dipisah; kuota tidak terbuang untuk lint/test.",
   "Checkpoint upload atomic; resume/sharding bisa direproduksi.",
-  "Versi kode/dokumen sinkron; metrik punya label & sumber.",
+  "Kode dan dokumen sinkron; metrik punya label & sumber.",
   "Kriteria gagal/scale didefinisikan sebelum build.",
   "Audit dan verifikasi paralel dengan kriteria terukur.",
 ];
@@ -75,7 +75,7 @@ export default function ManualPage() {
           </div>
           <div className="aside-row">
             <span>Playbook</span>
-            <strong>v1.0.0</strong>
+            <strong>Aktif</strong>
           </div>
           <p className="aside-note">
             Manual ini bukan alat yang menentukan keputusan bisnis/privasi; itu
@@ -247,7 +247,7 @@ export default function ManualPage() {
               rel="noreferrer"
               target="_blank"
             >
-              agent-playbook v1.0.0 ↗
+              agent-playbook ↗
             </Link>
           </div>
         </div>
@@ -264,7 +264,6 @@ export default function ManualPage() {
           </ul>
           <p className="muted">
             {agentPlaybook.skills} skill / {agentPlaybook.tests} tests /{" "}
-            {agentPlaybook.version} ·{" "}
             <a href={agentPlaybook.href} rel="noreferrer" target="_blank">
               repo ↗
             </a>

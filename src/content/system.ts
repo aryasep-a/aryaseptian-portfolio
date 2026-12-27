@@ -69,7 +69,6 @@ export const decisionBoundary = {
 };
 
 export const agentPlaybook = {
-  version: "v1.0.0",
   skills: 60,
   tests: 30,
   href: "https://github.com/aryasep-a/agent-playbook",

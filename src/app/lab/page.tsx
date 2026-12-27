@@ -44,7 +44,7 @@ export default function LabPage() {
           </div>
           <div className="aside-row">
             <span>TPU eksperimen</span>
-            <strong>v5e-8</strong>
+            <strong>fifth-gen</strong>
           </div>
           <div className="aside-row">
             <span>CPU / CI</span>
@@ -172,9 +172,9 @@ export default function LabPage() {
             <p className="eyebrow">Publik / batas</p>
             <h3>Jekoor Pipeline: pipeline public, logic model belum.</h3>
             <p>
-              jekoor-pipeline + tokenizer v2 publik; Jekoor logic model public
+              jekoor-pipeline + tokenizer publik; Jekoor logic model public
               but belum mulai; jekoor-corpus dan jekoor-tokens private sampai
-              v1.0.0. Audit, benchmark, dan incident internal tetap tidak
+              rilis final. Audit, benchmark, dan incident internal tetap tidak
               dipublikasikan.
             </p>
           </article>

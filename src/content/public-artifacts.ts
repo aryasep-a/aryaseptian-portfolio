@@ -10,7 +10,7 @@ export const publicArtifacts: PublicArtifact[] = [
     label: "Kawi-100M base",
     kind: "Model",
     href: "https://huggingface.co/KawiLM/kawi-100m",
-    note: "v0.5.0",
+    note: "rilis",
   },
   {
     label: "Kawi-100M-Instruct",
@@ -52,10 +52,10 @@ export const publicArtifacts: PublicArtifact[] = [
     label: "jekoor-pipeline",
     kind: "Repo",
     href: "https://github.com/Jekoor/jekoor-pipeline",
-    note: "0.4.0-dev · 131 tests",
+    note: "aktif · 131 tests",
   },
   {
-    label: "Jekoor tokenizer v2",
+    label: "Jekoor tokenizer",
     kind: "Model",
     href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k",
     note: "32.832 vocab",

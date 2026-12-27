@@ -65,8 +65,8 @@ export default function ContactPage() {
             <strong>Jekoor Pipeline: pipeline public</strong>
           </div>
           <p className="aside-note">
-            Repo pipeline + tokenizer v2 public; corpus/tokens private sampai
-            v1.0.0. Detail internal lain tidak saya umumkan lewat form/chat.
+            Repo pipeline + tokenizer public; corpus/tokens private sampai
+            rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
             Untuk kolaborasi riset, sebutkan konteks dan batasnya.
           </p>
         </aside>

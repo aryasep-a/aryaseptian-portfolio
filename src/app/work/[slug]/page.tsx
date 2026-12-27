@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { fieldNotes } from "@/content/notes";
-import { jekoorActualMetadata, jekoorPublicPromotion, jekoorVersionRows } from "@/content/jekoor-versions";
 import {
   getProject,
   projects,
@@ -241,41 +240,9 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      {project.slug === "jekoor" ? (
-        <section className="section version-section" aria-labelledby="jekoor-version-title">
-          <SectionHeading
-            index="02"
-            id="jekoor-version-title"
-            eyebrow="02 / Versioning & publication"
-            title="Versi, actual metadata, dan gate publik."
-            note="Beda planning/evaluation gate vs metadata actual. Yang publik baru setelah gate."
-          />
-          <div className="version-grid">
-            {jekoorVersionRows.map((row) => (
-              <article className="version-card" key={row.category}>
-                <p className="eyebrow">{row.category}</p>
-                <h3>{row.version}</h3>
-                <p>
-                  <strong>Actual:</strong> {row.actual}
-                </p>
-                <p className="version-note">{row.note}</p>
-              </article>
-            ))}
-          </div>
-          <div className="version-note-block">
-            <p>
-              <strong>Actual metadata:</strong> {jekoorActualMetadata}
-            </p>
-            <p>
-              <strong>Public promotion:</strong> {jekoorPublicPromotion}
-            </p>
-          </div>
-        </section>
-      ) : null}
-
       <section className="section related-section" aria-labelledby="related-title">
         <SectionHeading
-          index="03"
+          index="02"
           id="related-title"
           eyebrow="Related / catatan & proyek"
           title="Baca satu langkah lagi."

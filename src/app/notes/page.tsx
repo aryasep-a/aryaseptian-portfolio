@@ -23,7 +23,7 @@ export default function NotesPage() {
             Yang gagal, <em>tertulis.</em>
           </h1>
           <p className="hero-lede">
-            Catatan masalah, akar, dan keputusan — bukan versi yang sudah
+            Catatan masalah, akar, dan keputusan — bukan ringkasan yang sudah
             dirapikan jadi cerita sukses. 01–06 publik, 07–09 privat/ringkas.
           </p>
           <div className="hero-actions">
@@ -65,7 +65,7 @@ export default function NotesPage() {
           id="notes-list-title"
           eyebrow="Field notes / semua"
           title="9 catatan, 3 akar masalah."
-          note="Akar masalah yang berulang: gap compute, batas publikasi, dan disiplin versioning/audit."
+          note="Akar masalah yang berulang: gap compute, batas publikasi, dan disiplin audit."
         />
 
         <div className="note-index">
@@ -100,9 +100,9 @@ export default function NotesPage() {
             <p className="eyebrow">Publik / batas</p>
             <h3>Catatan Jekoor: pipeline public, logic model belum.</h3>
             <p>
-              jekoor-pipeline + tokenizer v2 publik; Jekoor logic model public
+              jekoor-pipeline + tokenizer publik; Jekoor logic model public
               but belum mulai; jekoor-corpus dan jekoor-tokens private sampai
-              v1.0.0. Untuk detail corpus, benchmark, dan incident, hubungi
+              rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.
             </p>
           </div>

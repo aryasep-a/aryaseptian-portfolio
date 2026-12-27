@@ -114,7 +114,7 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Strategi bergeser ke library/tools yang matang, repretrain, dan tangga 50M→100M→200M.",
     decision:
-      "Terapkan strategi Jekoor; repo pipeline publik, corpus/tokens private sampai v1.0.0.",
+      "Terapkan strategi Jekoor; repo pipeline publik, corpus/tokens private sampai rilis final.",
     tags: ["Jekoor", "Strategi", "Publik"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],
@@ -125,11 +125,11 @@ export const fieldNotes: FieldNote[] = [
     year: "2026",
     title: "Jekoor Pipeline: publik",
     problem:
-      "jekoor-pipeline publik; repo Jekoor (logic model) public but belum mulai; corpus/tokens masih private sampai v1.0.0.",
+      "jekoor-pipeline publik; repo Jekoor (logic model) public but belum mulai; corpus/tokens masih private sampai rilis final.",
     root:
       "Batas publikasi: kode pipeline dan tokenizer artifact bisa dipublikasikan; data training belum.",
     decision:
-      "Publikasikan jekoor-pipeline + tokenizer model; Jekoor logic model public tapi belum mulai; jaga jekoor-corpus dan jekoor-tokens private sampai v1.0.0.",
+      "Publikasikan jekoor-pipeline + tokenizer model; Jekoor logic model public tapi belum mulai; jaga jekoor-corpus dan jekoor-tokens private sampai rilis final.",
     tags: ["Jekoor", "Pipeline", "Publik"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],
@@ -144,7 +144,7 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Proses berat berbasis CPU; detail pipeline dan hasil internal tidak perlu publik.",
     decision:
-      "Publikasikan pipeline/tokenizer; jaga corpus private sampai v1.0.0. Tokenizer model tetap publik.",
+      "Publikasikan pipeline/tokenizer; jaga corpus private sampai rilis final. Tokenizer model tetap publik.",
     tags: ["Jekoor", "Corpus", "Privat"],
     visibility: "Privat / ringkas",
     projectSlugs: ["jekoor"],

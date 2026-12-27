@@ -17,8 +17,8 @@ export const computeItems: ComputeItem[] = [
     note: "Akselerator utama untuk pelatihan dan benchmark.",
   },
   {
-    name: "Kaggle TPU · v5e-8",
-    specs: "TPU v5e-8",
+    name: "Kaggle TPU · fifth-gen",
+    specs: "TPU fifth-gen",
     quota: "~20 jam/minggu · 9 jam/sesi",
     use: "Eksperimen perbandingan stack modern (JAX + Levanter, BF16).",
     note: "Jalur disiapkan/dipakai untuk eksperimen; bukan klaim produksi.",

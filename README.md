@@ -55,9 +55,9 @@ Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
 - **Kawi-200M** — arsip/dihapus: audit 5,2/10 dengan 27 temuan, 2B korpus,
   OOM, dan throughput 16.183,3 tok/s. Tidak ada link publik karena repo
   dihapus; halaman berisi keputusan dan temuan.
-- **agent-playbook** — aktif v1.0.0: repo publik, 60 skill, 30 test, CI.
-- **Jekoor Pipeline** — publik: jekoor-pipeline + tokenizer v2; jekoor-corpus
-  dan jekoor-tokens private sampai v1.0.0. Pipeline logic final (131 tests,
+- **agent-playbook** — aktif: repo publik, 60 skill, 30 test, CI.
+- **Jekoor Pipeline** — publik: jekoor-pipeline + tokenizer; jekoor-corpus
+  dan jekoor-tokens private sampai rilis final. Pipeline logic final (131 tests,
   ruff clean), repo MIT. Repo `Jekoor/Jekoor` (logic model) public but belum
   mulai. Tanpa audit/benchmark internal.
 - **portfolio-sites**, **musidol**, **roblox-tools**, **godot-go**,
@@ -65,25 +65,17 @@ Data terpusat di `src/content/`: `projects.ts` (11 entri), `timeline.ts`,
   status, batas, dan kesimpulan sesuai data; yang berhenti/diarsipkan ditandai
   eksplisit.
 
-### Jekoor versioning / public promotion
+### Jekoor public promotion
 
-| Kategori | Version |
-|---|---|
-| Pipeline | `0.4.0-dev` |
-| Tokenizer | `0.1.8-sample` |
-| Tokens | `0.1.0` <20B; `0.2.0` 20B; `0.3.0` 30B; … `1.0.0` 100B |
-| Corpus | `0.1.0` 10M docs; `0.2.0` 20M; … `1.0.0` 100M docs |
+Dataset public after criteria and release. At 10M docs, public corpus is a dev
+snapshot, not the release, because private HF 100GB quota; private mapping stays
+the same; promotion/quota/owner check still needed; token public promotion is
+separate. The starting token range is an assumption and can be corrected later.
 
-Dataset langsung public setelah kriteria terpenuhi dan lolos 0.1.0. Di 10M docs,
-public corpus hanya `0.1.0-dev` — bukan `0.1.0` — karena quota private HF 100GB.
-Mapping private tetap `0.1.0`; public promotion/quota/owner check tetap perlu.
-Token public promotion masih terpisah. `0.1.0 <20B` adalah starting range asumsi;
-kalau titik nanti beda, koreksi.
-
-Actual metadata belum diubah: pipeline pyproject `0.4.0` / docs `0.4.0-dev`,
-tokenizer HF `v2.0.0`, datasets `pre-1.0.0` — itu planning/evaluation gate.
-Kalau 100B/100M final target, pipeline docs target `20–50B` masih perlu
-disamakan; itu planning item.
+Actual metadata is unchanged: pipeline pyproject/docs, tokenizer HF, and datasets
+remain at their current planning/evaluation-gate values. If 100B/100M is the
+final target, the pipeline docs target `20–50B` still needs alignment; that is a
+planning item.
 
 Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
 **ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (sengaja tidak
@@ -92,7 +84,7 @@ dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 Kawi-200M tidak punya link publik karena repo-nya dihapus. KawiLM
 `kawi-corpus` dan `kawi-tokenizer` publik dan di-link. jekoor-pipeline + tokenizer
 publik; Jekoor logic model public but belum mulai; corpus/tokens-nya private
-sampai v1.0.0. `arya-site` (repo lama)
+sampai rilis final. `arya-site` (repo lama)
 diarsipkan dan tidak dijadikan acuan desain.
 
 ## Build & develop
