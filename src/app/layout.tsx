@@ -115,12 +115,10 @@ export default function RootLayout({
           }}
         />
         <div className="bg-fx" aria-hidden="true">
+          <div className="bg-wash" />
           <div className="bg-grid" />
           <div className="bg-aurora bg-aurora--one" />
           <div className="bg-aurora bg-aurora--two" />
-          <div className="bg-perspective">
-            <div className="bg-perspective-grid" />
-          </div>
           <div className="bg-scan" />
         </div>
         <RevealObserver />
