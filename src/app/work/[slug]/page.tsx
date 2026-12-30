@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { NumberTicker } from "@/components/motion/NumberTicker";
 import { fieldNotes } from "@/content/notes";
+import { derived } from "@/content/derived";
+import { getStat, type StatEntry } from "@/content/stats";
 import {
   getProject,
   projects,
@@ -70,6 +72,31 @@ export default async function ProjectPage({
     (item) => item.slug !== slug,
   ).slice(0, 2);
 
+  const liveKeys: Record<string, Array<{ key: string; label: string; fallback: string }>> = {
+    "jekoor-80m": [
+      { key: "repo.Jekoor/Jekoor.stars", label: "GitHub stars", fallback: "not synced" },
+      { key: "repo.Jekoor/Jekoor.open_issues", label: "Open issues", fallback: "not synced" },
+      { key: "workflow.Jekoor/Jekoor.ci.conclusion", label: "CI ci.yml", fallback: "not synced" },
+      { key: "tests.Jekoor/Jekoor", label: "Test files", fallback: "not synced" },
+    ],
+    "kawi-100m": [
+      { key: "hf.model.KawiLM/kawi-100m.downloads", label: "HF downloads", fallback: "not synced" },
+      { key: "hf.model.KawiLM/kawi-100m-instruct.downloads", label: "HF downloads (Instruct)", fallback: "not synced" },
+    ],
+    "jekoor": [
+      { key: "repo.Jekoor/jekoor-pipeline.stars", label: "GitHub stars", fallback: "not synced" },
+      { key: "repo.Jekoor/jekoor-pipeline.open_issues", label: "Open issues", fallback: "not synced" },
+      { key: "workflow.Jekoor/jekoor-pipeline.ci.conclusion", label: "CI ci.yml", fallback: "not synced" },
+    ],
+    "portfolio-sites": [
+      { key: "repo.aryasep-a/aryaseptian-portfolio.stars", label: "GitHub stars", fallback: "not synced" },
+      { key: "repo.aryasep-a/aryaseptian-portfolio.open_issues", label: "Open issues", fallback: "not synced" },
+    ],
+  };
+  const liveStats = (liveKeys[slug] ?? [])
+    .map((item) => ({ ...item, entry: getStat(item.key) }))
+    .filter((item) => item.entry ?? item.fallback !== "not synced");
+
   const updatedISO = new Date("2026-12-27").toISOString().slice(0, 10);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -91,7 +118,7 @@ export default async function ProjectPage({
       <section className="project-hero">
         <div className="project-hero-top">
           <Link className="text-link" href="/work">
-            ← Kembali ke ledger 12
+            ← Kembali ke ledger {derived.projects}
           </Link>
           <span className="card-index">{project.index} / {projects.length}</span>
         </div>
@@ -175,6 +202,46 @@ export default async function ProjectPage({
                 </p>
               </div>
             )}
+            {liveStats.length > 0 && (
+              <div className="stack-block live-stats">
+                <p className="eyebrow">Live API / synced</p>
+                <dl className="metric-list">
+                  {liveStats.map((item) => {
+                    const entry: StatEntry | null = item.entry;
+                    const synced = entry
+                      ? new Date(entry.synced_at).toLocaleDateString("id-ID", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })
+                      : "—";
+                    const label = entry
+                      ? entry.stale
+                        ? "STALE"
+                        : "VERIFIED"
+                      : "FALLBACK";
+                    return (
+                      <div key={item.key} className="metric-row">
+                        <dt>{item.label}</dt>
+                        <dd>
+                          <strong>{entry?.value ?? item.fallback}</strong>
+                          <small>
+                            {label}
+                            {entry ? ` · synced ${synced}` : ""}
+                          </small>
+                          {entry ? (
+                            <a href={entry.source} target="_blank" rel="noreferrer">
+                              API ↗
+                            </a>
+                          ) : null}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
+            )}
+
             <div className="stack-block">
               <p className="eyebrow">Stack / tags</p>
               <div className="tag-list">

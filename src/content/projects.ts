@@ -7,7 +7,7 @@ export type ProjectStatus =
   | "stopped"
   | "foundation";
 
-export type Confidence = "verified" | "estimated" | "private" | "archived";
+export type Confidence = "verified" | "estimated" | "private" | "archived" | "pending";
 
 export interface Metric {
   label: string;
@@ -219,6 +219,7 @@ export const projects: ProjectMeta[] = [
       { label: "Smoke data", value: "200k", note: "198.656 train / 272.384 holdout", confidence: "verified" },
       { label: "Smoke train", value: "Passing", note: "5→12 steps · BPB ≈1.90", confidence: "verified" },
       { label: "Full 2B train/SFT/eval", value: "Not run", confidence: "verified" },
+      { label: "SFT dataset", value: "PENDING", note: "belum publik di HF Jekoor; 50.103 sampel / ~71% human-labeled belum bisa diverifikasi", confidence: "pending" },
     ],
     links: [
       { label: "GitHub Jekoor/Jekoor", href: "https://github.com/Jekoor/Jekoor" },
