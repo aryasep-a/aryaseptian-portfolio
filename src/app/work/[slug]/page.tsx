@@ -93,9 +93,10 @@ export default async function ProjectPage({
       { key: "repo.aryasep-a/aryaseptian-portfolio.open_issues", label: "Open issues", fallback: "not synced" },
     ],
   };
-  const liveStats = (liveKeys[slug] ?? [])
-    .map((item) => ({ ...item, entry: getStat(item.key) }))
-    .filter((item) => item.entry ?? item.fallback !== "not synced");
+  const liveStats = (liveKeys[slug] ?? []).map((item) => ({
+    ...item,
+    entry: getStat(item.key),
+  }));
 
   const updatedISO = new Date("2026-12-27").toISOString().slice(0, 10);
   const jsonLd = {
