@@ -281,7 +281,6 @@ export const projects: ProjectMeta[] = [
       { label: "Repo", value: "2", note: "portfolio + arya-site", confidence: "verified" },
       { label: "Hosting", value: "Vercel", note: "production + preview", confidence: "verified" },
       { label: "Bahasa", value: "ID / EN", note: "metadata dan kontak", confidence: "verified" },
-      { label: "Route", value: "19", note: "7 top-level + 12 project detail", confidence: "verified" },
     ],
     links: [
       { label: "GitHub aryasep-a/aryaseptian-portfolio", href: "https://github.com/aryasep-a/aryaseptian-portfolio" },

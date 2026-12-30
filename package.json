@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/build.mjs",
+    "build": "next build && node scripts/build.mjs && node scripts/check-counts.mjs",
+  "check:counts": "node scripts/check-counts.mjs",
     "start": "npx --yes serve dist",
     "lint": "eslint"
   },

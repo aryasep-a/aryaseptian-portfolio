@@ -118,7 +118,7 @@ Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
 
 ## Quality checks
 
-- `npm run build` menghasilkan 22 halaman statis (termasuk meta/404); `npm run lint` bersih.
+- `npm run build` menghasilkan 21 halaman HTML statis (termasuk 404/_not-found) plus `sitemap.xml`/`robots.txt`; `npm run lint` bersih.
 - `/work/` memfilter 11 → 3 (spotlight) → 6 (2026) → 1 (2020) → 11 (Semua).
 - Mobile 390px, tablet 768px, desktop 1024px, dan 1440px: tanpa horizontal
   overflow di 19 rute konten.

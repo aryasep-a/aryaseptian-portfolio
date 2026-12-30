@@ -14,11 +14,12 @@ import { orgs } from "@/content/site";
 import { spotlightProjects, projects, type ProjectMeta } from "@/content/projects";
 import { timeline } from "@/content/timeline";
 import { publicArtifacts } from "@/content/public-artifacts";
+import { derived } from "@/content/derived";
 
 export const metadata = {
   title: "Build from zero",
   description:
-    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 12 proyek, 2020–2026, 4 spotlight.",
+    `Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. ${derived.projects} proyek, 2020–2026, ${derived.spotlight} spotlight.`,
   alternates: { canonical: "/" },
 };
 
@@ -203,7 +204,7 @@ export default function Home() {
           index="03"
           id="ledger-title"
           eyebrow="Full ledger / semua yang pernah dijalankan"
-          title="Spotlight 4, record 12."
+          title={`Spotlight ${derived.spotlight}, record ${derived.projects}.`}
           note="Semua project, termasuk lama, berhenti, produk, dan privat. Filter per tahun/spotlight. Tidak ada link mati untuk repo yang dihapus."
         />
         <ProjectLedger projects={projects} />
@@ -296,7 +297,7 @@ export default function Home() {
         </Stagger>
         <div className="journey-footer">
           <Link className="text-link" href="/notes">
-            Buka 9 catatan →
+            Buka {derived.notes} catatan →
           </Link>
         </div>
       </section>
