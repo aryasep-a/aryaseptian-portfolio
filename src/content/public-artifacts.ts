@@ -49,6 +49,12 @@ export const publicArtifacts: PublicArtifact[] = [
     note: "demo Space",
   },
   {
+    label: "Jekoor 80M",
+    kind: "Repo",
+    href: "https://github.com/Jekoor/Jekoor",
+    note: "logic model · 200k smoke",
+  },
+  {
     label: "jekoor-pipeline",
     kind: "Repo",
     href: "https://github.com/Jekoor/jekoor-pipeline",

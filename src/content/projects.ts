@@ -60,7 +60,7 @@ export const projects: ProjectMeta[] = [
       "Siklus end-to-end selesai. Base dan Instruct terbit publik, tapi instruction-following masih lemah — dan itu ditulis terbuka, bukan disembunyikan.",
     tags: ["From scratch", "Bilingual", "Released"],
     stack: ["Python", "PyTorch", "BPE", "Llama-style", "SFT", "Eval"],
-    updated: "27 Desember 2026",
+    updated: "30 Desember 2026",
     featured: true,
     metrics: [
       { label: "Params", value: "100M", confidence: "verified" },
@@ -175,7 +175,7 @@ export const projects: ProjectMeta[] = [
     tags: ["Reusable", "Project-neutral", "CI"],
     stack: ["Agent Skills", "Hermes", "Python", "pytest", "GitHub Actions"],
     updated: "27 Desember 2026",
-    featured: true,
+    featured: false,
     metrics: [
       { label: "Skills", value: "60", confidence: "verified" },
       {
@@ -192,8 +192,39 @@ export const projects: ProjectMeta[] = [
     ],
   },
   {
-    slug: "jekoor",
+    slug: "jekoor-80m",
     index: "04",
+    title: "Jekoor 80M",
+    eyebrow: "GitHub repo · logic model",
+    status: "active",
+    statusLabel: "Public · logic model",
+    visibility: "Publik",
+    year: "2026",
+    scope: "80M · Indonesia / pipeline",
+    summary:
+      "Repo GitHub publik Jekoor/Jekoor: pipeline 80M, data smoke 200k, dan uji CPU. Full 2B pretraining, SFT, dan eval belum dijalankan; target model repos belum ada. Ini repo pipeline/logic, bukan checkpoint yang dipublikasikan.",
+    verdict:
+      "Fondasi pipeline dan smoke sudah ada; jangan dibaca sebagai model 2B yang selesai. Data 200k smoke, bukan target 2B; training full tetap di luar jangkauan ini.",
+    tags: ["GitHub", "Public", "80M", "Pipeline", "Smoke"],
+    stack: ["Python", "PyTorch", "Transformers", "Accelerate", "TRL", "Kaggle"],
+    updated: "30 Desember 2026",
+    featured: true,
+    privacy:
+      "Repo Jekoor/Jekoor publik (MIT). Data smoke 200k ada; data 2B belum di-build. Full train/SFT/eval tidak dijalankan; target repos jekoor-80m-base-2b, checkpoints, dan sft-2b belum ada. Tanpa weights/checkpoints atau korpus penuh.",
+    metrics: [
+      { label: "Params", value: "79.842.048", note: "80M · tied embeddings", confidence: "verified" },
+      { label: "Smoke data", value: "200k", note: "198.656 train / 272.384 holdout", confidence: "verified" },
+      { label: "Smoke train", value: "Passing", note: "5→12 steps · BPB ≈1.90", confidence: "verified" },
+      { label: "Full 2B train/SFT/eval", value: "Not run", confidence: "verified" },
+    ],
+    links: [
+      { label: "GitHub Jekoor/Jekoor", href: "https://github.com/Jekoor/Jekoor" },
+      { label: "HF Jekoor org", href: "https://huggingface.co/Jekoor" },
+    ],
+  },
+  {
+    slug: "jekoor",
+    index: "05",
     title: "jekoor-pipeline",
     eyebrow: "GitHub repo · publik",
     status: "active",
@@ -202,21 +233,21 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Pipeline code + tokenizer",
     summary:
-      "Repo GitHub publik Jekoor/jekoor-pipeline: corpus cleaning, tokenizer artifact, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Ini repo pipeline, bukan repo model LM. Repo Jekoor/Jekoor (logic model) publik, tapi belum mulai.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline: corpus cleaning, tokenizer artifact, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Ini repo pipeline, bukan repo model LM. Jekoor/Jekoor (logic model) publik; data smoke 200k dan uji CPU sudah ada, full 2B training belum dijalankan.",
     verdict:
-      "Repo GitHub publik; pipeline logic final (131 tests, ruff clean), tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik, tapi belum mulai; fokus sekarang pipeline/tokenisasi. Corpus/tokens tetap private.",
+      "Repo GitHub publik; pipeline logic final (131 tests, ruff clean), tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik; full 2B training/SFT/eval belum dijalankan. Fokus sekarang pipeline/tokenisasi. Corpus/tokens tetap private.",
     tags: ["GitHub", "Public", "Pipeline", "Tokenization", "CI"],
     stack: ["DataTrove", "Kaggle CPU", "GitHub Actions", "BPE", "JAX/Levanter (eksperimen)"],
     updated: "27 Desember 2026",
     featured: true,
     privacy:
-      "Repo GitHub publik Jekoor/jekoor-pipeline (MIT) + tokenizer publik. Jekoor/Jekoor (logic model) publik, tapi belum mulai. Dataset publik setelah kriteria dan lolos rilis; di 10M docs corpus publik adalah snapshot dev, bukan rilis, karena quota private HF 100GB; mapping private tetap sama; promotion/quota/owner check masih perlu; token publik promotion terpisah. Corpus/tokens private sampai rilis final; tanpa weights/checkpoints atau korpus penuh.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline (MIT) + tokenizer publik. Jekoor/Jekoor (logic model) publik; full training belum dijalankan. Dataset publik setelah kriteria dan lolos rilis; di 10M docs corpus publik adalah snapshot dev, bukan rilis, karena quota private HF 100GB; mapping private tetap sama; promotion/quota/owner check masih perlu; token publik promotion terpisah. Corpus/tokens private sampai rilis final; tanpa weights/checkpoints atau korpus penuh.",
     metrics: [
       { label: "Repo", value: "GitHub publik", note: "Jekoor/jekoor-pipeline", confidence: "verified" },
       { label: "Pipeline", value: "Aktif", note: "code repo", confidence: "verified" },
       { label: "Tests", value: "131 passed", confidence: "verified" },
       { label: "Tokenizer", value: "32.832", note: "artifact publik", confidence: "verified" },
-      { label: "Logic model", value: "Publik / belum mulai", note: "Jekoor/Jekoor; belum fokus", confidence: "verified" },
+      { label: "Logic model", value: "Public · 200k smoke", note: "Jekoor/Jekoor; full 2B not run", confidence: "verified" },
       { label: "Corpus", value: "Private", note: "jekoor-corpus; rebuilding", confidence: "private" },
       { label: "Tokens", value: "Private", note: "jekoor-tokens; belum dijalankan", confidence: "private" },
     ],
@@ -228,8 +259,8 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "portfolio-sites",
-    index: "05",
-    title: "Portfolio sites",
+    index: "06",
+    title: "Portfolio website",
     eyebrow: "Web · portfolio / Vercel",
     status: "active",
     statusLabel: "Aktif · satu repo diarsipkan",
@@ -247,7 +278,7 @@ export const projects: ProjectMeta[] = [
       { label: "Repo", value: "2", note: "portfolio + arya-site", confidence: "verified" },
       { label: "Hosting", value: "Vercel", note: "production + preview", confidence: "verified" },
       { label: "Bahasa", value: "ID / EN", note: "metadata dan kontak", confidence: "verified" },
-      { label: "Route", value: "18", note: "7 top-level + 11 project detail", confidence: "verified" },
+      { label: "Route", value: "19", note: "7 top-level + 12 project detail", confidence: "verified" },
     ],
     links: [
       { label: "GitHub aryasep-a/aryaseptian-portfolio", href: "https://github.com/aryasep-a/aryaseptian-portfolio" },
@@ -257,7 +288,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "musidol",
-    index: "06",
+    index: "07",
     title: "Musidol",
     eyebrow: "Bot · voice chat / music",
     status: "active",
@@ -278,7 +309,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "roblox-tools",
-    index: "07",
+    index: "08",
     title: "Alat Roblox",
     eyebrow: "Roblox / Lua tools",
     status: "legacy",
@@ -299,7 +330,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "godot-go",
-    index: "08",
+    index: "09",
     title: "Game Godot & Go",
     eyebrow: "Game dev · experiment",
     status: "stopped",
@@ -320,7 +351,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "web-exploration",
-    index: "09",
+    index: "10",
     title: "Eksplorasi web modern",
     eyebrow: "Web · learning / foundation",
     status: "foundation",
@@ -341,7 +372,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "bot-telegram",
-    index: "10",
+    index: "11",
     title: "Bot Telegram kustom",
     eyebrow: "Bot · service / foundation",
     status: "foundation",
@@ -362,7 +393,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: "toko-online",
-    index: "11",
+    index: "12",
     title: "Toko online & HTML/CSS",
     eyebrow: "Web · early experiment",
     status: "foundation",
@@ -387,5 +418,15 @@ export function getProject(slug: string): ProjectMeta | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export const spotlightProjects = projects.filter((project) => project.featured);
+const spotlightOrder = [
+  "jekoor-80m",
+  "kawi-100m",
+  "jekoor",
+  "portfolio-sites",
+];
+
+export const spotlightProjects = spotlightOrder
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is ProjectMeta => Boolean(project));
+
 export const allProjects = projects;

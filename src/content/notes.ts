@@ -125,11 +125,11 @@ export const fieldNotes: FieldNote[] = [
     year: "2026",
     title: "jekoor-pipeline: GitHub repo publik",
     problem:
-      "Repo GitHub publik Jekoor/jekoor-pipeline; repo Jekoor (logic model) publik, tapi belum mulai; corpus/tokens masih private sampai rilis final.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline; repo Jekoor (logic model) publik; full 2B training not run; corpus/tokens masih private sampai rilis final.",
     root:
       "Batas publikasi: kode pipeline dan tokenizer artifact bisa dipublikasikan; data training belum.",
     decision:
-      "Jaga repo jekoor-pipeline + tokenizer publik; Jekoor logic model publik, tapi belum mulai; jaga jekoor-corpus dan jekoor-tokens private sampai rilis final.",
+      "Jaga repo jekoor-pipeline + tokenizer publik; Jekoor logic model publik, full 2B training not run; jaga jekoor-corpus dan jekoor-tokens private sampai rilis final.",
     tags: ["Jekoor", "Pipeline", "Publik"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],

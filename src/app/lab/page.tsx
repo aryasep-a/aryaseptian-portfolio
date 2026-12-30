@@ -170,10 +170,10 @@ export default function LabPage() {
         <div className="rules-grid">
           <article>
             <p className="eyebrow">Publik / batas</p>
-            <h3>jekoor-pipeline: GitHub repo publik, logic model belum.</h3>
+            <h3>jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-              tapi belum mulai; jekoor-corpus dan jekoor-tokens private sampai
+              full 2B training not run; jekoor-corpus dan jekoor-tokens private sampai
               rilis final. Audit, benchmark, dan incident internal tetap tidak
               dipublikasikan.
             </p>
