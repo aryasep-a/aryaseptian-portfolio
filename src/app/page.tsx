@@ -163,8 +163,9 @@ export default function Home() {
           ))}
         </Stagger>
         <div className="note">
-          <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
-          rekonsiliasi keputusan dan temuan, bukan link repo. Jekoor/Jekoor publik
+          <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; snapshot
+          codingan v0.2.6 tersedia sebagai zip. Sheet-nya rekonsiliasi keputusan
+          dan temuan, bukan klaim weights/bobot. Jekoor/Jekoor publik
           (80M smoke) + jekoor-pipeline GitHub publik; tokenizer publik,
           corpus/tokens private. <code>arya-site</code> dan repo lama diarsipkan.
         </div>

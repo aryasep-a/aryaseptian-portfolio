@@ -75,7 +75,7 @@ journey, preview notes, dan blok manual/lab. Rute lain:
 ## Content constraints
 
 - Setiap metrik publik harus punya sumber atau label kepercayaan.
-- `Kawi-200M` tanpa link publik karena repo dihapus; halaman berisi keputusan/audit.
+- `Kawi-200M` repo dihapus; snapshot codingan v0.2.6 tersedia sebagai zip (tanpa weights/korpus penuh); halaman berisi keputusan/audit dan link zip.
 - `Jekoor/jekoor-pipeline` publik di GitHub + tokenizer publik; `Jekoor/Jekoor`
   logic model publik tapi full 2B training not run; `jekoor-corpus`/`jekoor-tokens` private
   sampai rilis final. Tidak ada audit/benchmark internal.

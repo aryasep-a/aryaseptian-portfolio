@@ -108,19 +108,19 @@ export const projects: ProjectMeta[] = [
     eyebrow: "Gen 1 · archived",
     status: "archived",
     statusLabel: "Diarsipkan / dihapus",
-    visibility: "Tidak dipublikasikan",
+    visibility: "Codingan publik",
     year: "2026",
     scope: "~200M · Indonesia",
     summary:
-      "Proyek Gen 1 yang di-reset total, dikembangkan sampai korpus 2B dan benchmark 2×T4, lalu di-archive dan dihapus setelah audit penuh.",
+      "Proyek Gen 1 yang di-reset total, dikembangkan sampai korpus 2B dan benchmark 2×T4, lalu di-archive dan dihapus setelah audit penuh. Snapshot codingan v0.2.6 tersedia sebagai zip; repo, bobot, dan korpus penuh tidak dipublikasikan.",
     verdict:
-      "Saya berhenti. Audit 5,2/10 dan 27 temuan, beban maintenance, serta batas free tier membuat lanjut lebih mahal daripada berganti ke pendekatan yang lebih efisien.",
-    tags: ["Archived", "Kill decision", "Audit"],
+      "Saya berhenti. Audit 5,2/10 dan 27 temuan, beban maintenance, serta batas free tier membuat lanjut lebih mahal daripada berganti ke pendekatan yang lebih efisien. Zip ini snapshot codingan, bukan klaim weights atau corpus rilis.",
+    tags: ["Archived", "Kill decision", "Audit", "Snapshot"],
     stack: ["Python", "PyTorch", "DDP", "BPE", "Kaggle", "GitHub Actions"],
-    updated: "27 Desember 2026",
+    updated: "30 Desember 2026",
     featured: false,
     privacy:
-      "Repo dihapus. Halaman ini rekonsiliasi keputusan dan temuan, bukan link repo.",
+      "Repo dihapus. Zip ini snapshot codingan v0.2.6 (256 KB), bukan repo, bobot, checkpoint, atau korpus penuh. Halaman ini rekonsiliasi keputusan dan temuan.",
     metrics: [
       {
         label: "Train tokens",
@@ -155,8 +155,11 @@ export const projects: ProjectMeta[] = [
         note: "99/99 file · 27 temuan (2 Critical, 7 High, 11 Medium, 7 Low)",
         confidence: "verified",
       },
+      { label: "Codingan", value: "Zip 256 KB", note: "snapshot v0.2.6 · tanpa weights/korpus penuh", confidence: "verified" },
     ],
-    links: [],
+    links: [
+      { label: "Codingan Kawi-200M (zip)", href: "/artifacts/Kawi-200M-main.zip" },
+    ],
   },
   {
     slug: "agent-playbook",

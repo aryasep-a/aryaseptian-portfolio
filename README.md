@@ -53,8 +53,9 @@ Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`,
   model/dataset HF, dan demo Space; dataset `kawi-corpus` dan tokenizer
   `kawi-tokenizer` publik dan di-link.
 - **Kawi-200M** — arsip/dihapus: audit 5,2/10 dengan 27 temuan, 2B korpus,
-  OOM, dan throughput 16.183,3 tok/s. Tidak ada link publik karena repo
-  dihapus; halaman berisi keputusan dan temuan.
+  OOM, dan throughput 16.183,3 tok/s. Repo dihapus, tapi snapshot codingan
+  v0.2.6 tersedia sebagai zip (tanpa weights/korpus penuh); halaman berisi
+  keputusan, temuan, dan link zip.
 - **agent-playbook** — aktif: repo publik, 60 skill, 30 test, CI.
 - **jekoor-pipeline** — GitHub repo publik: repo pipeline + tokenizer; jekoor-corpus
   dan jekoor-tokens private sampai rilis final. Pipeline logic final (131 tests,
@@ -84,7 +85,8 @@ Label kepastian: **VERIFIED** (bukti publik/data terdokumentasi),
 **ESTIMATED** (perkiraan dari data terukur), **PRIVATE** (sengaja tidak
 dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 
-Kawi-200M tidak punya link publik karena repo-nya dihapus. KawiLM
+Kawi-200M repo-nya dihapus; snapshot codingan v0.2.6 tersedia sebagai zip,
+tanpa weights/korpus penuh. KawiLM
 `kawi-corpus` dan `kawi-tokenizer` publik dan di-link. Repo jekoor-pipeline GitHub publik
 + tokenizer publik; Jekoor logic model publik, full 2B training not run; corpus/tokens-nya private
 sampai rilis final. `arya-site` (repo lama)
