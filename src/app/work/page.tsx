@@ -3,11 +3,12 @@ import { ProjectLedger } from "@/components/project-ledger";
 import { SectionHeading } from "@/components/section-heading";
 import { fieldNotes } from "@/content/notes";
 import { projects, spotlightProjects } from "@/content/projects";
+import { derived } from "@/content/derived";
 
 export const metadata = {
-  title: "Karya / 12 project",
+  title: `Karya / ${derived.projects} project`,
   description:
-    "Ledger lengkap 12 project Arya: spotlight 4, lama/berhenti, produk, dan privat. Filter per tahun dan status.",
+    `Ledger lengkap ${derived.projects} project Arya: spotlight ${derived.spotlight}, lama/berhenti, produk, dan privat. Filter per tahun dan status.`,
   alternates: { canonical: "/work" },
 };
 
@@ -16,12 +17,12 @@ export default function WorkPage() {
     <>
       <section className="page-hero page-hero-work">
         <div className="page-hero-copy">
-          <p className="kicker">Karya / ledger 12</p>
+          <p className="kicker">Karya / ledger {derived.projects}</p>
           <h1>
             Semua yang pernah <em>dijalankan.</em>
           </h1>
           <p className="hero-lede">
-            Spotlight 4 dilihat penuh; sisanya tetap masuk. Project lama, yang
+            Spotlight {derived.spotlight} dilihat penuh; sisanya tetap masuk. Project lama, yang
             berhenti, produk, dan privat tidak dibuang dari record.
           </p>
           <div className="hero-actions">
@@ -36,11 +37,11 @@ export default function WorkPage() {
         <aside className="page-aside" aria-label="Ringkasan karya">
           <div className="aside-row">
             <span>Spotlight</span>
-            <strong>4</strong>
+            <strong>{derived.spotlight}</strong>
           </div>
           <div className="aside-row">
             <span>Total project</span>
-            <strong>12</strong>
+            <strong>{derived.projects}</strong>
           </div>
           <div className="aside-row">
             <span>Tahun</span>
@@ -62,8 +63,8 @@ export default function WorkPage() {
           index="01"
           id="ledger-title"
           eyebrow="Full ledger / filter per tahun"
-          title="12 baris, 12 keputusan."
-          note="Spotlight ditandai; filter spotlight memunculkan 4. Untuk project privat/produk, detail internal tidak dipublikasikan."
+          title={`${derived.projects} baris, ${derived.projects} keputusan.`}
+          note={`Spotlight ditandai; filter spotlight memunculkan ${derived.spotlight}. Untuk project privat/produk, detail internal tidak dipublikasikan.`}
         />
         <ProjectLedger projects={projects} />
       </section>

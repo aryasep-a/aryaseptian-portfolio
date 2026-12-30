@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { decisionLog, timeline } from "@/content/timeline";
 import { projects } from "@/content/projects";
+import { derived } from "@/content/derived";
 
 export const metadata = {
   title: "Jejak / 2020–2026",
@@ -20,7 +21,7 @@ export default function JourneyPage() {
             Rute, bukan <em>highlight reel.</em>
           </h1>
           <p className="hero-lede">
-            Sepanjang 2020–2026, 12 project, dan beberapa keputusan berhenti. Yang terlihat
+            Sepanjang 2020–2026, {derived.projects} project, dan beberapa keputusan berhenti. Yang terlihat
             adalah apa yang dijalani, apa yang gagal, dan apa yang diputuskan.
           </p>
           <div className="hero-actions">

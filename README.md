@@ -43,7 +43,7 @@ tidak dipublikasikan.
 | `/contact/` | Email, sosial, status proyek, plan kerja |
 | `404` / `sitemap.xml` / `robots.txt` | Halaman tidak ditemukan, sitemap, dan aturan bot |
 
-Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`,
+Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`, `derived.ts`, `stats.json`, `stats.ts`, `timeline.ts`,
 `notes.ts` (9 entri), `system.ts`, `uses.ts`, `site.ts`, dan `public-artifacts.ts`.
 
 ## Isi & provenance
@@ -118,8 +118,9 @@ Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
 
 ## Quality checks
 
-- `npm run build` menghasilkan 22 halaman statis (termasuk meta/404); `npm run lint` bersih.
-- `/work/` memfilter 11 → 3 (spotlight) → 6 (2026) → 1 (2020) → 11 (Semua).
+- `npm run build` menghasilkan 21 halaman HTML statis (termasuk 404/_not-found) plus `sitemap.xml`/`robots.txt`; `npm run lint` bersih. `npm run check:counts` memastikan ledger/notes/route pages konsisten dengan `projects.ts`/`notes.ts`.
+- `ci.yml` lint/build/check-counts di PR; `sync-stats.yml` mingguan/manual membuat PR otomatis dan tetap lewat CI sebelum merge squash.
+- `/work/` memfilter 12 → 4 (spotlight) → 6 (2026) → 1 (2020) → 12 (Semua).
 - Mobile 390px, tablet 768px, desktop 1024px, dan 1440px: tanpa horizontal
   overflow di 19 rute konten.
 - Reveal section berjalan saat masuk viewport dan mati pada
