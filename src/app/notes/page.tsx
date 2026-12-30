@@ -92,16 +92,16 @@ export default function NotesPage() {
           index="02"
           id="notes-privacy-title"
           eyebrow="Privasi / batas publikasi"
-          title="jekoor-pipeline: GitHub repo publik, logic model belum."
-          note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat. Jekoor logic model publik, tapi belum mulai."
+          title="jekoor-pipeline: GitHub repo publik; full 2B training not run."
+          note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat. Jekoor logic model publik; full 2B training not run."
         />
         <div className="privacy-strip">
           <div>
             <p className="eyebrow">Publik / batas</p>
-            <h3>Catatan jekoor-pipeline: GitHub repo publik, logic model belum.</h3>
+            <h3>Catatan jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-              tapi belum mulai; jekoor-corpus dan jekoor-tokens private sampai
+              full 2B training not run; jekoor-corpus dan jekoor-tokens private sampai
               rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.
             </p>

@@ -5,9 +5,9 @@ import { fieldNotes } from "@/content/notes";
 import { projects, spotlightProjects } from "@/content/projects";
 
 export const metadata = {
-  title: "Karya / 11 project",
+  title: "Karya / 12 project",
   description:
-    "Ledger lengkap 11 project Arya: spotlight 3, lama/berhenti, produk, dan privat. Filter per tahun dan status.",
+    "Ledger lengkap 12 project Arya: spotlight 4, lama/berhenti, produk, dan privat. Filter per tahun dan status.",
   alternates: { canonical: "/work" },
 };
 
@@ -16,12 +16,12 @@ export default function WorkPage() {
     <>
       <section className="page-hero page-hero-work">
         <div className="page-hero-copy">
-          <p className="kicker">Karya / ledger 11</p>
+          <p className="kicker">Karya / ledger 12</p>
           <h1>
             Semua yang pernah <em>dijalankan.</em>
           </h1>
           <p className="hero-lede">
-            Spotlight 3 dilihat penuh; sisanya tetap masuk. Project lama, yang
+            Spotlight 4 dilihat penuh; sisanya tetap masuk. Project lama, yang
             berhenti, produk, dan privat tidak dibuang dari record.
           </p>
           <div className="hero-actions">
@@ -36,11 +36,11 @@ export default function WorkPage() {
         <aside className="page-aside" aria-label="Ringkasan karya">
           <div className="aside-row">
             <span>Spotlight</span>
-            <strong>3</strong>
+            <strong>4</strong>
           </div>
           <div className="aside-row">
             <span>Total project</span>
-            <strong>11</strong>
+            <strong>12</strong>
           </div>
           <div className="aside-row">
             <span>Tahun</span>
@@ -62,8 +62,8 @@ export default function WorkPage() {
           index="01"
           id="ledger-title"
           eyebrow="Full ledger / filter per tahun"
-          title="11 baris, 11 keputusan."
-          note="Spotlight ditandai; filter spotlight memunculkan 3. Untuk project privat/produk, detail internal tidak dipublikasikan."
+          title="12 baris, 12 keputusan."
+          note="Spotlight ditandai; filter spotlight memunculkan 4. Untuk project privat/produk, detail internal tidak dipublikasikan."
         />
         <ProjectLedger projects={projects} />
       </section>

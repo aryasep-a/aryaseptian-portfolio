@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
+import { NumberTicker } from "@/components/motion/NumberTicker";
 import { fieldNotes } from "@/content/notes";
 import {
   getProject,
@@ -90,7 +91,7 @@ export default async function ProjectPage({
       <section className="project-hero">
         <div className="project-hero-top">
           <Link className="text-link" href="/work">
-            ← Kembali ke ledger 11
+            ← Kembali ke ledger 12
           </Link>
           <span className="card-index">{project.index} / {projects.length}</span>
         </div>
@@ -157,7 +158,7 @@ export default async function ProjectPage({
                   <div key={metric.label} className="metric-row">
                     <dt>{metric.label}</dt>
                     <dd>
-                      <strong>{metric.value}</strong>
+                      <strong><NumberTicker value={metric.value} /></strong>
                       {metric.note ? <small>{metric.note}</small> : null}
                       <span className="confidence">{metric.confidence ?? "verified"}</span>
                     </dd>

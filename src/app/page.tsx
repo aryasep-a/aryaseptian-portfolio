@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LayerBoard } from "@/components/layer-board";
+import { ScrambleText } from "@/components/motion/ScrambleText";
+import { NumberTicker } from "@/components/motion/NumberTicker";
 import { ProjectLedger } from "@/components/project-ledger";
 import { SectionHeading } from "@/components/section-heading";
 import { RevealArticle, Stagger } from "@/components/motion-reveal";
@@ -16,7 +18,7 @@ import { publicArtifacts } from "@/content/public-artifacts";
 export const metadata = {
   title: "Build from zero",
   description:
-    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 11 proyek, 2020–2026, 3 spotlight.",
+    "Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. 12 proyek, 2020–2026, 4 spotlight.",
   alternates: { canonical: "/" },
 };
 
@@ -62,7 +64,9 @@ export default function Home() {
             </div>
             <div className="folio-strip" aria-label="Status proyek">
               <div>
-                <span>01 / System</span>
+                <span>
+                  <ScrambleText text="01 / System" />
+                </span>
                 <strong>Kawi-100M</strong>
                 <span className="status-line">
                   <span className="dot dot--freeze" aria-hidden="true"></span>
@@ -70,7 +74,9 @@ export default function Home() {
                 </span>
               </div>
               <div>
-                <span>02 / Archive</span>
+                <span>
+                  <ScrambleText text="02 / Archive" />
+                </span>
                 <strong>Kawi-200M</strong>
                 <span className="status-line">
                   <span className="dot dot--archived" aria-hidden="true"></span>
@@ -78,19 +84,23 @@ export default function Home() {
                 </span>
               </div>
               <div>
-                <span>03 / System</span>
-                <strong>agent-playbook</strong>
+                <span>
+                  <ScrambleText text="03 / System" />
+                </span>
+                <strong>Jekoor 80M</strong>
                 <span className="status-line">
                   <span className="dot dot--active" aria-hidden="true"></span>
                   Active
                 </span>
               </div>
               <div>
-                <span>04 / Public</span>
-                <strong>jekoor-pipeline</strong>
+                <span>
+                  <ScrambleText text="04 / Public" />
+                </span>
+                <strong>Portfolio website</strong>
                 <span className="status-line">
                   <span className="dot dot--active" aria-hidden="true"></span>
-                  Public
+                  Active
                 </span>
               </div>
             </div>
@@ -105,7 +115,7 @@ export default function Home() {
 
         <div className="hero-foot">
           <span>
-            <strong>Build sheet / 001</strong> — 27 Des 2026
+            <strong>Build sheet / 001</strong> — 30 Des 2026
           </span>
           <span>2020 → 2026 / fondasi, bukti, putusan berhenti</span>
           <span>ID / EN metadata</span>
@@ -117,8 +127,8 @@ export default function Home() {
           index="01"
           id="spotlight-title"
           eyebrow="Systems"
-          title="Tiga sistem, satu keputusan berhenti."
-          note="Kawi-100M, agent-playbook, dan repo jekoor-pipeline. Sisanya ada di ledger penuh."
+          title="Empat sistem, satu keputusan berhenti."
+          note="Jekoor 80M, Kawi-100M, jekoor-pipeline, dan portfolio website. Sisanya ada di ledger penuh."
         />
         <Stagger className="spotlight-grid" stagger={0.06}>
           {spotlightProjects.map((project) => (
@@ -138,7 +148,7 @@ export default function Home() {
                   {project.metrics.slice(0, 3).map((metric) => (
                     <div key={metric.label}>
                       <span>{metric.label}</span>
-                      <strong>{metric.value}</strong>
+                      <strong><NumberTicker value={metric.value} /></strong>
                     </div>
                   ))}
                 </div>
@@ -153,10 +163,11 @@ export default function Home() {
           ))}
         </Stagger>
         <div className="note">
-          <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; sheet-nya
-          rekonsiliasi keputusan dan temuan, bukan link repo. Repo jekoor-pipeline
-          GitHub publik; tokenizer publik, corpus/tokens private. <code>arya-site</code>
-          dan repo lama diarsipkan.
+          <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; snapshot
+          codingan v0.2.6 tersedia sebagai zip. Sheet-nya rekonsiliasi keputusan
+          dan temuan, bukan klaim weights/bobot. Jekoor/Jekoor publik
+          (80M smoke) + jekoor-pipeline GitHub publik; tokenizer publik,
+          corpus/tokens private. <code>arya-site</code> dan repo lama diarsipkan.
         </div>
       </section>
 
@@ -166,7 +177,7 @@ export default function Home() {
           id="public-artifacts-title"
           eyebrow="Public artifacts"
           title="Yang sudah ada publik."
-          note="KawiLM org + repo jekoor-pipeline GitHub; ini bukti publik, bukan klaim training lengkap."
+          note="KawiLM org + repos Jekoor/Jekoor dan jekoor-pipeline GitHub; ini bukti publik, bukan klaim training lengkap."
         />
         <div className="artifact-grid">
           {publicArtifacts.map((artifact) => (
@@ -182,7 +193,7 @@ export default function Home() {
         </div>
         <div className="note">
           <strong>Catatan:</strong> <code>Jekoor/Jekoor</code> (logic model) publik,
-          tapi belum mulai; fokus aktif repo jekoor-pipeline + tokenizer.
+          full 2B training not run; fokus aktif repo jekoor-pipeline + tokenizer.
           Semua entri di atas publik di Hugging Face/GitHub, bukan korpus internal.
         </div>
       </section>
@@ -192,7 +203,7 @@ export default function Home() {
           index="03"
           id="ledger-title"
           eyebrow="Full ledger / semua yang pernah dijalankan"
-          title="Spotlight 3, record 11."
+          title="Spotlight 4, record 12."
           note="Semua project, termasuk lama, berhenti, produk, dan privat. Filter per tahun/spotlight. Tidak ada link mati untuk repo yang dihapus."
         />
         <ProjectLedger projects={projects} />

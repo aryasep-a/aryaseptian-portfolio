@@ -140,7 +140,7 @@ export default function ContactPage() {
               <span>01</span>
               <div>
                 <strong>Baca</strong>
-                <span>/work / 11 project</span>
+                <span>/work / 12 project</span>
               </div>
             </div>
             <div className="plan-line" />
@@ -168,7 +168,7 @@ export default function ContactPage() {
           <div className="plan-list">
             <p className="eyebrow">Site map</p>
             <ul>
-              <li><Link href="/work">Karya / 11 project</Link></li>
+              <li><Link href="/work">Karya / 12 project</Link></li>
               <li><Link href="/journey">Jejak / 2020–2026</Link></li>
               <li><Link href="/notes">Catatan / 9 field notes</Link></li>
               <li><Link href="/manual">Manual / agent OS</Link></li>
@@ -192,7 +192,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik, tapi belum mulai, corpus/tokens private; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik; full 2B training not run, corpus/tokens private; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>
@@ -205,10 +205,10 @@ export default function ContactPage() {
           </article>
           <article>
             <p className="eyebrow">Publik / batas</p>
-            <h3>jekoor-pipeline: GitHub repo publik, logic model belum.</h3>
+            <h3>jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
-              Repo jekoor-pipeline GitHub publik; Jekoor logic model publik, tapi
-              belum mulai; jekoor-corpus dan jekoor-tokens private. Audit/
+              Repo jekoor-pipeline GitHub publik; Jekoor logic model publik, full
+              2B training not run; jekoor-corpus dan jekoor-tokens private. Audit/
               benchmark/incident internal tidak dipublikasikan.
             </p>
           </article>

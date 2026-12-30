@@ -1,4 +1,5 @@
 import { TextReveal } from "@/components/motion-reveal";
+import { ScrambleText } from "@/components/motion/ScrambleText";
 
 export function SectionHeading({
   id,
@@ -19,7 +20,9 @@ export function SectionHeading({
         {index}
       </div>
       <div>
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="eyebrow">
+          <ScrambleText text={eyebrow} />
+        </p>
         <TextReveal id={id} text={title} />
         {note ? <p className="section-note">{note}</p> : null}
       </div>
