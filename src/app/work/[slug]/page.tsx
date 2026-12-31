@@ -40,12 +40,12 @@ export async function generateMetadata({
   if (!project) return { title: "Project tidak ditemukan" };
 
   return {
-    title: `${project.title} — ${project.eyebrow}`,
+    title: `${project.title} — Arya Septian Anggara`,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.title} — Arya`,
+      title: `${project.title} — Arya Septian Anggara`,
       description: project.summary,
       url: `https://aryaseptian.my.id/work/${project.slug}`,
     },
@@ -127,6 +127,9 @@ export default async function ProjectPage({
           <div>
             <p className="eyebrow">{project.eyebrow}</p>
             <h1>{project.title}</h1>
+            <p className="project-byline">
+              Dibangun oleh Arya Septian Anggara — AI/ML engineer, Indonesia.
+            </p>
             <p className="hero-lede">
             {project.demoLink ? (
               <>

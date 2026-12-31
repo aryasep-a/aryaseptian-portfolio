@@ -12,7 +12,7 @@ export const metadata = {
 const livingDecisions = [
   "Kawi-200M: archive & drop setelah audit 5,2/10.",
   "Skala: turun ke tangga 50M/100M/200M, bukan 0.5B–1.5B+.",
-  "jekoor-pipeline: repo GitHub publik + tokenizer publik; logic model publik; full 2B training not run; corpus/tokens private.",
+  "jekoor-pipeline: repo GitHub publik + tokenizer publik; logic model publik; full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.",
   "CI: test/lint CPU di GitHub Actions; Kaggle untuk training/benchmark.",
   "Tokenisasi: ditahan sampai fix kritis (privat).",
   "Portfolio: rebuild Blueprint 2026; repo lama diarsipkan.",

@@ -17,9 +17,9 @@ import { publicArtifacts } from "@/content/public-artifacts";
 import { derived } from "@/content/derived";
 
 export const metadata = {
-  title: "Build from zero",
+  title: "Arya Septian Anggara — Build from zero",
   description:
-    `Arya membangun model bahasa kecil dari nol: korpus, tokenizer, pretraining, SFT, agent skills, dan dokumentasi keputusan. ${derived.projects} proyek, 2020–2026, ${derived.spotlight} spotlight.`,
+    "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
   alternates: { canonical: "/" },
 };
 
@@ -53,6 +53,11 @@ export default function Home() {
               Korpus, tokenizer, pretraining, SFT, evaluasi, dan rilis — tanpa
               pretrained weight, distilasi, atau API pihak ketiga di Kawi. Setiap
               angka punya label; setiap batas punya alasan.
+            </p>
+            <p className="hero-lede">
+              Arya Septian Anggara — AI/ML engineer & developer dari Indonesia.
+              Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT,
+              dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.
             </p>
             <div className="hero-actions">
               <Link className="button" href="/work">
@@ -128,8 +133,8 @@ export default function Home() {
           index="01"
           id="spotlight-title"
           eyebrow="Systems"
-          title="Empat sistem, satu keputusan berhenti."
-          note="Jekoor 80M, Kawi-100M, jekoor-pipeline, dan portfolio website. Sisanya ada di ledger penuh."
+          title="Tiga sistem, satu keputusan berhenti."
+          note="Kawi-100M, Jekoor 80M, dan portfolio website. Sisanya ada di ledger penuh."
         />
         <Stagger className="spotlight-grid" stagger={0.06}>
           {spotlightProjects.map((project) => (
@@ -168,7 +173,9 @@ export default function Home() {
           codingan v0.2.6 tersedia sebagai zip. Sheet-nya rekonsiliasi keputusan
           dan temuan, bukan klaim weights/bobot. Jekoor/Jekoor publik
           (80M smoke) + jekoor-pipeline GitHub publik; tokenizer publik,
-          corpus/tokens private. <code>arya-site</code> dan repo lama diarsipkan.
+          Corpus & tokens publik (in progress), eksperimen pipeline untuk
+          uji coba racikan di Kaggle. Bukan rilis final.
+          <code>arya-site</code> dan repo lama diarsipkan.
         </div>
       </section>
 

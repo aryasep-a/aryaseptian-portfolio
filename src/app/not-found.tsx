@@ -22,7 +22,7 @@ export default function NotFound() {
           Ke beranda
         </Link>
         <Link className="button button-ghost" href="/work">
-          Ledger 11
+          Ledger 12
         </Link>
       </div>
     </section>

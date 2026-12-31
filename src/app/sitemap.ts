@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: route === "" ? 1 : 0.7,
     })),
+    {
+      url: `${base}/llms.txt`,
+      lastModified: updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    },
     ...projects.map((project) => ({
       url: `${base}/work/${project.slug}/`,
       lastModified: updated,

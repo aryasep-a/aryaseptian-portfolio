@@ -66,8 +66,7 @@ export default function ContactPage() {
             <strong>jekoor-pipeline: repo GitHub publik</strong>
           </div>
           <p className="aside-note">
-            Repo pipeline + tokenizer publik; corpus/tokens private sampai
-            rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
+            Repo pipeline + tokenizer publik; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
             Untuk kolaborasi riset, sebutkan konteks dan batasnya.
           </p>
         </aside>
@@ -193,7 +192,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik; full 2B training not run, corpus/tokens private; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik; full 2B training not run, Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>
@@ -209,7 +208,10 @@ export default function ContactPage() {
             <h3>jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline GitHub publik; Jekoor logic model publik, full
-              2B training not run; jekoor-corpus dan jekoor-tokens private. Audit/
+              2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus,
+              jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba
+              pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M.
+              Publik, in progress, bukan rilis final. Audit/
               benchmark/incident internal tidak dipublikasikan.
             </p>
           </article>

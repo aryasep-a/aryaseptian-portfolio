@@ -31,7 +31,7 @@ Kartu berat dihindari; hierarki dibangun dari garis, ruang, dan angka.
 
 ## Information architecture
 
-Beranda: hero + lima blok — spotlight 4, ledger 12 dengan filter, preview
+Beranda: hero + lima blok — spotlight 3, ledger 12 dengan filter, preview
 journey, preview notes, dan blok manual/lab. Rute lain:
 
 1. `/work/` — ledger 12 proyek; filter `all`, `spotlight`, dan tahun `2020`–`2026`.
@@ -77,8 +77,11 @@ journey, preview notes, dan blok manual/lab. Rute lain:
 - Setiap metrik publik harus punya sumber atau label kepercayaan.
 - `Kawi-200M` repo dihapus; snapshot codingan v0.2.6 tersedia sebagai zip (tanpa weights/korpus penuh); halaman berisi keputusan/audit dan link zip.
 - `Jekoor/jekoor-pipeline` publik di GitHub + tokenizer publik; `Jekoor/Jekoor`
-  logic model publik tapi full 2B training not run; `jekoor-corpus`/`jekoor-tokens` private
-  sampai rilis final. Tidak ada audit/benchmark internal.
+  logic model publik tapi full 2B training not run; Klaster eksperimen:
+  jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling
+  terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak
+  berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
+  Tidak ada audit/benchmark internal.
 - KawiLM `kawi-corpus` dan `kawi-tokenizer` publik dan di-link.
 - `arya-site` diarsipkan dan bukan acuan desain.
 - Tidak ada klaim proyek RAG publik, jawaban LLM, atau retrieval API live.

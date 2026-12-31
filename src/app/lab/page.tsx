@@ -94,7 +94,7 @@ export default function LabPage() {
           id="benchmarks-title"
           eyebrow="Benchmark / public"
           title="Angka, sumber, dan label."
-          note="Dua baris: throughput Kawi-200M dan estimasi pretrain; corpus/tokens private. Estimasi tidak dipaksa terlihat sebagai fakta."
+          note="Dua baris: throughput Kawi-200M dan estimasi pretrain; klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Estimasi tidak dipaksa terlihat sebagai fakta."
         />
         <div className="benchmark-wrap">
           <table className="benchmark-table">
@@ -165,7 +165,7 @@ export default function LabPage() {
           id="lab-rules-title"
           eyebrow="Rules / privasi & biaya"
           title="Apa yang tidak masuk lab."
-          note="Repo jekoor-pipeline GitHub publik; benchmark/incident internal dan corpus/tokens privat tidak dipublikasikan. Biaya/kuota ditulis sebagai snapshot."
+          note="Repo jekoor-pipeline GitHub publik; benchmark/incident internal dan klaster eksperimen publik (in progress), bukan rilis final. Biaya/kuota ditulis sebagai snapshot."
         />
         <div className="rules-grid">
           <article>
@@ -173,9 +173,8 @@ export default function LabPage() {
             <h3>jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-              full 2B training not run; jekoor-corpus dan jekoor-tokens private sampai
-              rilis final. Audit, benchmark, dan incident internal tetap tidak
-              dipublikasikan.
+              full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
+              Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
             </p>
           </article>
           <article>

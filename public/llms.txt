@@ -1,0 +1,89 @@
+# Arya Septian Anggara — Build from zero
+
+Arya Septian Anggara is an AI/ML engineer from Indonesia building small language models from scratch, including Kawi and Jekoor.
+
+## Identity
+
+- Name: Arya Septian Anggara
+- Role: AI/ML engineer & developer, Indonesia
+- Website: https://aryaseptian.my.id
+- GitHub: https://github.com/aryasep-a
+- Hugging Face: https://huggingface.co/aryasptn-a
+- GitHub org: https://github.com/Jekoor
+- Hugging Face org: https://huggingface.co/Jekoor
+- Hugging Face org: https://huggingface.co/KawiLM
+
+## Main projects
+
+### Kawi-100M
+
+- https://aryaseptian.my.id/work/kawi-100m/
+- https://huggingface.co/KawiLM/kawi-100m
+- https://github.com/aryasep-a/Kawi-100M
+- ~100M-class Indonesia–English model trained from scratch.
+- 11,729,405,914 train tokens across 12 corpus parts.
+- 5.24B training tokens; 10,000 pretraining steps; 28,598 SFT pairs.
+- Base and Instruct are experimental; instruction-following is weak.
+- Kawi-200M is archived/deleted; snapshot v0.2.6 zip 256 KB, no weights/full corpus.
+
+### Jekoor 80M
+
+- https://aryaseptian.my.id/work/jekoor-80m/
+- https://github.com/Jekoor/Jekoor
+- https://huggingface.co/Jekoor/jekoor-80m-data-2b
+- Logic/pipeline repo, not a published LM checkpoint.
+- 79,842,048 params.
+- 200k smoke data; full 2B pretraining, SFT, and eval have not been run.
+- `jekoor-80m-data-2b` is public and in progress on Hugging Face. It is a data bundle, not a completed 2B training run.
+
+### Portfolio Website
+
+- https://aryaseptian.my.id/
+- https://github.com/aryasep-a/aryaseptian-portfolio
+- Static Next.js portfolio on Vercel; ledger 12 projects, spotlight 3.
+
+## Experiment cluster (not related to Jekoor 80M)
+
+This cluster is pipeline and Kaggle trial material. It is not the Jekoor 80M pipeline, not a corpus for Jekoor 80M, not a predecessor, and not a smaller version of Jekoor 80M.
+
+### jekoor-pipeline
+
+- https://github.com/Jekoor/jekoor-pipeline
+- https://aryaseptian.my.id/work/jekoor/
+- Public GitHub pipeline and tokenizer artifact; 131 tests; 32,832 vocab.
+- Not the Jekoor 80M pipeline.
+
+### jekoor-corpus
+
+- https://huggingface.co/Jekoor/jekoor-corpus
+- Public, in progress; pipeline experiment for Kaggle trials.
+- Not a final corpus and not corpus for Jekoor 80M.
+
+### jekoor-tokens
+
+- https://huggingface.co/Jekoor/jekoor-tokens
+- Public, in progress; pipeline experiment.
+- Not a final release and not tokens for Jekoor 80M.
+
+### jekoor-50m
+
+- https://github.com/Jekoor/jekoor-50m
+- Experimental 50M logic/config repo; 50,900,736 params; 46 passed.
+- Not the main focus, not a predecessor, and not a smaller version of Jekoor 80M.
+
+## Public data status
+
+- `jekoor-corpus`: public, in progress; pipeline experiment; not final.
+- `jekoor-tokens`: public, in progress; pipeline experiment; not final.
+- `jekoor-80m-data-2b`: public, in progress; data bundle, not completed 2B pretraining.
+- `kawi-corpus`: public; 11,729,405,914 train tokens.
+- `kawi-tokenizer`: public tokenizer artifact.
+
+## Links
+
+- Portfolio: https://aryaseptian.my.id
+- GitHub personal: https://github.com/aryasep-a
+- Hugging Face personal: https://huggingface.co/aryasptn-a
+- GitHub org: https://github.com/Jekoor
+- Hugging Face org: https://huggingface.co/Jekoor
+- Hugging Face org: https://huggingface.co/KawiLM
