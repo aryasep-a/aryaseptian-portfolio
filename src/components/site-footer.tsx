@@ -37,7 +37,7 @@ export function SiteFooter() {
 
         <nav className="footer-nav" aria-label="Navigasi footer">
           <p className="footer-label">Navigasi</p>
-          <Link href="/work">Karya / 11</Link>
+          <Link href="/work">Karya / 12</Link>
           <Link href="/journey">Jejak / 2020–2026</Link>
           <Link href="/notes">Catatan / 9</Link>
           <Link href="/manual">Manual / agent</Link>
@@ -78,7 +78,7 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date(site.updated).getFullYear()} {site.name}</span>
+        <span>© 2026 {site.name}</span>
         <span>Blueprint / 12 kolom / satu record</span>
         <a href="#top">↑ ke atas</a>
       </div>

@@ -2,11 +2,12 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { fieldNotes, noteCounts } from "@/content/notes";
 import { projects } from "@/content/projects";
+import { derived } from "@/content/derived";
 
 export const metadata = {
-  title: "Catatan / 9 field notes",
+  title: `Catatan / ${derived.notes} field notes`,
   description:
-    "Sembilan field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo GitHub publik, corpus private.",
+    `${derived.notes} field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo GitHub publik; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.`,
   alternates: { canonical: "/notes" },
 };
 
@@ -18,7 +19,7 @@ export default function NotesPage() {
     <>
       <section className="page-hero page-hero-notes">
         <div className="page-hero-copy">
-          <p className="kicker">Field notes / 9</p>
+          <p className="kicker">Field notes / {derived.notes}</p>
           <h1>
             Yang gagal, <em>tertulis.</em>
           </h1>
@@ -38,7 +39,7 @@ export default function NotesPage() {
         <aside className="page-aside" aria-label="Ringkasan catatan">
           <div className="aside-row">
             <span>Total</span>
-            <strong>9</strong>
+            <strong>{derived.notes}</strong>
           </div>
           <div className="aside-row">
             <span>Publik</span>
@@ -64,7 +65,7 @@ export default function NotesPage() {
           index="01"
           id="notes-list-title"
           eyebrow="Field notes / semua"
-          title="9 catatan, 3 akar masalah."
+          title={`${derived.notes} catatan, 3 akar masalah.`}
           note="Akar masalah yang berulang: gap compute, batas publikasi, dan disiplin audit."
         />
 
@@ -101,8 +102,7 @@ export default function NotesPage() {
             <h3>Catatan jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-              full 2B training not run; jekoor-corpus dan jekoor-tokens private sampai
-              rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
+              full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.
             </p>
           </div>

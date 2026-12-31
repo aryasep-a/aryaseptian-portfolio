@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { LenisProvider } from "@/components/lenis-provider";
 import { PageTransition } from "@/components/page-transition";
-import { site, socials } from "@/content/site";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -31,11 +31,11 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
   title: {
-    default: "Arya",
-    template: "%s · Arya",
+    default: "Arya Septian Anggara — Build from zero",
+    template: "%s",
   },
   description:
-    "Portofolio Arya Septian Anggara: LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2026.",
+    "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
   applicationName: "Arya",
   keywords: [
     "LLM",
@@ -55,25 +55,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Arya — Build from zero",
-    title: "Arya — Build from zero",
+    siteName: "Arya Septian Anggara — Build from zero",
+    title: "Arya Septian Anggara — Build from zero",
     description:
-      "LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML. Blueprint 2026.",
+      "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
     url: "https://aryaseptian.my.id/",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Arya — Build from zero / blueprint portfolio",
+        alt: "Arya Septian Anggara — Build from zero / blueprint portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arya — Build from zero",
+    title: "Arya Septian Anggara — Build from zero",
     description:
-      "LLM dari nol, agent skills, catatan keputusan, dan evidence AI/ML.",
+      "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
     images: ["/og.png"],
   },
   icons: {
@@ -87,11 +87,17 @@ const jsonLd = {
   "@type": "Person",
   name: "Arya Septian Anggara",
   description:
-    "LLM builder dan independent researcher yang membangun model bahasa kecil dari nol, sistem retrieval/agent, dan dokumentasi keputusan.",
+    "Arya Septian Anggara is an AI/ML engineer from Indonesia building small language models from scratch, including Kawi and Jekoor.",
   url: "https://aryaseptian.my.id/",
-  jobTitle: "LLM builder / AI-ML engineer",
+  jobTitle: "AI/ML Engineer",
   email: site.email,
-  sameAs: socials.map((social) => social.href),
+  sameAs: [
+    "https://github.com/aryasep-a",
+    "https://huggingface.co/aryasptn-a",
+    "https://github.com/Jekoor",
+    "https://huggingface.co/Jekoor",
+    "https://huggingface.co/KawiLM",
+  ],
   knowsAbout: [
     "Pretraining",
     "Tokenizer",

@@ -2494,6 +2494,12 @@ main {
   font-size: clamp(3.6rem, 8vw, 7.5rem);
 }
 
+.project-byline {
+  margin: -8px 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .project-hero h1 em {
   display: block;
   margin-top: 16px;

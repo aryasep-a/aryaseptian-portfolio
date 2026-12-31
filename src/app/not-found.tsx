@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { derived } from "@/content/derived";
 
 export const metadata = {
   title: "Rute tidak ditemukan",
@@ -13,7 +14,7 @@ export default function NotFound() {
         Halaman <em>tidak ditemukan.</em>
       </h1>
       <p className="hero-lede">
-        Rute ini tidak ada. Record tetap di ledger: 12 project, 2020–2026, 9 catatan.
+        Rute ini tidak ada. Record tetap di ledger: {derived.projects} project, 2020–2026, {derived.notes} catatan.
         Coba kembali ke halaman utama atau ledger.
       </p>
       <div className="hero-actions">
@@ -21,7 +22,7 @@ export default function NotFound() {
           Ke beranda
         </Link>
         <Link className="button button-ghost" href="/work">
-          Ledger 11
+          Ledger 12
         </Link>
       </div>
     </section>

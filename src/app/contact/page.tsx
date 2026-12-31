@@ -13,6 +13,7 @@ import { BrandIcon } from "@/components/brand-icon";
 import { CopyEmail } from "@/components/copy-email";
 import { SectionHeading } from "@/components/section-heading";
 import { orgs, site, socials } from "@/content/site";
+import { derived } from "@/content/derived";
 
 const socialIcons: Record<string, SimpleIcon> = {
   GitHub: siGithub,
@@ -65,8 +66,7 @@ export default function ContactPage() {
             <strong>jekoor-pipeline: repo GitHub publik</strong>
           </div>
           <p className="aside-note">
-            Repo pipeline + tokenizer publik; corpus/tokens private sampai
-            rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
+            Repo pipeline + tokenizer publik; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
             Untuk kolaborasi riset, sebutkan konteks dan batasnya.
           </p>
         </aside>
@@ -127,7 +127,7 @@ export default function ContactPage() {
           id="plan-title"
           eyebrow="Site plan / route"
           title="Dari email ke artifact."
-          note="Tujuan paling cepat: baca 11 karya / jejak; lalu kirim konteks kalau ada yang relevan."
+          note={`Tujuan paling cepat: baca ${derived.projects} karya / jejak; lalu kirim konteks kalau ada yang relevan.`}
         />
         <div className="plan-grid">
           <div className="plan-diagram" aria-hidden="true">
@@ -140,7 +140,7 @@ export default function ContactPage() {
               <span>01</span>
               <div>
                 <strong>Baca</strong>
-                <span>/work / 12 project</span>
+                <span>/work / {derived.projects} project</span>
               </div>
             </div>
             <div className="plan-line" />
@@ -168,9 +168,9 @@ export default function ContactPage() {
           <div className="plan-list">
             <p className="eyebrow">Site map</p>
             <ul>
-              <li><Link href="/work">Karya / 12 project</Link></li>
+              <li><Link href="/work">Karya / {derived.projects} project</Link></li>
               <li><Link href="/journey">Jejak / 2020–2026</Link></li>
-              <li><Link href="/notes">Catatan / 9 field notes</Link></li>
+              <li><Link href="/notes">Catatan / {derived.notes} field notes</Link></li>
               <li><Link href="/manual">Manual / agent OS</Link></li>
               <li><Link href="/lab">Lab / compute</Link></li>
               <li><Link href="/work/kawi-100m">Kawi-100M</Link></li>
@@ -192,7 +192,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik; full 2B training not run, corpus/tokens private; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline GitHub publik, Jekoor logic model publik; full 2B training not run, Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>
@@ -208,7 +208,10 @@ export default function ContactPage() {
             <h3>jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline GitHub publik; Jekoor logic model publik, full
-              2B training not run; jekoor-corpus dan jekoor-tokens private. Audit/
+              2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus,
+              jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba
+              pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M.
+              Publik, in progress, bukan rilis final. Audit/
               benchmark/incident internal tidak dipublikasikan.
             </p>
           </article>

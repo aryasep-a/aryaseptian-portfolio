@@ -33,7 +33,7 @@ tidak dipublikasikan.
 
 | Rute | Isi |
 | --- | --- |
-| `/` | Hero, spotlight 4, ledger 12, preview journey, notes, manual/lab |
+| `/` | Hero, spotlight 3, ledger 12, preview journey, notes, manual/lab |
 | `/work/` | Ledger 12 proyek + filter `all`, `spotlight`, `2020`–`2026` |
 | `/work/[slug]/` | 12 case study, termasuk arsip/privat |
 | `/journey/` | 5 entry timeline, 12 tautan proyek, 3 catatan, 5 decision log |
@@ -43,7 +43,7 @@ tidak dipublikasikan.
 | `/contact/` | Email, sosial, status proyek, plan kerja |
 | `404` / `sitemap.xml` / `robots.txt` | Halaman tidak ditemukan, sitemap, dan aturan bot |
 
-Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`,
+Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`, `derived.ts`, `stats.json`, `stats.ts`, `timeline.ts`,
 `notes.ts` (9 entri), `system.ts`, `uses.ts`, `site.ts`, dan `public-artifacts.ts`.
 
 ## Isi & provenance
@@ -57,8 +57,7 @@ Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`,
   v0.2.6 tersedia sebagai zip (tanpa weights/korpus penuh); halaman berisi
   keputusan, temuan, dan link zip.
 - **agent-playbook** — aktif: repo publik, 60 skill, 30 test, CI.
-- **jekoor-pipeline** — GitHub repo publik: repo pipeline + tokenizer; jekoor-corpus
-  dan jekoor-tokens private sampai rilis final. Pipeline logic final (131 tests,
+- **jekoor-pipeline** — GitHub repo publik: repo pipeline + tokenizer; Corpus & tokens are public (in progress), pipeline experiments for Kaggle trials. Not a final release. Pipeline logic final (131 tests,
   ruff clean), repo MIT. Repo `Jekoor/Jekoor` (logic model) publik; full 2B
   training/SFT/eval belum dijalankan. Tanpa audit/benchmark internal.
 - **Jekoor 80M** — repo `Jekoor/Jekoor` publik: pipeline 80M, data smoke 200k,
@@ -71,11 +70,7 @@ Data terpusat di `src/content/`: `projects.ts` (12 entri), `timeline.ts`,
 
 ### Promosi publik Jekoor
 
-Dataset publik setelah memenuhi kriteria dan lolos rilis. Di 10M docs, corpus
-publik hanya snapshot dev, bukan rilis, karena kuota private HF 100GB; mapping
-private tetap sama; promotion/quota/owner check masih perlu; promotion token
-publik terpisah. Rentang token awal (`0,10` <20B) adalah asumsi dan bisa
-diperbaiki nanti.
+Dataset publik setelah memenuhi kriteria dan lolos rilis. Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Promotion/quota/owner check masih perlu; promotion token publik terpisah. Rentang token awal (`0,10` <20B) adalah asumsi dan bisa diperbaiki nanti.
 
 Metadata aktual belum diubah: pyproject/docs pipeline, tokenizer HF, dan dataset
 tetap di nilai planning/evaluation-gate saat ini. Kalau 100B/100M adalah target
@@ -88,8 +83,7 @@ dipublikasikan), dan **ARCHIVED** (proyek berhenti/dihapus).
 Kawi-200M repo-nya dihapus; snapshot codingan v0.2.6 tersedia sebagai zip,
 tanpa weights/korpus penuh. KawiLM
 `kawi-corpus` dan `kawi-tokenizer` publik dan di-link. Repo jekoor-pipeline GitHub publik
-+ tokenizer publik; Jekoor logic model publik, full 2B training not run; corpus/tokens-nya private
-sampai rilis final. `arya-site` (repo lama)
++ tokenizer publik; Jekoor logic model publik, full 2B training not run; Corpus & tokens are public (in progress), pipeline experiments for Kaggle trials. Not a final release. `arya-site` (repo lama)
 diarsipkan dan tidak dijadikan acuan desain.
 
 ## Build & develop
@@ -118,8 +112,9 @@ Domain: `aryaseptian.my.id` (dan alias `aryaseptian-portfolio.vercel.app`).
 
 ## Quality checks
 
-- `npm run build` menghasilkan 22 halaman statis (termasuk meta/404); `npm run lint` bersih.
-- `/work/` memfilter 11 → 3 (spotlight) → 6 (2026) → 1 (2020) → 11 (Semua).
+- `npm run build` menghasilkan 21 halaman HTML statis (termasuk 404/_not-found) plus `sitemap.xml`/`robots.txt`; `npm run lint` bersih. `npm run check:counts` memastikan ledger/notes/route pages konsisten dengan `projects.ts`/`notes.ts`.
+- `ci.yml` lint/build/check-counts di PR; `sync-stats.yml` mingguan/manual membuat PR otomatis dan tetap lewat CI sebelum merge squash.
+- `/work/` memfilter 12 → 3 (spotlight) → 6 (2026) → 1 (2020) → 12 (Semua).
 - Mobile 390px, tablet 768px, desktop 1024px, dan 1440px: tanpa horizontal
   overflow di 19 rute konten.
 - Reveal section berjalan saat masuk viewport dan mati pada

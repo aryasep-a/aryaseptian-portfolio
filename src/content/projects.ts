@@ -7,7 +7,7 @@ export type ProjectStatus =
   | "stopped"
   | "foundation";
 
-export type Confidence = "verified" | "estimated" | "private" | "archived";
+export type Confidence = "verified" | "estimated" | "private" | "archived" | "pending";
 
 export interface Metric {
   label: string;
@@ -41,6 +41,7 @@ export interface ProjectMeta {
   featured?: boolean;
   updated: string;
   privacy?: string;
+  privacyEn?: string;
 }
 
 export const projects: ProjectMeta[] = [
@@ -213,15 +214,19 @@ export const projects: ProjectMeta[] = [
     updated: "30 Desember 2026",
     featured: true,
     privacy:
-      "Repo Jekoor/Jekoor publik (MIT). Data smoke 200k ada; data 2B belum di-build. Full train/SFT/eval tidak dijalankan; target repos jekoor-80m-base-2b, checkpoints, dan sft-2b belum ada. Tanpa weights/checkpoints atau korpus penuh.",
+      "Repo Jekoor/Jekoor publik (MIT). Data smoke 200k ada. Data 2B publik (in progress) di Hugging Face Jekoor. Pretraining penuh belum dijalankan; target repos jekoor-80m-base-2b, checkpoints, dan sft-2b belum ada. Tanpa weights/checkpoints atau korpus penuh.",
+    privacyEn:
+      "Repo Jekoor/Jekoor is public (MIT). 200k smoke data exists. 2B data is public (in progress) on Hugging Face under Jekoor. Full pretraining has not been run yet; target repos jekoor-80m-base-2b, checkpoints, and sft-2b do not exist. No weights/checkpoints or full corpus.",
     metrics: [
       { label: "Params", value: "79.842.048", note: "80M · tied embeddings", confidence: "verified" },
       { label: "Smoke data", value: "200k", note: "198.656 train / 272.384 holdout", confidence: "verified" },
       { label: "Smoke train", value: "Passing", note: "5→12 steps · BPB ≈1.90", confidence: "verified" },
       { label: "Full 2B train/SFT/eval", value: "Not run", confidence: "verified" },
+      { label: "SFT dataset", value: "PENDING", note: "belum publik di HF Jekoor; 50.103 sampel / ~71% human-labeled belum bisa diverifikasi", confidence: "pending" },
     ],
     links: [
       { label: "GitHub Jekoor/Jekoor", href: "https://github.com/Jekoor/Jekoor" },
+      { label: "HF Jekoor 80M data 2B", href: "https://huggingface.co/Jekoor/jekoor-80m-data-2b" },
       { label: "HF Jekoor org", href: "https://huggingface.co/Jekoor" },
     ],
   },
@@ -236,27 +241,32 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Pipeline code + tokenizer",
     summary:
-      "Repo GitHub publik Jekoor/jekoor-pipeline: corpus cleaning, tokenizer artifact, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Ini repo pipeline, bukan repo model LM. Jekoor/Jekoor (logic model) publik; data smoke 200k dan uji CPU sudah ada, full 2B training belum dijalankan.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline: corpus cleaning, tokenizer artifact, dan jalur tokenization lewat Kaggle CPU + GitHub Actions. Ini repo pipeline, bukan repo model LM. Jekoor/Jekoor (logic model) publik; data smoke 200k dan uji CPU sudah ada, full 2B training belum dijalankan. Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.",
     verdict:
-      "Repo GitHub publik; pipeline logic final (131 tests, ruff clean), tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik; full 2B training/SFT/eval belum dijalankan. Fokus sekarang pipeline/tokenisasi. Corpus/tokens tetap private.",
+      "Repo GitHub publik; pipeline logic final (131 tests, ruff clean), tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik; full 2B training/SFT/eval belum dijalankan. Fokus sekarang pipeline/tokenisasi. Corpus & tokens publik (in progress), eksperimen pipeline untuk uji coba racikan di Kaggle. Bukan rilis final.",
     tags: ["GitHub", "Public", "Pipeline", "Tokenization", "CI"],
     stack: ["DataTrove", "Kaggle CPU", "GitHub Actions", "BPE", "JAX/Levanter (eksperimen)"],
     updated: "27 Desember 2026",
     featured: true,
     privacy:
-      "Repo GitHub publik Jekoor/jekoor-pipeline (MIT) + tokenizer publik. Jekoor/Jekoor (logic model) publik; full training belum dijalankan. Dataset publik setelah kriteria dan lolos rilis; di 10M docs corpus publik adalah snapshot dev, bukan rilis, karena quota private HF 100GB; mapping private tetap sama; promotion/quota/owner check masih perlu; token publik promotion terpisah. Corpus/tokens private sampai rilis final; tanpa weights/checkpoints atau korpus penuh.",
+      "Repo GitHub publik Jekoor/jekoor-pipeline (MIT) + tokenizer publik. Jekoor/Jekoor (logic model) publik; full training belum dijalankan. Corpus & tokens publik (in progress), eksperimen pipeline untuk uji coba racikan di Kaggle. Bukan rilis final. Tanpa weights/checkpoints atau korpus penuh.",
+    privacyEn:
+      "Repo GitHub public Jekoor/jekoor-pipeline (MIT) + tokenizer public. Jekoor/Jekoor (logic model) public; full training has not been run. Corpus & tokens are public (in progress), pipeline experiments for Kaggle trials. Not a final release. No weights/checkpoints or full corpus.",
     metrics: [
       { label: "Repo", value: "GitHub publik", note: "Jekoor/jekoor-pipeline", confidence: "verified" },
       { label: "Pipeline", value: "Aktif", note: "code repo", confidence: "verified" },
       { label: "Tests", value: "131 passed", confidence: "verified" },
       { label: "Tokenizer", value: "32.832", note: "artifact publik", confidence: "verified" },
       { label: "Logic model", value: "Public · 200k smoke", note: "Jekoor/Jekoor; full 2B not run", confidence: "verified" },
-      { label: "Corpus", value: "Private", note: "jekoor-corpus; rebuilding", confidence: "private" },
-      { label: "Tokens", value: "Private", note: "jekoor-tokens; belum dijalankan", confidence: "private" },
+      { label: "Corpus", value: "Public · in progress", note: "jekoor-corpus; pipeline experiment", confidence: "verified" },
+      { label: "Tokens", value: "Public · in progress", note: "jekoor-tokens; pipeline experiment", confidence: "verified" },
     ],
     links: [
       { label: "GitHub repo jekoor-pipeline", href: "https://github.com/Jekoor/jekoor-pipeline" },
       { label: "HF tokenizer", href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k" },
+      { label: "HF Jekoor corpus", href: "https://huggingface.co/Jekoor/jekoor-corpus" },
+      { label: "HF Jekoor tokens", href: "https://huggingface.co/Jekoor/jekoor-tokens" },
+      { label: "GitHub jekoor-50m", href: "https://github.com/Jekoor/jekoor-50m" },
       { label: "HF Jekoor org", href: "https://huggingface.co/Jekoor" },
     ],
   },
@@ -281,7 +291,6 @@ export const projects: ProjectMeta[] = [
       { label: "Repo", value: "2", note: "portfolio + arya-site", confidence: "verified" },
       { label: "Hosting", value: "Vercel", note: "production + preview", confidence: "verified" },
       { label: "Bahasa", value: "ID / EN", note: "metadata dan kontak", confidence: "verified" },
-      { label: "Route", value: "19", note: "7 top-level + 12 project detail", confidence: "verified" },
     ],
     links: [
       { label: "GitHub aryasep-a/aryaseptian-portfolio", href: "https://github.com/aryasep-a/aryaseptian-portfolio" },
@@ -422,9 +431,8 @@ export function getProject(slug: string): ProjectMeta | undefined {
 }
 
 const spotlightOrder = [
-  "jekoor-80m",
   "kawi-100m",
-  "jekoor",
+  "jekoor-80m",
   "portfolio-sites",
 ];
 

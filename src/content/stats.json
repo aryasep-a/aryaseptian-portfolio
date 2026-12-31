@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "synced_at": "2026-12-30T19:19:17Z",
+  "stale": false,
+  "entries": {
+    "repo.aryasep-a/aryaseptian-portfolio.stars": {
+      "value": "0",
+      "source": "https://api.github.com/repos/aryasep-a/aryaseptian-portfolio",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "stars"
+    },
+    "repo.aryasep-a/aryaseptian-portfolio.open_issues": {
+      "value": "0",
+      "source": "https://api.github.com/repos/aryasep-a/aryaseptian-portfolio",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "open issues"
+    },
+    "repo.aryasep-a/aryaseptian-portfolio.pushed_at": {
+      "value": "2026-12-30T13:56:59Z",
+      "source": "https://api.github.com/repos/aryasep-a/aryaseptian-portfolio",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "pushed_at"
+    },
+    "repo.Jekoor/Jekoor.stars": {
+      "value": "0",
+      "source": "https://api.github.com/repos/Jekoor/Jekoor",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "stars"
+    },
+    "repo.Jekoor/Jekoor.open_issues": {
+      "value": "1",
+      "source": "https://api.github.com/repos/Jekoor/Jekoor",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "open issues"
+    },
+    "repo.Jekoor/Jekoor.pushed_at": {
+      "value": "2026-12-30T19:12:44Z",
+      "source": "https://api.github.com/repos/Jekoor/Jekoor",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "pushed_at"
+    },
+    "workflow.Jekoor/Jekoor.ci.conclusion": {
+      "value": "success (run 52820634102)",
+      "source": "https://github.com/Jekoor/Jekoor/actions/runs/52820634102",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "latest ci workflow"
+    },
+    "tests.Jekoor/Jekoor": {
+      "value": "10",
+      "source": "https://api.github.com/repos/Jekoor/Jekoor/git/trees/HEAD?recursive=1",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "test_*.py files (file-based count)"
+    },
+    "repo.Jekoor/jekoor-pipeline.stars": {
+      "value": "0",
+      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "stars"
+    },
+    "repo.Jekoor/jekoor-pipeline.open_issues": {
+      "value": "3",
+      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "open issues"
+    },
+    "repo.Jekoor/jekoor-pipeline.pushed_at": {
+      "value": "2026-12-30T04:04:15Z",
+      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "pushed_at"
+    },
+    "workflow.Jekoor/jekoor-pipeline.ci.conclusion": {
+      "value": "success (run 52675954218)",
+      "source": "https://github.com/Jekoor/jekoor-pipeline/actions/runs/52675954218",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "latest ci workflow"
+    },
+    "tests.Jekoor/jekoor-pipeline": {
+      "value": "24",
+      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline/git/trees/HEAD?recursive=1",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "test_*.py files (file-based count)"
+    },
+    "repo.aryasep-a/agent-playbook.stars": {
+      "value": "0",
+      "source": "https://api.github.com/repos/aryasep-a/agent-playbook",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "stars"
+    },
+    "repo.aryasep-a/agent-playbook.open_issues": {
+      "value": "0",
+      "source": "https://api.github.com/repos/aryasep-a/agent-playbook",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "open issues"
+    },
+    "repo.aryasep-a/agent-playbook.pushed_at": {
+      "value": "2026-12-25T12:30:00Z",
+      "source": "https://api.github.com/repos/aryasep-a/agent-playbook",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "pushed_at"
+    },
+    "workflow.aryasep-a/agent-playbook.ci.conclusion": {
+      "value": "success (run 51785278622)",
+      "source": "https://github.com/aryasep-a/agent-playbook/actions/runs/51785278622",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "latest ci workflow"
+    },
+    "tests.aryasep-a/agent-playbook": {
+      "value": "2",
+      "source": "https://api.github.com/repos/aryasep-a/agent-playbook/git/trees/HEAD?recursive=1",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "test_*.py files (file-based count)"
+    },
+    "hf.dataset.Jekoor/jekoor-tokens.downloads": {
+      "value": "564",
+      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-tokens",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.dataset.Jekoor/jekoor-corpus.downloads": {
+      "value": "446",
+      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-corpus",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.dataset.Jekoor/jekoor-tokens-viewer.downloads": {
+      "value": "67",
+      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-tokens-viewer",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.dataset.Jekoor/jekoor-80m-data-2b.downloads": {
+      "value": "34",
+      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-80m-data-2b",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.dataset.Jekoor/jekoor-80m-smoke-data-200k.downloads": {
+      "value": "0",
+      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-80m-smoke-data-200k",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.model.Jekoor/jekoor-tokenizer-32k.downloads": {
+      "value": "0",
+      "source": "https://huggingface.co/api/models/Jekoor/jekoor-tokenizer-32k",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.dataset.KawiLM/kawi-corpus.downloads": {
+      "value": "372",
+      "source": "https://huggingface.co/api/datasets/KawiLM/kawi-corpus",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.dataset.KawiLM/kawi-tokenizer.downloads": {
+      "value": "145",
+      "source": "https://huggingface.co/api/datasets/KawiLM/kawi-tokenizer",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.model.KawiLM/kawi-tiny.downloads": {
+      "value": "0",
+      "source": "https://huggingface.co/api/models/KawiLM/kawi-tiny",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.model.KawiLM/kawi-20m-ckpt-a0.downloads": {
+      "value": "1094",
+      "source": "https://huggingface.co/api/models/KawiLM/kawi-20m-ckpt-a0",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.model.KawiLM/kawi-100m.downloads": {
+      "value": "618",
+      "source": "https://huggingface.co/api/models/KawiLM/kawi-100m",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    },
+    "hf.model.KawiLM/kawi-100m-instruct.downloads": {
+      "value": "412",
+      "source": "https://huggingface.co/api/models/KawiLM/kawi-100m-instruct",
+      "synced_at": "2026-12-30T19:19:17Z",
+      "verified": true,
+      "note": "downloads"
+    }
+  }
+}

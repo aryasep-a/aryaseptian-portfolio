@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { decisionLog, timeline } from "@/content/timeline";
 import { projects } from "@/content/projects";
+import { derived } from "@/content/derived";
 
 export const metadata = {
   title: "Jejak / 2020–2026",
@@ -20,7 +21,7 @@ export default function JourneyPage() {
             Rute, bukan <em>highlight reel.</em>
           </h1>
           <p className="hero-lede">
-            Sepanjang 2020–2026, 12 project, dan beberapa keputusan berhenti. Yang terlihat
+            Sepanjang 2020–2026, {derived.projects} project, dan beberapa keputusan berhenti. Yang terlihat
             adalah apa yang dijalani, apa yang gagal, dan apa yang diputuskan.
           </p>
           <div className="hero-actions">
@@ -139,7 +140,7 @@ export default function JourneyPage() {
           <p className="eyebrow">Publik / Jekoor</p>
           <p>
             Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-            full 2B training not run; jekoor-corpus dan jekoor-tokens private sampai rilis final.
+            full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
             Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
           </p>
         </div>
