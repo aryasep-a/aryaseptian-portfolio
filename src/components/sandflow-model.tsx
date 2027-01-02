@@ -1,13 +1,19 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Stage, useGLTF } from "@react-three/drei";
+import { Canvas, useLoader } from "@react-three/fiber";
+import { OrbitControls, Stage } from "@react-three/drei";
 import { useEffect, useState } from "react";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 const MODEL = "/models/sandflow-seat.glb";
 
+const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader());
+
 function Model() {
-  const { scene } = useGLTF(MODEL);
+  const gltf = useLoader(GLTFLoader, MODEL, loader);
+  const scene = gltf.scene;
+
   return (
     <>
       <ambientLight intensity={1.2} />
