@@ -7,7 +7,7 @@ import { derived } from "@/content/derived";
 export const metadata = {
   title: `Catatan / ${derived.notes} field notes`,
   description:
-    `${derived.notes} field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo dihapus; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.`,
+    `${derived.notes} field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo dihapus; Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.`,
   alternates: { canonical: "/notes" },
 };
 
@@ -102,7 +102,7 @@ export default function NotesPage() {
             <h3>Catatan jekoor-pipeline: repo dihapus; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline dihapus + tokenizer publik; Jekoor logic model publik,
-              full 2B training not run; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
+              full 2B training not run; Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.
             </p>
           </div>

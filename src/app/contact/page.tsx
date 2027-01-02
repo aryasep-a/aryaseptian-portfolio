@@ -66,7 +66,7 @@ export default function ContactPage() {
             <strong>jekoor-pipeline: repo dihapus</strong>
           </div>
           <p className="aside-note">
-            Tokenizer pipeline publik; repo kode dihapus; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
+            Tokenizer pipeline publik; repo kode dihapus; Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Detail internal lain tidak saya umumkan lewat form/chat.
             Untuk kolaborasi riset, sebutkan konteks dan batasnya.
           </p>
         </aside>
@@ -192,7 +192,7 @@ export default function ContactPage() {
           id="contact-archive-title"
           eyebrow="Archive / batas"
           title="Yang tidak saya kutip."
-          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline dihapus, Jekoor logic model publik; full 2B training not run, Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final; klaim tanpa bukti tidak dipasang."
+          note="Repo dihapus tidak dipasang link mati; repo jekoor-pipeline dihapus, Jekoor logic model publik; full 2B training not run, Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final; klaim tanpa bukti tidak dipasang."
         />
         <div className="archive-grid">
           <article>

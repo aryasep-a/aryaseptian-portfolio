@@ -54,10 +54,4 @@ export const publicArtifacts: PublicArtifact[] = [
     href: "https://github.com/Jekoor/Jekoor",
     note: "logic model · 200k smoke",
   },
-  {
-    label: "Jekoor tokenizer",
-    kind: "Tokenizer",
-    href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k",
-    note: "32.832 vocab",
-  },
 ];

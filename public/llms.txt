@@ -50,21 +50,7 @@ This cluster is pipeline and Kaggle trial material. It is not the Jekoor 80M pip
 
 - Repository GitHub dihapus; halaman ini arsip.
 - https://aryaseptian.my.id/work/jekoor/
-- Tokenizer artifact publik (32,832 vocab); bukan pipeline Jekoor 80M.
-
-### jekoor-corpus
-
-- https://huggingface.co/Jekoor/jekoor-corpus
-- Public, in progress; pipeline experiment for Kaggle trials.
-- Not a final corpus and not corpus for Jekoor 80M.
-
-### jekoor-tokens
-
-- https://huggingface.co/Jekoor/jekoor-tokens
-- Public, in progress; pipeline experiment.
-- Not a final release and not tokens for Jekoor 80M.
-
-### jekoor-50m
+- Assets pipeline HF dan repo 50M dihapus; halaman ini arsip. Bukan pipeline Jekoor 80M.
 
 - https://github.com/Jekoor/jekoor-50m
 - Experimental 50M logic/config repo; 50,900,736 params; 46 passed.
@@ -72,8 +58,7 @@ This cluster is pipeline and Kaggle trial material. It is not the Jekoor 80M pip
 
 ## Public data status
 
-- `jekoor-corpus`: public, in progress; pipeline experiment; not final.
-- `jekoor-tokens`: public, in progress; pipeline experiment; not final.
+- Dihapus: `jekoor-corpus`, `jekoor-tokens`, `jekoor-tokens-viewer`, `jekoor-tokenizer-32k`, `jekoor-50m`.
 - `jekoor-80m-data-2b`: public, in progress; data bundle, not completed 2B pretraining.
 - `kawi-corpus`: public; 11,729,405,914 train tokens.
 - `kawi-tokenizer`: public tokenizer artifact.

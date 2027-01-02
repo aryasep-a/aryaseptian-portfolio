@@ -140,7 +140,7 @@ export default function JourneyPage() {
           <p className="eyebrow">Publik / Jekoor</p>
           <p>
             Repo jekoor-pipeline dihapus + tokenizer publik; Jekoor logic model publik,
-            full 2B training not run; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
+            full 2B training not run; Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
             Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
           </p>
         </div>

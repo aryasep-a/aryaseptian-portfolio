@@ -94,27 +94,6 @@
       "verified": true,
       "note": "test_*.py files (file-based count)"
     },
-    "hf.dataset.Jekoor/jekoor-tokens.downloads": {
-      "value": "564",
-      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-tokens",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "downloads"
-    },
-    "hf.dataset.Jekoor/jekoor-corpus.downloads": {
-      "value": "446",
-      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-corpus",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "downloads"
-    },
-    "hf.dataset.Jekoor/jekoor-tokens-viewer.downloads": {
-      "value": "67",
-      "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-tokens-viewer",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "downloads"
-    },
     "hf.dataset.Jekoor/jekoor-80m-data-2b.downloads": {
       "value": "34",
       "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-80m-data-2b",
@@ -125,13 +104,6 @@
     "hf.dataset.Jekoor/jekoor-80m-smoke-data-200k.downloads": {
       "value": "0",
       "source": "https://huggingface.co/api/datasets/Jekoor/jekoor-80m-smoke-data-200k",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "downloads"
-    },
-    "hf.model.Jekoor/jekoor-tokenizer-32k.downloads": {
-      "value": "0",
-      "source": "https://huggingface.co/api/models/Jekoor/jekoor-tokenizer-32k",
       "synced_at": "2026-12-30T19:19:17Z",
       "verified": true,
       "note": "downloads"

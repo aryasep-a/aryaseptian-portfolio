@@ -242,29 +242,25 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "Pipeline code + tokenizer",
     summary:
-      "Repo Jekoor/jekoor-pipeline telah dihapus; halaman ini arsip kasus pekerjaan pipeline dan tokenizer. Artefak tokenizer tetap publik di HF, dan Jekoor/Jekoor (logic model) publik; data smoke 200k ada, full 2B training belum dijalankan. Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Arsip, bukan rilis final.",
+      "Repo Jekoor/jekoor-pipeline telah dihapus; halaman ini arsip kasus pekerjaan pipeline dan tokenizer. Asset pipeline HF dan repo 50M dihapus; Jekoor/Jekoor (logic model) publik; data smoke 200k ada, full 2B training belum dijalankan. Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Arsip, bukan rilis final.",
     verdict:
-      "Repo kode dan CI dihapus; logika pipeline sebelumnya final (131 tests, ruff clean) dan tokenizer publik. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik; full 2B training/SFT/eval belum dijalankan. Corpus & tokens publik (in progress). Arsip, bukan rilis final.",
+      "Repo kode dan CI dihapus; logika pipeline sebelumnya final (131 tests, ruff clean); asset pipeline HF dan repo 50M dihapus. Repo ini bukan LM repo dan tanpa weights/checkpoints. Jekoor/Jekoor (logic model) publik; full 2B training/SFT/eval belum dijalankan. Arsip, bukan rilis final.",
     tags: ["Archived", "Deleted", "Pipeline", "Tokenization"],
     stack: ["DataTrove", "Kaggle CPU", "GitHub Actions", "BPE", "JAX/Levanter (eksperimen)"],
     updated: "2 Januari 2027",
     featured: false,
     privacy:
-      "Repo Jekoor/jekoor-pipeline dihapus; tokenizer publik dan Jekoor/Jekoor (logic model) publik. Full training belum dijalankan. Corpus & tokens publik (in progress). Arsip, bukan rilis final. Tanpa weights/checkpoints atau korpus penuh.",
+      "Repo dan asset pipeline Jekoor dihapus; Jekoor/Jekoor (logic model) publik. Full training belum dijalankan. Corpus & tokens tidak lagi dipublikasikan. Arsip, bukan rilis final. Tanpa weights/checkpoints atau korpus penuh.",
     privacyEn:
-      "The Jekoor/jekoor-pipeline repository was deleted; the tokenizer and Jekoor/Jekoor (logic model) remain public. Full training has not been run. Corpus & tokens are public (in progress). Archive, not a final release. No weights/checkpoints or full corpus.",
+      "The Jekoor/jekoor-pipeline repository and its pipeline assets were deleted; Jekoor/Jekoor (logic model) remains public. Full training has not been run. Archive, not a final release. No weights/checkpoints or full corpus.",
     metrics: [
       { label: "Status", value: "Repo dihapus", note: "arsip kasus", confidence: "verified" },
-      { label: "Tokenizer", value: "32.832", note: "artifact publik", confidence: "verified" },
+      { label: "Tokenizer", value: "Dihapus", note: "model tokenizer dihapus", confidence: "verified" },
       { label: "Logic model", value: "Public · 200k smoke", note: "Jekoor/Jekoor; full 2B not run", confidence: "verified" },
-      { label: "Corpus", value: "Public · in progress", note: "jekoor-corpus; pipeline experiment", confidence: "verified" },
-      { label: "Tokens", value: "Public · in progress", note: "jekoor-tokens; pipeline experiment", confidence: "verified" },
+      { label: "Corpus", value: "Dihapus", note: "HF dataset dihapus", confidence: "verified" },
+      { label: "Tokens", value: "Dihapus", note: "HF dataset dihapus", confidence: "verified" },
     ],
     links: [
-      { label: "HF tokenizer", href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k" },
-      { label: "HF Jekoor corpus", href: "https://huggingface.co/Jekoor/jekoor-corpus" },
-      { label: "HF Jekoor tokens", href: "https://huggingface.co/Jekoor/jekoor-tokens" },
-      { label: "GitHub jekoor-50m", href: "https://github.com/Jekoor/jekoor-50m" },
       { label: "HF Jekoor org", href: "https://huggingface.co/Jekoor" },
     ],
   },

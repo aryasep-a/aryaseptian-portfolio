@@ -94,7 +94,7 @@ export default function LabPage() {
           id="benchmarks-title"
           eyebrow="Benchmark / public"
           title="Angka, sumber, dan label."
-          note="Dua baris: throughput Kawi-200M dan estimasi pretrain; klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Estimasi tidak dipaksa terlihat sebagai fakta."
+          note="Dua baris: throughput Kawi-200M dan estimasi pretrain; klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Estimasi tidak dipaksa terlihat sebagai fakta."
         />
         <div className="benchmark-wrap">
           <table className="benchmark-table">
@@ -173,7 +173,7 @@ export default function LabPage() {
             <h3>jekoor-pipeline: repo dihapus; full 2B training not run.</h3>
             <p>
               Repo jekoor-pipeline dihapus + tokenizer publik; Jekoor logic model publik,
-              full 2B training not run; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
+              full 2B training not run; Klaster eksperimen: asset pipeline Jekoor yang sudah dihapus saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
               Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
             </p>
           </article>
