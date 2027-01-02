@@ -45,6 +45,9 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="hero-3d-bg" aria-hidden="true">
+          <SeedLazy />
+        </div>
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="kicker">AI/ML engineer / LLM from scratch / 2020–2026</p>
@@ -116,9 +119,6 @@ export default function Home() {
           </div>
 
           <div className="hero-visual">
-            <div className="hero-3d" aria-hidden="true">
-              <SeedLazy />
-            </div>
             <HeroParallax>
               <LayerBoard variant="system" />
             </HeroParallax>
@@ -131,6 +131,29 @@ export default function Home() {
           </span>
           <span>2020 → 2026 / fondasi, bukti, putusan berhenti</span>
           <span>ID / EN metadata</span>
+        </div>
+      </section>
+
+      <section className="section proof-strip" aria-label="Bukti cepat">
+        <div>
+          <span>Kawi-100M</span>
+          <strong>5.24B</strong>
+          <small>training tokens</small>
+        </div>
+        <div>
+          <span>Jekoor 80M</span>
+          <strong>1.100B / 2B</strong>
+          <small>data terkumpul; training not run</small>
+        </div>
+        <div>
+          <span>Agent Playbook</span>
+          <strong>60</strong>
+          <small>skills &amp; workflows</small>
+        </div>
+        <div>
+          <span>Budget</span>
+          <strong>0</strong>
+          <small>free-tier / HP-only</small>
         </div>
       </section>
 
@@ -182,9 +205,8 @@ export default function Home() {
           <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; snapshot
           codingan v0.2.6 tersedia sebagai zip. Sheet-nya rekonsiliasi keputusan
           dan temuan, bukan klaim weights/bobot. Jekoor/Jekoor publik
-          (80M smoke) + jekoor-pipeline dihapus; tokenizer publik,
-          Corpus & tokens publik (in progress), eksperimen pipeline untuk
-          uji coba racikan di Kaggle. Bukan rilis final.
+          (80M smoke); jekoor-pipeline, repo 50M, dan aset pipeline HF
+          dihapus. Full 2B training not run. Bukan rilis final.
           <code>arya-site</code> dan repo lama diarsipkan.
         </div>
       </section>
