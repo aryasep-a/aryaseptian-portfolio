@@ -8,10 +8,15 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 const MODEL = "/models/sandflow-seat.glb";
 
-const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader());
+class DracoGLTFLoader extends GLTFLoader {
+  constructor() {
+    super();
+    this.setDRACOLoader(new DRACOLoader());
+  }
+}
 
 function Model() {
-  const gltf = useLoader(GLTFLoader, MODEL, loader);
+  const gltf = useLoader(DracoGLTFLoader, MODEL);
   const scene = gltf.scene;
 
   return (
