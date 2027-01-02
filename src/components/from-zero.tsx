@@ -1,4 +1,6 @@
-import { SeedLazy } from "./seed-lazy";
+"use client";
+
+import { NeuralSeed } from "./neural-seed";
 
 export function FromZero() {
   return (
@@ -36,10 +38,10 @@ export function FromZero() {
         </p>
       </div>
       <div className="seed-visual">
-        <SeedLazy />
+        <NeuralSeed />
       </div>
       <p className="seed-caption">
-        Arsip interaktif: 3D dimuat hanya saat diperlukan; teks di atas tetap
+        Arsip interaktif: 3D dimuat saat halaman dibuka; teks di atas tetap
         tersedia tanpa JavaScript.
       </p>
     </section>
