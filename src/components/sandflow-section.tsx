@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense } from "react";
-import { SandflowModel } from "./sandflow-model";
 
 export function SandflowSection() {
   return (
@@ -10,8 +9,8 @@ export function SandflowSection() {
         <p className="kicker">ASSET / Sandflow</p>
         <h2 id="sandflow-title">3D dari kode, bukan dari konsep.</h2>
         <p className="seed-lede">
-          Model di samping dihasilkan oleh program 3D Sandflow lalu diexport ke
-          GLB. Ini contoh nyata: geometri, material, dan pose berasal dari
+          Render di samping dihasilkan oleh program 3D Sandflow; GLB-nya bisa
+          diunduh. Ini contoh nyata: geometri, material, dan pose berasal dari
           kode, bukan dari gambar statis.
         </p>
         <ol className="seed-steps">
@@ -36,12 +35,16 @@ export function SandflowSection() {
         </p>
       </div>
       <div className="seed-visual">
-        <Suspense fallback={<div className="seed-fallback" aria-hidden="true" />}>
-          <SandflowModel />
-        </Suspense>
+        <img
+          src="/models/sandflow-washer.png"
+          alt="Render 3D mesin cuci yang dibangun dengan program Sandflow"
+          className="sandflow-render"
+        />
       </div>
       <p className="seed-caption">
-        Asset 3D: <code>asm_seat.glb</code> dari Sandflow-ai/sand3d (Apache-2.0).
+        Render &amp; asset: <code>sandflow-washer.png</code> dan
+        <code> asm_seat.glb</code> dari Sandflow-ai/sand3d (Apache-2.0).
+        <a href="/models/sandflow-seat.glb" download>Unduh GLB</a>.
         Tanpa JavaScript, lihat teks dan tautan di samping.
       </p>
     </section>
