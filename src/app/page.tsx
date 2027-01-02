@@ -12,6 +12,7 @@ import { agentPrinciples } from "@/content/system";
 import { fieldNotes } from "@/content/notes";
 import { orgs } from "@/content/site";
 import { spotlightProjects, projects, type ProjectMeta } from "@/content/projects";
+import { FromZero } from "@/components/from-zero";
 import { timeline } from "@/content/timeline";
 import { publicArtifacts } from "@/content/public-artifacts";
 import { derived } from "@/content/derived";
@@ -128,13 +129,15 @@ export default function Home() {
         </div>
       </section>
 
+      <FromZero />
+
       <section className="section" aria-labelledby="spotlight-title">
         <SectionHeading
           index="01"
           id="spotlight-title"
           eyebrow="Systems"
-          title="Tiga sistem, satu keputusan berhenti."
-          note="Kawi-100M, Jekoor 80M, dan portfolio website. Sisanya ada di ledger penuh."
+          title="Empat sistem, satu keputusan berhenti."
+          note="Kawi-100M, Jekoor 80M, portfolio, dan agent-playbook. Sisanya ada di ledger penuh."
         />
         <Stagger className="spotlight-grid" stagger={0.06}>
           {spotlightProjects.map((project) => (

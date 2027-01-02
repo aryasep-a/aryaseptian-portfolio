@@ -206,7 +206,7 @@ export const projects: ProjectMeta[] = [
     year: "2026",
     scope: "80M · Indonesia / pipeline",
     summary:
-      "Repo GitHub publik Jekoor/Jekoor: pipeline 80M, data smoke 200k, dan uji CPU. Full 2B pretraining, SFT, dan eval belum dijalankan; target model repos belum ada. Ini repo pipeline/logic, bukan checkpoint yang dipublikasikan.",
+      "Repo GitHub publik Jekoor/Jekoor: pipeline 80M, data smoke 200k, dan uji CPU. Bundle data HF `jekoor-80m-data-2b` sudah mengumpulkan 1.100.011.154 token dari target 2B (`target_met: false`); full pretraining, SFT, dan eval belum dijalankan. Ini repo pipeline/logic, bukan checkpoint yang dipublikasikan.",
     verdict:
       "Fondasi pipeline dan smoke sudah ada; jangan dibaca sebagai model 2B yang selesai. Data 200k smoke, bukan target 2B; training full tetap di luar jangkauan ini.",
     tags: ["GitHub", "Public", "80M", "Pipeline", "Smoke"],
@@ -219,6 +219,7 @@ export const projects: ProjectMeta[] = [
       "Repo Jekoor/Jekoor is public (MIT). 200k smoke data exists. 2B data is public (in progress) on Hugging Face under Jekoor. Full pretraining has not been run yet; target repos jekoor-80m-base-2b, checkpoints, and sft-2b do not exist. No weights/checkpoints or full corpus.",
     metrics: [
       { label: "Params", value: "79.842.048", note: "80M · tied embeddings", confidence: "verified" },
+      { label: "Data bundle", value: "1.100B / 2B", note: "token terkumpul; target_met=false", confidence: "verified" },
       { label: "Smoke data", value: "200k", note: "198.656 train / 272.384 holdout", confidence: "verified" },
       { label: "Smoke train", value: "Passing", note: "5→12 steps · BPB ≈1.90", confidence: "verified" },
       { label: "Full 2B train/SFT/eval", value: "Not run", confidence: "verified" },
@@ -431,6 +432,7 @@ const spotlightOrder = [
   "kawi-100m",
   "jekoor-80m",
   "portfolio-sites",
+  "agent-playbook",
 ];
 
 export const spotlightProjects = spotlightOrder
