@@ -13,7 +13,7 @@ import { fieldNotes } from "@/content/notes";
 import { orgs } from "@/content/site";
 import { spotlightProjects, projects, type ProjectMeta } from "@/content/projects";
 import { FromZero } from "@/components/from-zero";
-import { SeedLazy } from "@/components/seed-lazy";
+import { HeroSeed } from "@/components/hero-seed";
 import { SandflowSection } from "@/components/sandflow-section";
 import { timeline } from "@/content/timeline";
 import { publicArtifacts } from "@/content/public-artifacts";
@@ -46,7 +46,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-3d-bg" aria-hidden="true">
-          <SeedLazy />
+          <HeroSeed />
         </div>
         <div className="hero-grid">
           <div className="hero-copy">
