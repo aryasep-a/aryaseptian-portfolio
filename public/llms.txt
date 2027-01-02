@@ -48,10 +48,9 @@ This cluster is pipeline and Kaggle trial material. It is not the Jekoor 80M pip
 
 ### jekoor-pipeline
 
-- https://github.com/Jekoor/jekoor-pipeline
+- Repository GitHub dihapus; halaman ini arsip.
 - https://aryaseptian.my.id/work/jekoor/
-- Public GitHub pipeline and tokenizer artifact; 131 tests; 32,832 vocab.
-- Not the Jekoor 80M pipeline.
+- Tokenizer artifact publik (32,832 vocab); bukan pipeline Jekoor 80M.
 
 ### jekoor-corpus
 

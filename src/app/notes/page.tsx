@@ -7,7 +7,7 @@ import { derived } from "@/content/derived";
 export const metadata = {
   title: `Catatan / ${derived.notes} field notes`,
   description:
-    `${derived.notes} field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo GitHub publik; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.`,
+    `${derived.notes} field notes Arya: stuck 2020, Godot/Go, skala model, OOM Kawi-200M, audit 5,2/10, kuota compute, dan catatan jekoor-pipeline: repo dihapus; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.`,
   alternates: { canonical: "/notes" },
 };
 
@@ -93,16 +93,16 @@ export default function NotesPage() {
           index="02"
           id="notes-privacy-title"
           eyebrow="Privasi / batas publikasi"
-          title="jekoor-pipeline: GitHub repo publik; full 2B training not run."
+          title="jekoor-pipeline: repo dihapus; full 2B training not run."
           note="Catatan 07–08 pipeline/strategi publik; 09 korpus privat; audit/benchmark/incident internal tetap privat. Jekoor logic model publik; full 2B training not run."
         />
         <div className="privacy-strip">
           <div>
             <p className="eyebrow">Publik / batas</p>
-            <h3>Catatan jekoor-pipeline: GitHub repo publik; full 2B training not run.</h3>
+            <h3>Catatan jekoor-pipeline: repo dihapus; full 2B training not run.</h3>
             <p>
-              Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-              full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
+              Repo jekoor-pipeline dihapus + tokenizer publik; Jekoor logic model publik,
+              full 2B training not run; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Untuk detail corpus, benchmark, dan incident, hubungi
               lewat kontak jika relevan.
             </p>
           </div>

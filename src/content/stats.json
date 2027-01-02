@@ -59,41 +59,6 @@
       "verified": true,
       "note": "test_*.py files (file-based count)"
     },
-    "repo.Jekoor/jekoor-pipeline.stars": {
-      "value": "0",
-      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "stars"
-    },
-    "repo.Jekoor/jekoor-pipeline.open_issues": {
-      "value": "3",
-      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "open issues"
-    },
-    "repo.Jekoor/jekoor-pipeline.pushed_at": {
-      "value": "2026-12-30T04:04:15Z",
-      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "pushed_at"
-    },
-    "workflow.Jekoor/jekoor-pipeline.ci.conclusion": {
-      "value": "success (run 52675954218)",
-      "source": "https://github.com/Jekoor/jekoor-pipeline/actions/runs/52675954218",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "latest ci workflow"
-    },
-    "tests.Jekoor/jekoor-pipeline": {
-      "value": "24",
-      "source": "https://api.github.com/repos/Jekoor/jekoor-pipeline/git/trees/HEAD?recursive=1",
-      "synced_at": "2026-12-30T19:19:17Z",
-      "verified": true,
-      "note": "test_*.py files (file-based count)"
-    },
     "repo.aryasep-a/agent-playbook.stars": {
       "value": "0",
       "source": "https://api.github.com/repos/aryasep-a/agent-playbook",

@@ -139,8 +139,8 @@ export default function JourneyPage() {
         <div className="journey-privacy">
           <p className="eyebrow">Publik / Jekoor</p>
           <p>
-            Repo jekoor-pipeline GitHub publik + tokenizer publik; Jekoor logic model publik,
-            full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
+            Repo jekoor-pipeline dihapus + tokenizer publik; Jekoor logic model publik,
+            full 2B training not run; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.
             Audit, benchmark, dan incident internal tetap tidak dipublikasikan.
           </p>
         </div>

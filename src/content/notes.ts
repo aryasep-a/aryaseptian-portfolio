@@ -114,7 +114,7 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Strategi bergeser ke library/tools yang matang, re-pretrain, dan tangga 50M→100M→200M.",
     decision:
-      "Terapkan strategi Jekoor; repo pipeline publik, Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.",
+      "Terapkan strategi Jekoor; repo pipeline publik, Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.",
     tags: ["Jekoor", "Strategi", "Publik"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],
@@ -123,14 +123,14 @@ export const fieldNotes: FieldNote[] = [
     slug: "2026-jekoor-pipeline",
     index: "08",
     year: "2026",
-    title: "jekoor-pipeline: GitHub repo publik",
+    title: "jekoor-pipeline: repo dihapus",
     problem:
-      "Repo GitHub publik Jekoor/jekoor-pipeline; repo Jekoor (logic model) publik; full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.",
+      "Repo Jekoor/jekoor-pipeline dihapus; tokenizer artifact dan Jekoor (logic model) publik; full 2B training not run. Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Arsip, bukan rilis final.",
     root:
       "Batas publikasi: kode pipeline dan tokenizer artifact bisa dipublikasikan; data training belum.",
     decision:
-      "Jaga repo jekoor-pipeline + tokenizer publik; Jekoor logic model publik, full 2B training not run; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final.",
-    tags: ["Jekoor", "Pipeline", "Publik"],
+      "Repo jekoor-pipeline dihapus; tokenizer publik dan Jekoor logic model publik. Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Arsip, bukan rilis final.",
+    tags: ["Jekoor", "Pipeline", "Archived"],
     visibility: "Publik",
     projectSlugs: ["jekoor"],
   },
@@ -144,7 +144,7 @@ export const fieldNotes: FieldNote[] = [
     root:
       "Proses berat berbasis CPU; detail pipeline dan hasil internal tidak perlu publik.",
     decision:
-      "Publikasikan pipeline/tokenizer; Klaster eksperimen: jekoor-pipeline, jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Tokenizer model tetap publik.",
+      "Publikasikan pipeline/tokenizer; Klaster eksperimen: jekoor-corpus, jekoor-tokens, dan jekoor-50m saling terhubung sebagai bahan uji coba pipeline dan racikan Kaggle. Tidak berhubungan dengan Jekoor 80M. Publik, in progress, bukan rilis final. Tokenizer model tetap publik.",
     tags: ["Jekoor", "Corpus", "Privat"],
     visibility: "Privat / ringkas",
     projectSlugs: ["jekoor"],

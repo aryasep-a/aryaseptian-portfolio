@@ -154,7 +154,6 @@ def main() -> int:
     repos = [
         "aryasep-a/aryaseptian-portfolio",
         "Jekoor/Jekoor",
-        "Jekoor/jekoor-pipeline",
         "aryasep-a/agent-playbook",
     ]
     for repo in repos:

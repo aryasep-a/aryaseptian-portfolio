@@ -19,7 +19,7 @@ import { derived } from "@/content/derived";
 export const metadata = {
   title: "Arya Septian Anggara — Build from zero",
   description:
-    "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
+    "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M.",
   alternates: { canonical: "/" },
 };
 
@@ -57,7 +57,7 @@ export default function Home() {
             <p className="hero-lede">
               Arya Septian Anggara — AI/ML engineer & developer dari Indonesia.
               Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT,
-              dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.
+              dan evaluasi. Proyek: Kawi-100M, Jekoor 80M.
             </p>
             <div className="hero-actions">
               <Link className="button" href="/work">
@@ -172,7 +172,7 @@ export default function Home() {
           <strong>Provenance:</strong> Kawi-200M repo-nya dihapus; snapshot
           codingan v0.2.6 tersedia sebagai zip. Sheet-nya rekonsiliasi keputusan
           dan temuan, bukan klaim weights/bobot. Jekoor/Jekoor publik
-          (80M smoke) + jekoor-pipeline GitHub publik; tokenizer publik,
+          (80M smoke) + jekoor-pipeline dihapus; tokenizer publik,
           Corpus & tokens publik (in progress), eksperimen pipeline untuk
           uji coba racikan di Kaggle. Bukan rilis final.
           <code>arya-site</code> dan repo lama diarsipkan.
@@ -185,7 +185,7 @@ export default function Home() {
           id="public-artifacts-title"
           eyebrow="Public artifacts"
           title="Yang sudah ada publik."
-          note="KawiLM org + repos Jekoor/Jekoor dan jekoor-pipeline GitHub; ini bukti publik, bukan klaim training lengkap."
+          note="KawiLM org + repos Jekoor/Jekoor (dan arsip jekoor-pipeline); ini bukti publik, bukan klaim training lengkap."
         />
         <div className="artifact-grid">
           {publicArtifacts.map((artifact) => (
@@ -201,7 +201,7 @@ export default function Home() {
         </div>
         <div className="note">
           <strong>Catatan:</strong> <code>Jekoor/Jekoor</code> (logic model) publik,
-          full 2B training not run; fokus aktif repo jekoor-pipeline + tokenizer.
+          full 2B training not run; fokus arsip pipeline + tokenizer.
           Semua entri di atas publik di Hugging Face/GitHub, bukan korpus internal.
         </div>
       </section>

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
+    "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M.",
   applicationName: "Arya",
   keywords: [
     "LLM",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     siteName: "Arya Septian Anggara — Build from zero",
     title: "Arya Septian Anggara — Build from zero",
     description:
-      "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
+      "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M.",
     url: "https://aryaseptian.my.id/",
     images: [
       {
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Arya Septian Anggara — Build from zero",
     description:
-      "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M, jekoor-pipeline.",
+      "Arya Septian Anggara — AI/ML engineer & developer dari Indonesia. Membangun LLM kecil dari nol: korpus, tokenizer, pretraining, SFT, dan evaluasi. Proyek: Kawi-100M, Jekoor 80M.",
     images: ["/og.png"],
   },
   icons: {

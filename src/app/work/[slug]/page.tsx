@@ -83,11 +83,6 @@ export default async function ProjectPage({
       { key: "hf.model.KawiLM/kawi-100m.downloads", label: "HF downloads", fallback: "not synced" },
       { key: "hf.model.KawiLM/kawi-100m-instruct.downloads", label: "HF downloads (Instruct)", fallback: "not synced" },
     ],
-    "jekoor": [
-      { key: "repo.Jekoor/jekoor-pipeline.stars", label: "GitHub stars", fallback: "not synced" },
-      { key: "repo.Jekoor/jekoor-pipeline.open_issues", label: "Open issues", fallback: "not synced" },
-      { key: "workflow.Jekoor/jekoor-pipeline.ci.conclusion", label: "CI ci.yml", fallback: "not synced" },
-    ],
     "portfolio-sites": [
       { key: "repo.aryasep-a/aryaseptian-portfolio.stars", label: "GitHub stars", fallback: "not synced" },
       { key: "repo.aryasep-a/aryaseptian-portfolio.open_issues", label: "Open issues", fallback: "not synced" },

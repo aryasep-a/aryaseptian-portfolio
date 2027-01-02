@@ -55,12 +55,6 @@ export const publicArtifacts: PublicArtifact[] = [
     note: "logic model · 200k smoke",
   },
   {
-    label: "jekoor-pipeline",
-    kind: "Repo",
-    href: "https://github.com/Jekoor/jekoor-pipeline",
-    note: "aktif · 131 tests",
-  },
-  {
     label: "Jekoor tokenizer",
     kind: "Tokenizer",
     href: "https://huggingface.co/Jekoor/jekoor-tokenizer-32k",
