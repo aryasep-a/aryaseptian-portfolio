@@ -31,7 +31,7 @@ export function SandflowSection() {
           <a href="https://github.com/Sandflow-ai/sand3d" rel="noreferrer">
             Sandflow-ai/sand3d (Apache-2.0) ↗
           </a>{" "}
-          · asset <code>asm_seat.glb</code> dari contoh repository.
+          · contoh <code>washer.glb</code> dari repository.
         </p>
       </div>
       <div className="seed-visual">
@@ -42,10 +42,9 @@ export function SandflowSection() {
         />
       </div>
       <p className="seed-caption">
-        Render &amp; asset: <code>sandflow-washer.png</code> dan
-        <code> asm_seat.glb</code> dari Sandflow-ai/sand3d (Apache-2.0).
-        <a href="/models/sandflow-seat.glb" download>Unduh GLB</a>.
-        Tanpa JavaScript, lihat teks dan tautan di samping.
+        Render: <code>sandflow-washer.png</code>; contoh GLB:
+        <code>washer.glb</code> dari Sandflow-ai/sand3d (Apache-2.0). Lihat
+        repo untuk mengunduh. Tanpa JavaScript, lihat teks dan tautan di samping.
       </p>
     </section>
   );
