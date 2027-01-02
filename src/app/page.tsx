@@ -13,6 +13,7 @@ import { fieldNotes } from "@/content/notes";
 import { orgs } from "@/content/site";
 import { spotlightProjects, projects, type ProjectMeta } from "@/content/projects";
 import { FromZero } from "@/components/from-zero";
+import { SeedLazy } from "@/components/seed-lazy";
 import { timeline } from "@/content/timeline";
 import { publicArtifacts } from "@/content/public-artifacts";
 import { derived } from "@/content/derived";
@@ -114,6 +115,9 @@ export default function Home() {
           </div>
 
           <div className="hero-visual">
+            <div className="hero-3d" aria-hidden="true">
+              <SeedLazy />
+            </div>
             <HeroParallax>
               <LayerBoard variant="system" />
             </HeroParallax>
