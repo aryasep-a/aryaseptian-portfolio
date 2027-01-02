@@ -14,6 +14,7 @@ import { orgs } from "@/content/site";
 import { spotlightProjects, projects, type ProjectMeta } from "@/content/projects";
 import { FromZero } from "@/components/from-zero";
 import { SeedLazy } from "@/components/seed-lazy";
+import { SandflowSection } from "@/components/sandflow-section";
 import { timeline } from "@/content/timeline";
 import { publicArtifacts } from "@/content/public-artifacts";
 import { derived } from "@/content/derived";
@@ -134,6 +135,8 @@ export default function Home() {
       </section>
 
       <FromZero />
+
+      <SandflowSection />
 
       <section className="section" aria-labelledby="spotlight-title">
         <SectionHeading
